@@ -1,20 +1,20 @@
 {
   "version": "numbers4-operational-official-rule-monitor-v2",
-  "checked_at_jst": "2026-11-28T12:09:40+09:00",
-  "status": "official_rule_anchors_consistent",
+  "checked_at_jst": "2026-11-28T22:58:03+09:00",
+  "status": "degraded_official_rules_unverified",
   "required_rule_sources": 3,
-  "rule_sources_consistent": 3,
-  "rule_sources_unavailable": 0,
+  "rule_sources_consistent": 2,
+  "rule_sources_unavailable": 1,
   "rule_sources_changed": 0,
-  "result_page_status": "result_page_reachable_draws_not_verified",
+  "result_page_status": "unavailable_or_unverified",
   "topics": [
     {
       "topic": "official_purchase_rules",
       "url": "https://www.takarakuji-official.jp/kuji/numbers/numbers4/howto.html",
       "category": "rule",
       "status": "rule_anchors_consistent",
-      "response_sha256": "29f92fcacda6ccb1c80dd433bd107d5db5472107f627aa0e94f321bf1bf95cac",
-      "size_bytes": 58283,
+      "response_sha256": "06289c7963fda44d72ee7255a323ca3dc4af593b55cddfb1a79d317a96696196",
+      "size_bytes": 58284,
       "required_markers": [
         "product",
         "ticket_200",
@@ -29,8 +29,8 @@
       "url": "https://www.takarakuji-official.jp/brand/suji/lineup-numbers4/",
       "category": "rule",
       "status": "rule_anchors_consistent",
-      "response_sha256": "7afdeefee79302e6993e7bab7f8cfe35ba595f3486ec8f37ebf5a39ec88034fa",
-      "size_bytes": 39412,
+      "response_sha256": "c7a064fe456fde8db202190fccb0b94bb51bbdac1be737163ac14bb3f6044f49",
+      "size_bytes": 39413,
       "required_markers": [
         "product",
         "straight",
@@ -45,31 +45,15 @@
       "topic": "mizuho_rules",
       "url": "https://www.mizuhobank.co.jp/takarakuji/products/numbers/index.html",
       "category": "rule",
-      "status": "rule_anchors_consistent",
-      "response_sha256": "96df23ae0556291c76eb0271e0a491b412cd795a86fee381b1538e3927df88af",
-      "size_bytes": 31069,
-      "required_markers": [
-        "product",
-        "ticket_200",
-        "straight",
-        "box",
-        "box_order",
-        "all_same_box_invalid"
-      ],
-      "missing_markers": []
+      "status": "unavailable_or_unverified",
+      "reason": "ConnectionError"
     },
     {
       "topic": "mizuho_results_page",
       "url": "https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html",
       "category": "result_page",
-      "status": "result_page_reachable_draws_not_verified",
-      "response_sha256": "2c00696069d601dea39067c88948a08b93d2027cec241e58f7b7ea30a2edd5bc",
-      "size_bytes": 20453,
-      "required_markers": [
-        "product",
-        "draw_heading"
-      ],
-      "missing_markers": []
+      "status": "unavailable_or_unverified",
+      "reason": "ConnectionError"
     },
     {
       "topic": "scoring_method_reference",
