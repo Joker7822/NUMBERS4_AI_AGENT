@@ -1,6 +1,6 @@
 {
   "version": "numbers4-operational-official-rule-monitor-v2",
-  "checked_at_jst": "2026-11-30T07:03:53+09:00",
+  "checked_at_jst": "2026-11-30T13:00:09+09:00",
   "status": "degraded_official_rules_unverified",
   "required_rule_sources": 3,
   "rule_sources_consistent": 2,
@@ -13,8 +13,8 @@
       "url": "https://www.takarakuji-official.jp/kuji/numbers/numbers4/howto.html",
       "category": "rule",
       "status": "rule_anchors_consistent",
-      "response_sha256": "5067f3622f593ac5fd8bc5a118095488493c0b619f1196951cac19226b2914c5",
-      "size_bytes": 58283,
+      "response_sha256": "0a383a0c22a8ddda2184addbb9704541b8c54f841d8ea15f3ffa9035118f997c",
+      "size_bytes": 58284,
       "required_markers": [
         "product",
         "ticket_200",
@@ -29,7 +29,7 @@
       "url": "https://www.takarakuji-official.jp/brand/suji/lineup-numbers4/",
       "category": "rule",
       "status": "rule_anchors_consistent",
-      "response_sha256": "55a50b173d6c6c5ca2e7e897f26233ceef09bdf7f64709eb13e0124996137c58",
+      "response_sha256": "50711f25bd90f5d378d585a5d9324b9086ec80e4a19ee22ce007da25856fafff",
       "size_bytes": 40556,
       "required_markers": [
         "product",
