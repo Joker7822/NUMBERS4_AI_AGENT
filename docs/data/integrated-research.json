@@ -1,43 +1,43 @@
 {
   "version": "numbers4-public-integrated-research-v1",
   "scope": "secondary_history_only",
-  "last_round": 7124,
-  "last_draw_date": "2026-11-27",
-  "archive_git_blob_sha1": "fea887fd5dd4f119ece0bdf29983f2fc46020d6b",
-  "straight_payout_git_blob_sha1": "4f7861bc6adf6895729276c62d37301b6a8736ae",
-  "box_payout_git_blob_sha1": "932f271550329ab8c771f8a2f6757e400b3673f0",
+  "last_round": 7125,
+  "last_draw_date": "2026-11-30",
+  "archive_git_blob_sha1": "1d65b450afc5119589e94a1a757d2a6540419eea",
+  "straight_payout_git_blob_sha1": "3654dde0635143a2b93a7953fad2307049009fdf",
+  "box_payout_git_blob_sha1": "75e29bbbdcaec1caa1d49db9b3fb1c5089682a9d",
   "actual_purchase": false,
   "production_promotion_authorized": false,
   "positive_expected_value_confirmed": false,
   "purchase_decision": "SKIP",
   "straight_reference": {
-    "evaluated_rounds": 7123,
-    "expected_gross_recovery_percent": 47.83789765548224,
+    "evaluated_rounds": 7124,
+    "expected_gross_recovery_percent": 47.8396392476137,
     "simulated_loss_fraction": 0.8367,
     "simulations": 10000
   },
   "box_reference": {
-    "evaluated_rounds": 7123,
-    "expected_gross_recovery_percent": 47.82940879950566,
+    "evaluated_rounds": 7124,
+    "expected_gross_recovery_percent": 47.83115934575789,
     "simulated_loss_fraction": 0.9958,
     "simulations": 10000
   },
   "straight_risk": {
-    "gross_recovery_percent": 95.87954513547662,
-    "hypothetical_net_yen": -58700,
-    "maximum_settled_drawdown_yen": 1408400,
-    "longest_consecutive_losing_purchased_tickets": 7042
+    "gross_recovery_percent": 95.86608646827625,
+    "hypothetical_net_yen": -58900,
+    "maximum_settled_drawdown_yen": 1408600,
+    "longest_consecutive_losing_purchased_tickets": 7043
   },
   "box_risk": {
-    "gross_recovery_percent": 66.43469703360044,
-    "hypothetical_net_yen": -477500,
-    "maximum_settled_drawdown_yen": 575100,
+    "gross_recovery_percent": 66.42535844813045,
+    "hypothetical_net_yen": -477700,
+    "maximum_settled_drawdown_yen": 575300,
     "longest_consecutive_losing_purchased_tickets": 1182
   },
   "cashflow_chart": {
     "version": "numbers4-cashflow-exceptions-v1",
     "first_round": 2,
-    "last_round": 7124,
+    "last_round": 7125,
     "default_cost_yen": 200,
     "straight": [
       [
@@ -169,46 +169,46 @@
       ]
     ]
   },
-  "payout_late_count": 2124,
+  "payout_late_count": 2125,
   "payout_mae_yen": {
-    "expanding_mean": 208195.65571213939,
-    "rolling_30": 203661.10954174516,
-    "rolling_100": 205498.1906779661
+    "expanding_mean": 208214.45494909858,
+    "rolling_30": 203662.03764705884,
+    "rolling_100": 205506.61035294118
   },
   "box_models": {
     "uniform_ordered": {
-      "evaluated_draws": 7024,
+      "evaluated_draws": 7025,
       "mean_log_edge": 0.0
     },
     "dirichlet_100": {
-      "evaluated_draws": 7024,
-      "mean_log_edge": -0.20222204374290753
+      "evaluated_draws": 7025,
+      "mean_log_edge": -0.2021643596593989
     },
     "dirichlet_1000": {
-      "evaluated_draws": 7024,
-      "mean_log_edge": -0.06398326354997151
+      "evaluated_draws": 7025,
+      "mean_log_edge": -0.06394818484465599
     },
     "dirichlet_10000": {
-      "evaluated_draws": 7024,
-      "mean_log_edge": -0.005953559371945732
+      "evaluated_draws": 7025,
+      "mean_log_edge": -0.005939799041197593
     }
   },
   "ensemble_models": {
     "uniform": {
-      "evaluated_draws": 6124,
+      "evaluated_draws": 6125,
       "mean_log_edge": 2.2204460492503128e-16
     },
     "equal_experts": {
-      "evaluated_draws": 6124,
-      "mean_log_edge": -0.019595590831237616
+      "evaluated_draws": 6125,
+      "mean_log_edge": -0.019549736095236553
     },
     "uniform50": {
-      "evaluated_draws": 6124,
-      "mean_log_edge": -0.004567140921837278
+      "evaluated_draws": 6125,
+      "mean_log_edge": -0.004543678436880704
     },
     "uniform90": {
-      "evaluated_draws": 6124,
-      "mean_log_edge": -9.016276174538283e-05
+      "evaluated_draws": 6125,
+      "mean_log_edge": -8.534476214806504e-05
     }
   }
 }
