@@ -1,32 +1,32 @@
 {
   "version": "numbers4-online-secondary-source-refresh-v1",
-  "checked_at_jst": "2026-12-03T17:48:01+09:00",
+  "checked_at_jst": "2026-12-04T15:57:06+09:00",
   "status": "appended_secondary_history_not_officially_verified",
-  "previous_rows": 7125,
-  "new_rows": 2,
+  "previous_rows": 7127,
+  "new_rows": 1,
   "secondary_source_independence_proven": false,
   "official_bank_verified": false,
   "issued_forecast_grading_authorized": false,
   "automatic_model_promotion": false,
   "sources": [
     {
-      "url": "https://github.com/hazimekom/numbers4-api/blob/f37f8fa17e564eb333bc1dc157e323870033b93c/data/numbers4_results_v2.csv",
-      "commit_sha": "f37f8fa17e564eb333bc1dc157e323870033b93c",
-      "blob_sha": "9d2b1553a2301d5d536b547c05804af509610187",
-      "sha256": "380a52db64d39f70e558582c910bb03679c4981ef9ac62d2df76332ea4b675d6"
+      "url": "https://github.com/hazimekom/numbers4-api/blob/78c0e4790b90719c4e08e7430c02a04d4b71c105/data/numbers4_results_v2.csv",
+      "commit_sha": "78c0e4790b90719c4e08e7430c02a04d4b71c105",
+      "blob_sha": "3e1df8353d38f70ad07fb1f97b8970cbc4470c16",
+      "sha256": "84c2affe8fbb4e9902a1c9c569156ae3851bf29f02d178286e5483b69b3d3454"
     },
     {
-      "url": "https://github.com/kodai721229/kujilab/blob/5c94ec220ed8c0ee8904ff896939755fb4f2602d/public/data/numbers4.json",
-      "commit_sha": "5c94ec220ed8c0ee8904ff896939755fb4f2602d",
-      "blob_sha": "f818e2292b1893724b1b04df65b9eb414aaa0b31",
-      "sha256": "b0213627089a61cc873ffebef00f5ac86bb093ac275dbba0e74039c38e47e50f"
+      "url": "https://github.com/kodai721229/kujilab/blob/9d0845d062bed10ea12ceaa573db3a10fdff7069/public/data/numbers4.json",
+      "commit_sha": "9d0845d062bed10ea12ceaa573db3a10fdff7069",
+      "blob_sha": "52d44958da986ab801087fb9ac5cf4495971850e",
+      "sha256": "ee0a881e7ee067905f39d36c81d2080611c29b2f843e5a6ef97ae307e599a06f"
     }
   ],
   "errors": [],
   "deferred_unmatched_rows": 0,
   "publisher_rows_seen": {
-    "primary_csv": 7127,
-    "secondary_json": 7127
+    "primary_csv": 7128,
+    "secondary_json": 7128
   },
-  "current_rows": 7127
+  "current_rows": 7128
 }
