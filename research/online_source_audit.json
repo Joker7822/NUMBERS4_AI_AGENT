@@ -1,32 +1,32 @@
 {
   "version": "numbers4-online-secondary-source-refresh-v1",
-  "checked_at_jst": "2026-12-11T08:50:08+09:00",
-  "status": "secondary_mirror_lag_old_archive_preserved",
+  "checked_at_jst": "2026-12-12T01:10:45+09:00",
+  "status": "appended_secondary_history_not_officially_verified",
   "previous_rows": 7132,
-  "new_rows": 0,
+  "new_rows": 1,
   "secondary_source_independence_proven": false,
   "official_bank_verified": false,
   "issued_forecast_grading_authorized": false,
   "automatic_model_promotion": false,
   "sources": [
     {
-      "url": "https://github.com/hazimekom/numbers4-api/blob/19c11053598bddf3fff7bafa81687c4bf6288ac5/data/numbers4_results_v2.csv",
-      "commit_sha": "19c11053598bddf3fff7bafa81687c4bf6288ac5",
-      "blob_sha": "a8b0644714e7b633346418fd2b22492a814f2387",
-      "sha256": "82f63f6d9a6784285327449a010df814f5d5ffd88cf953343c6b8fbf293069ca"
+      "url": "https://github.com/hazimekom/numbers4-api/blob/4c3371cf9e7147b138bf7374f3101cfb4450b59b/data/numbers4_results_v2.csv",
+      "commit_sha": "4c3371cf9e7147b138bf7374f3101cfb4450b59b",
+      "blob_sha": "67e3979263b4724d64266297eafcb87326297c52",
+      "sha256": "0308cfb3469a01d71feb7a995501dbae0150daefa9ec2ff7eeb67e4b27feab5f"
     },
     {
-      "url": "https://github.com/kodai721229/kujilab/blob/5d282b9faaba001943274cf145527afcc49fb60e/public/data/numbers4.json",
-      "commit_sha": "5d282b9faaba001943274cf145527afcc49fb60e",
-      "blob_sha": "48b43907fc5018ef104593429723fe8e7339b69d",
-      "sha256": "826326e426a09fbe6a07fb656d80f66804ed8c601d056ab0fbd794ba3be596aa"
+      "url": "https://github.com/kodai721229/kujilab/blob/6a0bd82ef3be50361b09552c610daef4be53addb/public/data/numbers4.json",
+      "commit_sha": "6a0bd82ef3be50361b09552c610daef4be53addb",
+      "blob_sha": "89ea6ea8119a884ffdb0f2cae2e0b60c47ab9067",
+      "sha256": "5b0bf8d2b14e53574ebebe58ba4f999ad48c23a94825f01194ccc23d7d0c34bc"
     }
   ],
   "errors": [],
   "deferred_unmatched_rows": 1,
   "publisher_rows_seen": {
-    "primary_csv": 7133,
-    "secondary_json": 7132
+    "primary_csv": 7134,
+    "secondary_json": 7133
   },
-  "current_rows": 7132
+  "current_rows": 7133
 }
