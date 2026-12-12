@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-12T17:38:31+09:00",
+  "generated_at_jst": "2026-12-12T17:39:24+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -25,7 +25,68 @@
     "end_date": "2026-12-12",
     "issued_forecasts": [],
     "shadow_forecasts": [],
-    "research_replay": [],
+    "research_replay": [
+      {
+        "round": 7134,
+        "draw_date": "2026-12-11",
+        "data_cutoff_round": 7133,
+        "number": "1506",
+        "model": "uniform",
+        "reference_result": "6709",
+        "straight_match": false,
+        "source_status": "secondary_history_not_officially_verified",
+        "issued_before_draw": false,
+        "actual_purchase": false
+      },
+      {
+        "round": 7133,
+        "draw_date": "2026-12-10",
+        "data_cutoff_round": 7132,
+        "number": "4967",
+        "model": "uniform",
+        "reference_result": "8050",
+        "straight_match": false,
+        "source_status": "secondary_history_not_officially_verified",
+        "issued_before_draw": false,
+        "actual_purchase": false
+      },
+      {
+        "round": 7132,
+        "draw_date": "2026-12-09",
+        "data_cutoff_round": 7131,
+        "number": "7773",
+        "model": "uniform",
+        "reference_result": "2909",
+        "straight_match": false,
+        "source_status": "secondary_history_not_officially_verified",
+        "issued_before_draw": false,
+        "actual_purchase": false
+      },
+      {
+        "round": 7131,
+        "draw_date": "2026-12-08",
+        "data_cutoff_round": 7130,
+        "number": "5884",
+        "model": "uniform",
+        "reference_result": "2120",
+        "straight_match": false,
+        "source_status": "secondary_history_not_officially_verified",
+        "issued_before_draw": false,
+        "actual_purchase": false
+      },
+      {
+        "round": 7130,
+        "draw_date": "2026-12-07",
+        "data_cutoff_round": 7129,
+        "number": "5144",
+        "model": "uniform",
+        "reference_result": "2921",
+        "straight_match": false,
+        "source_status": "secondary_history_not_officially_verified",
+        "issued_before_draw": false,
+        "actual_purchase": false
+      }
+    ],
     "officially_graded_issued": 0,
     "officially_matched_shadow": 0,
     "research_reference_matches": 0
@@ -90,7 +151,7 @@
       "accuracy_claim": false
     },
     "archive_git_blob_sha1": "2dd20129239b84de8ddf1e9f240724ac8adc1609",
-    "generated_at_jst": "2026-12-12T17:38:30+09:00",
+    "generated_at_jst": "2026-12-12T17:39:21+09:00",
     "prediction_skill_confirmed": false,
     "officially_verified": false,
     "forecast_grading_authorized": false,
@@ -398,43 +459,260 @@
   },
   "research_evolution": {
     "version": "numbers4-recursive-research-evolution-v1",
-    "status": "stale_history_reanalysis",
-    "generation": 101,
-    "evaluated_draws": 0,
-    "candidate_models": 4,
-    "research_sources_found": 20,
-    "lifetime_unique_sources": 2649,
-    "new_unique_sources": 12,
+    "status": "recursive_research_exploration_not_prospective_evidence",
+    "generation": 102,
+    "evaluated_draws": 7133,
+    "candidate_models": 7,
+    "research_sources_found": 29,
+    "lifetime_unique_sources": 2667,
+    "new_unique_sources": 18,
     "requests_attempted": 8,
     "web_search_enabled": false,
     "research_search_errors": 0,
     "new_draws_since_previous_generation": 1,
-    "metadata_based_method_leads": 1,
-    "next_model": null,
-    "next_number": null,
-    "generated_at_jst": "2026-12-12T01:11:34+09:00",
+    "metadata_based_method_leads": 7,
+    "next_model": "uniform",
+    "next_number": "5018",
+    "generated_at_jst": "2026-12-12T17:39:06+09:00",
     "performance_advantage_confirmed": false,
     "model_auto_promotion_authorized": false,
     "actual_purchase": false,
     "repeated_historical_cohorts_not_independent": true,
-    "latest_verification": null,
+    "latest_verification": {
+      "scope": "secondary_history_exploratory_reconstruction_only",
+      "generation": 102,
+      "generated_at_jst": "2026-12-12T17:39:06+09:00",
+      "source_status": "secondary_public_mirrors_agree_not_officially_verified",
+      "archive_git_blob_sha1": "2dd20129239b84de8ddf1e9f240724ac8adc1609",
+      "round_predictions_sha256": "5266138312e73c83511420a75bd7fb5210972472acde25adf5aa1146f840070d",
+      "tickets_per_draw": 1,
+      "first_round": 2,
+      "last_round": 7134,
+      "evaluated_draws": 7133,
+      "selected_straight_hits": 1,
+      "uniform_reference_straight_hits": 1,
+      "selected_mean_log_score_edge_vs_uniform": 0.0,
+      "full_expected_uniform_hits": 0.7133,
+      "late_cohort": {
+        "first_round": 5001,
+        "last_round": 7134,
+        "evaluated_draws": 2134,
+        "model_metrics": [
+          {
+            "model": "uniform",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": 0.0,
+            "mean_brier_edge_vs_uniform": 0.0
+          },
+          {
+            "model": "adaptive",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": 0.0,
+            "mean_brier_edge_vs_uniform": 0.0
+          },
+          {
+            "model": "rolling_60_alpha10",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.033461293,
+            "mean_brier_edge_vs_uniform": -6.963907e-06
+          },
+          {
+            "model": "rolling_250_alpha5",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.053803987,
+            "mean_brier_edge_vs_uniform": -1.0774651e-05
+          },
+          {
+            "model": "ema_0p99_alpha10",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.019512598,
+            "mean_brier_edge_vs_uniform": -3.922801e-06
+          },
+          {
+            "model": "markov_250_alpha20",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.011206374,
+            "mean_brier_edge_vs_uniform": -2.299017e-06
+          },
+          {
+            "model": "rolling_120_alpha10",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.043125843,
+            "mean_brier_edge_vs_uniform": -8.846509e-06
+          },
+          {
+            "model": "rolling_250_alpha10",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.039186877,
+            "mean_brier_edge_vs_uniform": -7.858854e-06
+          },
+          {
+            "model": "markov_120_alpha20",
+            "straight_hits": 0,
+            "mean_log_score_edge_vs_uniform": -0.003723432,
+            "mean_brier_edge_vs_uniform": -7.74944e-07
+          }
+        ],
+        "repeatedly_inspected_not_independent_holdout": true
+      },
+      "recent_rounds": [
+        {
+          "round": 7134,
+          "draw_date": "2026-12-11",
+          "data_cutoff_round": 7133,
+          "actual": "6709",
+          "selected_number": "1506",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "1506",
+          "uniform_hit": false
+        },
+        {
+          "round": 7133,
+          "draw_date": "2026-12-10",
+          "data_cutoff_round": 7132,
+          "actual": "8050",
+          "selected_number": "4967",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "4967",
+          "uniform_hit": false
+        },
+        {
+          "round": 7132,
+          "draw_date": "2026-12-09",
+          "data_cutoff_round": 7131,
+          "actual": "2909",
+          "selected_number": "7773",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "7773",
+          "uniform_hit": false
+        },
+        {
+          "round": 7131,
+          "draw_date": "2026-12-08",
+          "data_cutoff_round": 7130,
+          "actual": "2120",
+          "selected_number": "5884",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "5884",
+          "uniform_hit": false
+        },
+        {
+          "round": 7130,
+          "draw_date": "2026-12-07",
+          "data_cutoff_round": 7129,
+          "actual": "2921",
+          "selected_number": "5144",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "5144",
+          "uniform_hit": false
+        },
+        {
+          "round": 7129,
+          "draw_date": "2026-12-04",
+          "data_cutoff_round": 7128,
+          "actual": "4686",
+          "selected_number": "4819",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "4819",
+          "uniform_hit": false
+        },
+        {
+          "round": 7128,
+          "draw_date": "2026-12-03",
+          "data_cutoff_round": 7127,
+          "actual": "7416",
+          "selected_number": "3605",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "3605",
+          "uniform_hit": false
+        },
+        {
+          "round": 7127,
+          "draw_date": "2026-12-02",
+          "data_cutoff_round": 7126,
+          "actual": "4101",
+          "selected_number": "3936",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "3936",
+          "uniform_hit": false
+        },
+        {
+          "round": 7126,
+          "draw_date": "2026-12-01",
+          "data_cutoff_round": 7125,
+          "actual": "4268",
+          "selected_number": "1956",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "1956",
+          "uniform_hit": false
+        },
+        {
+          "round": 7125,
+          "draw_date": "2026-11-30",
+          "data_cutoff_round": 7124,
+          "actual": "9548",
+          "selected_number": "0237",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "0237",
+          "uniform_hit": false
+        },
+        {
+          "round": 7124,
+          "draw_date": "2026-11-27",
+          "data_cutoff_round": 7123,
+          "actual": "2650",
+          "selected_number": "5862",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "5862",
+          "uniform_hit": false
+        },
+        {
+          "round": 7123,
+          "draw_date": "2026-11-26",
+          "data_cutoff_round": 7122,
+          "actual": "9822",
+          "selected_number": "9445",
+          "selected_model": "uniform",
+          "selected_hit": false,
+          "uniform_number": "9445",
+          "uniform_hit": false
+        }
+      ],
+      "all_rounds_checked_against_archive": true,
+      "independently_verified_prepublished_forecasts": false,
+      "bank_primary_all_rounds_verified": false,
+      "prediction_skill_confirmed": false,
+      "automatic_model_promotion_authorized": false,
+      "actual_purchase": false
+    },
     "description": "All draws from round 2 are retrospectively reconstructed each generation; no actual pre-issued prediction or independent confirmation."
   },
   "latest_research_forecast": {
     "version": "numbers4-latest-research-forecast-v1",
-    "source": "validated_single_ticket_replay",
+    "source": "validated_research_evolution",
     "target_round": 7135,
     "data_cutoff_round": 7134,
     "number": "5018",
     "model": "uniform",
-    "research_generation": null,
-    "computed_at_jst": "2026-12-12T17:38:30+09:00",
+    "research_generation": 102,
+    "computed_at_jst": "2026-12-12T17:39:06+09:00",
     "archive_git_blob_sha1": "2dd20129239b84de8ddf1e9f240724ac8adc1609",
     "status": "research_only_not_issued_not_purchased",
     "actual_purchase": false,
     "officially_verified": false,
     "prediction_skill_confirmed": false,
-    "last_changed_at_jst": "2026-12-12T17:38:31+09:00",
+    "last_changed_at_jst": "2026-12-12T17:39:24+09:00",
     "changed_since_previous_snapshot": true
   },
   "online_operations": {
@@ -444,10 +722,10 @@
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
     "rule_checked_at_jst": "2026-12-12T17:38:25+09:00",
-    "rule_audit_age_hours": 0.002,
+    "rule_audit_age_hours": 0.017,
     "secondary_feed_status": "appended_secondary_history_not_officially_verified",
     "secondary_checked_at_jst": "2026-12-12T17:38:24+09:00",
-    "secondary_audit_age_hours": 0.002,
+    "secondary_audit_age_hours": 0.017,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -462,7 +740,7 @@
     "official_ingestion": {
       "state": "access_denied",
       "checked_at_jst": "2026-12-12T15:32:49+09:00",
-      "age_hours": 2.095,
+      "age_hours": 2.11,
       "bank_rows": 0,
       "rakuten_rows": 245,
       "matched_rows": 0,
@@ -560,7 +838,6 @@
   "source_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "issuance_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "warnings": [
-    "研究自己進化の第2回からの再解析が現在の二次履歴より古いため、最新の評価値を保留しています。",
     "予測AI自動学習に使える銀行照合済み当せん結果は現在0件です。",
     "Numbers4の2公開元照合済み結果が未登録です。公式銀行の取得に失敗した場合は採点しません。",
     "楽天宝くじの結果は参考情報です。銀行未照合のため、事前発行予測の正式採点には使いません。",
