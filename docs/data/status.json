@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-17T12:06:55+09:00",
+  "generated_at_jst": "2026-12-17T15:24:10+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -695,7 +695,7 @@
     "officially_verified": false,
     "prediction_skill_confirmed": false,
     "last_changed_at_jst": "2026-12-17T12:06:55+09:00",
-    "changed_since_previous_snapshot": true
+    "changed_since_previous_snapshot": false
   },
   "online_operations": {
     "version": "numbers4-online-production-monitor-status-v1",
@@ -704,10 +704,10 @@
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
     "rule_checked_at_jst": "2026-12-17T12:05:18+09:00",
-    "rule_audit_age_hours": 0.027,
+    "rule_audit_age_hours": 3.315,
     "secondary_feed_status": "appended_secondary_history_not_officially_verified",
     "secondary_checked_at_jst": "2026-12-17T12:05:16+09:00",
-    "secondary_audit_age_hours": 0.028,
+    "secondary_audit_age_hours": 3.315,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -721,8 +721,8 @@
     "version": "numbers4-operational-health-v1",
     "official_ingestion": {
       "state": "access_denied",
-      "checked_at_jst": "2026-12-17T06:43:06+09:00",
-      "age_hours": 5.397,
+      "checked_at_jst": "2026-12-17T15:23:53+09:00",
+      "age_hours": 0.005,
       "bank_rows": 0,
       "rakuten_rows": 248,
       "matched_rows": 0,
