@@ -1,30 +1,30 @@
 {
   "version": "numbers4-historical-archive-v1",
   "status": "secondary_public_mirrors_agree_not_officially_verified",
-  "record_count": 7136,
+  "record_count": 7137,
   "first_round": 1,
-  "last_round": 7136,
+  "last_round": 7137,
   "first_draw_date": "1994-10-07",
-  "last_draw_date": "2026-12-15",
-  "latest_number": "6102",
-  "git_blob_sha1": "b2c96bf112dbed1516f06f98e663a664ef0852ca",
+  "last_draw_date": "2026-12-16",
+  "latest_number": "4490",
+  "git_blob_sha1": "27a3ba740ba69fbad097c9875ba5ac0190b2dd9a",
   "officially_verified": false,
   "forecast_grading_authorized": false,
   "source_independence_not_established": true,
   "cross_source_number_mismatches": 0,
   "evidence_scope": "two_public_GitHub_archives_exact_numbers_agree_bank_first_party_not_verified_same_upstream_possible",
-  "imported_as_of_jst_date": "2026-12-16",
+  "imported_as_of_jst_date": "2026-12-17",
   "public_source_revisions": [
     {
-      "url": "https://github.com/hazimekom/numbers4-api/blob/8c44167cd82008957ffbdf9931d936faf2b47d9f/data/numbers4_results_v2.csv",
-      "commit_sha": "8c44167cd82008957ffbdf9931d936faf2b47d9f",
-      "blob_sha": "61ccebd5889959ae4322ac641be202d02658170f",
+      "url": "https://github.com/hazimekom/numbers4-api/blob/0ebccf9e7291951411fbd6651bd6cb3b17ad2c59/data/numbers4_results_v2.csv",
+      "commit_sha": "0ebccf9e7291951411fbd6651bd6cb3b17ad2c59",
+      "blob_sha": "a9be6907c7bc6e4a6681043212d11e5520789e94",
       "provides": "round_date_result"
     },
     {
-      "url": "https://github.com/kodai721229/kujilab/blob/50860ecc50a566fb78fd0b676ced6f14d6e26255/public/data/numbers4.json",
-      "commit_sha": "50860ecc50a566fb78fd0b676ced6f14d6e26255",
-      "blob_sha": "7ab4f7be22442c2e9cfa42eae6ba36d7ee1c5329",
+      "url": "https://github.com/kodai721229/kujilab/blob/0dba908da4afcf46d271bd9f9722f830bdb0da3f/public/data/numbers4.json",
+      "commit_sha": "0dba908da4afcf46d271bd9f9722f830bdb0da3f",
+      "blob_sha": "057b1a94ff76a92b887dffa7c0484bd33c6bd3bd",
       "provides": "round_result"
     }
   ]
