@@ -3,9 +3,10 @@ name: Numbers4 Verified Auto-Learning and Gated Champion
 on:
   workflow_dispatch:
   schedule:
-    # 16:05 JST (shadow freeze), 22:45 JST (proof/evaluation), 10:15 JST retry.
+    # 16:05 JST and 17:15 retry, 22:45 proof/evaluation, 10:15 JST retry.
     # GitHub schedule delays are possible. Runtime refuses after the 18:00 cutoff.
     - cron: '5 7 * * 1-5'
+    - cron: '15 8 * * 1-5'
     - cron: '45 13 * * 1-5'
     - cron: '15 1 * * 2-6'
 
@@ -46,41 +47,38 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python - <<'PY'
-          import json
-          from datetime import datetime, time
+          import os
+          from datetime import datetime
           from pathlib import Path
           from numbers4_agent.sources import JST
-          from numbers4_agent.automatic_learning import (
-              DEADLINE_CLOCK, freeze_shadow, _verified, apply_policy)
+          from numbers4_agent.automatic_learning import scheduled_shadow, apply_policy
           from numbers4_agent.publication_witness import verify_and_record
-          from numbers4_agent.draw_schedule import target_for_date
 
           root=Path('.')
-          now=datetime.now(JST)
           # Validate GitHub server push run BEFORE any candidate evaluation.
           proof=verify_and_record(root)
           print('Third-party push-run witnesses:',proof['total_verified_witnesses'])
-          result=apply_policy(root,now=now)
+          result=apply_policy(root)
           print('Champion:',result['production_champion'],
                 'verified prospective draws:',result['eligible_prospective_draws'],
                 'action:',result['action'],
                 'blocker:',result['integrity_blocker'])
 
-          if now.time()<DEADLINE_CLOCK:
-              item=target_for_date(root,now.date().isoformat())
-              if item is None:
-                  print('Shadow blocked: no reviewed official schedule entry')
-              else:
-                  verified=_verified(root)
-                  if verified and verified[-1]['round']==item['round']-1:
-                      frozen=freeze_shadow(root,target_round=item['round'],
-                                          draw_date=item['draw_date'],now=now)
-                      print('Predraw research shadow:',frozen['status'],
-                            frozen['round'])
-                  else:
-                      print('Shadow blocked: immediate previous bank result unavailable')
-          else:
-              print('Outside freeze window')
+          attempt = scheduled_shadow(root, datetime.now(JST))
+          state = attempt['status']
+          print('Pre-draw:', attempt)
+          if state == 'no_reviewed_schedule':
+              print('::warning::No pre-draw record. Review the official draw number and date.')
+          if state == 'missing_previous_verified_draw':
+              print('::warning::No pre-draw record. Missing bank/Rakuten match for round',
+                    attempt['required_round'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              print('### Pre-draw STRAIGHT / BOX', attempt['draw_date'], file=summary)
+              print('- Freeze attempt:', state, file=summary)
+              print('- Confirmed GitHub witnesses:', proof['total_verified_witnesses'], file=summary)
+              print('- Verified BOX comparisons:', result['box_research']['evaluated_draws'], file=summary)
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              print('PREDRAW_STATE=' + state, file=env)
           PY
             git diff --exit-code -- data/issued_forecasts.jsonl data/source_observations.jsonl data/auto_verified_draws.jsonl
             for output in data/shadow_forecasts.jsonl data/shadow_publication_witnesses.jsonl data/production_champion.json research/prospective_auto_learning_status.json; do
@@ -90,7 +88,7 @@ jobs:
             if [ -n "$unexpected" ]; then echo "::error::Unexpected staged path: $unexpected"; exit 1; fi
             if git diff --cached --quiet; then echo 'No auto-learning changes'; exit 0; fi
             shadow_changed="$(git diff --cached --name-only | grep -Fx 'data/shadow_forecasts.jsonl' || true)"
-            git commit -m 'research: publish verified pre-draw shadow and evidence-gated champion assessment'
+            git commit -m "research: assess champion and record pre-draw status"
             if git push origin HEAD:main; then
               echo 'Audited automatic learning state published'
               if [ -n "$shadow_changed" ]; then
@@ -104,6 +102,11 @@ jobs:
             fi
             if [ "$attempt" -eq 3 ]; then echo '::error::Could not publish without racing main'; exit 1; fi
           done
+      - name: Reject a missed freeze for a reviewed draw after the final scheduled retry
+        if: github.event.schedule == '15 8 * * 1-5' && env.PREDRAW_STATE == 'missing_previous_verified_draw'
+        run: |
+          echo "::error::The approved draw is missing its prior verified outcome. No forecast was frozen."
+          exit 1
       - name: Summarize training and promotion (no ticket purchases)
         if: always()
         run: |

@@ -10,7 +10,7 @@ from numbers4_agent.automatic_learning import (
     VERSION, PROTOCOL_HASH, SPECS, FORECAST_PATH, WITNESS_PATH,
     CHAMPION_PATH, STATUS_PATH, _candidate_models, _probability,
     _training_hash, _verified, assess, apply_policy, freeze_shadow,
-    read_champion, recommend_champion,
+    read_champion, recommend_champion, scheduled_shadow,
 )
 from numbers4_agent.sources import JST
 from numbers4_agent.store import append, load, file_hash
@@ -113,6 +113,52 @@ class AutomaticLearningTests(unittest.TestCase):
         witness(self.root,load(self.root/FORECAST_PATH)[0],hour=19)
         with self.assertRaisesRegex(ValueError,"pre-draw GitHub"):
             assess(self.root)
+
+    def test_scheduled_outcomes_do_not_invent_a_freeze(self):
+        self.assertEqual(scheduled_shadow(self.root,self.now)["status"],"no_reviewed_schedule")
+        approve(self.root)
+        self.assertEqual(scheduled_shadow(self.root,self.now)["status"],"missing_previous_verified_draw")
+        self.assertEqual(scheduled_shadow(self.root,self.now.replace(hour=18))["status"],"outside_freeze_window")
+        self.assertFalse((self.root/FORECAST_PATH).exists())
+        self.prepare()
+        scheduled_shadow(self.root,self.now)
+        self.assertEqual(scheduled_shadow(self.root,self.now.replace(hour=17))["status"],"already_frozen")
+        row=load(self.root/FORECAST_PATH)[0]
+        witness(self.root,row)
+        official(self.root,"0134",7105,DAY)
+        box=assess(self.root)["box_research"]
+        self.assertEqual((box["warmup_draws"],box["evaluated_draws"]),(1,0))
+
+    def test_unordered_box_score_requires_witness_and_can_never_promote(self):
+        days=[]
+        day=self.now.date()-timedelta(days=1)
+        while len(days)<30:
+            if day.weekday()<5:
+                days.append(day.isoformat())
+            day-=timedelta(days=1)
+        for i, stamp in enumerate(reversed(days)):
+            official(self.root,str(i%10)*4,7075+i,stamp)
+        approve(self.root)
+        scheduled_shadow(self.root,self.now)
+        row=load(self.root/FORECAST_PATH)[0]
+        self.assertEqual(row["box_research"]["numbers"],["0123"])
+        official(self.root,"3012",7105,DAY)
+        self.assertEqual(assess(self.root)["box_research"]["evaluated_draws"],0)
+        witness(self.root,row)
+        result=assess(self.root)
+        box=result["box_research"]
+        self.assertEqual((box["evaluated_draws"],box["positional_hits"]),(1,1))
+        self.assertFalse(box["production_promotion_authorized"])
+        self.assertEqual(result["eligible_champion"],"uniform")
+        # Even a self-consistent replacement ledger and witness must be reproduced.
+        for path in (FORECAST_PATH,WITNESS_PATH):
+            (self.root/path).unlink()
+        changed={k:v for k,v in row.items() if k not in {"previous_sha256","event_sha256"}}
+        changed["box_research"]["numbers"]=["5678"]
+        witness(self.root,append(self.root/FORECAST_PATH,changed))
+        result=assess(self.root)
+        self.assertEqual(result["integrity_blocker"],"box_forecast_changed_after_publication")
+        self.assertEqual(result["box_research"]["evaluated_draws"],0)
 
     def test_verified_prepublished_data_scored_but_500_draw_gate_blocks(self):
         self.prepare()

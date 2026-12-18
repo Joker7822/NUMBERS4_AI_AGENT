@@ -61,6 +61,7 @@ test('round-two replay is historical only and never published as a winning predi
   // This isolated 4-round legacy replay fixture is not the latest 7103-round
   // generation. Remove that unrelated projection instead of fabricating its evidence.
   delete s.research_evolution;
+  delete s.box_strategy; // Discard the full-archive projection for this 4-round fixture.
   s.historical_archive={
     status:'secondary_public_mirrors_agree_not_officially_verified',
     record_count:4,first_round:1,last_round:4,
@@ -136,6 +137,7 @@ test('BOX finance is never mistaken for actual purchases or STRAIGHT outcomes',(
   const bought=online.evaluated_draws-2;
   const spend=bought*200;
   const payout=42000;
+  delete s.box_strategy; // This fixture replaces the underlying payout evidence.
   online.retrospective_box_finance={
     version:'numbers4-retrospective-box-one-finance-v2',
     status:'historical_simulation_only_not_actual_purchase',
@@ -267,6 +269,7 @@ test('new one-ticket reports never validate as five-ticket portfolios',()=>{
   online.next_research_candidate.numbers=[old[0]];
   delete online.retrospective_finance;
   delete online.retrospective_box_finance;
+  delete s.box_strategy;
   assert.doesNotThrow(()=>normalizeStatus(s));
   online.next_research_candidate.numbers=[old[0],old[0]];
   assert.throws(()=>normalizeStatus(s),/再現予測/);

@@ -1,3 +1,4 @@
+import {validateBoxStrategy} from "./box-strategy.mjs?v=20261219";
 // Pure validator. Distinguish bank/Rakuten matching records from manual claims.
 export const VERSION="numbers4-dashboard-v1";
 const safeDigits=n=>typeof n==="string"&&/^[0-9]{4}$/.test(n);
@@ -495,7 +496,7 @@ export function normalizeStatus(s){
     const state=(x,allowed)=>x&&allowed.includes(x.state);
     const i=h?.official_ingestion, c=h?.schedule, t=h?.training, p=h?.publication, q=h?.prospective;
     if(h?.version!=="numbers4-operational-health-v1"||h.actual_purchase!==false||h.promotion_authorized_by_monitor!==false||h.max_ingestion_age_hours!==96||
-       !state(i,["not_checked","invalid_evidence","stale","publisher_disagreement","access_denied","no_matches","matched"])||
+       !state(i,["not_checked","invalid_evidence","stale","publisher_disagreement","access_denied","no_matches","matched","latest_unmatched"])||
        !Array.isArray(i.denied_publishers)||i.denied_publishers.some(x=>!["mizuhobank","rakuten"].includes(x))||
        (["not_checked","invalid_evidence"].includes(i.state)?
          [i.checked_at_jst,i.age_hours,i.bank_rows,i.rakuten_rows,i.matched_rows,i.skipped_requests].some(x=>x!==null):
@@ -510,6 +511,7 @@ export function normalizeStatus(s){
       throw new Error("運用診断の形式・証拠が不正です");
     }
   }
+  validateBoxStrategy(s);
   const ageMinutes=(Date.now()-Date.parse(s.generated_at_jst))/60000;
   // Scheduled research runs every 120 minutes; allow a 30-minute Actions delay.
   return {...s,ageMinutes,stale:ageMinutes>150||ageMinutes< -5};

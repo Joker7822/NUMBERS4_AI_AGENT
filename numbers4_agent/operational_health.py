@@ -23,6 +23,21 @@ def _count(report, key):
     return value
 
 
+def _latest(report, bank, rakuten, matched):
+    # Earlier compact summaries had counts only.
+    if "latest_observed_round" not in report and "latest_matched_round" not in report:
+        return {}
+    observed = report["latest_observed_round"]
+    joint = report["latest_matched_round"]
+    for value, count in ((observed, max(bank, rakuten)), (joint, matched)):
+        if (value is None) != (count == 0) or (
+                value is not None and (type(value) is not int or value < count)):
+            raise ValueError("invalid latest publisher round")
+    if joint is not None and joint > observed:
+        raise ValueError("matched round exceeds published round")
+    return {"latest_observed_round": observed, "latest_matched_round": joint}
+
+
 def compact_ingestion(report: dict) -> dict:
     """Persist only counters and publisher names, not arbitrary error messages."""
     if (report.get("version") != "numbers4-official-fetch-v1"
@@ -49,6 +64,7 @@ def compact_ingestion(report: dict) -> dict:
         "checked_at_jst": stamp, "status": status, "bank_rows": bank,
         "rakuten_rows": rakuten, "publisher_matched_rows": matched,
         "new_verified_rows": new, "denied_publishers": sorted(denied),
+        **_latest(report, bank, rakuten, matched),
         "requests_skipped_after_access_denial": _count(report, "requests_skipped_after_access_denial"),
         "ledger_sha256": ledger, "actual_purchase": False,
     }
@@ -77,11 +93,14 @@ def ingestion_health(root: Path, now: datetime) -> dict:
                 or (r["status"] == "blocked_no_bank_verified_results" and matched)
                 or r["ledger_sha256"] != file_hash(root / "data/auto_verified_draws.jsonl")):
             raise ValueError("invalid or mismatched ingestion evidence")
+        latest = _latest(r, bank, rakuten, matched)
         state = ("stale" if age > MAX_AGE_HOURS else
                  "publisher_disagreement" if r["status"] == "publisher_disagreement" else
                  "access_denied" if denied else
-                 "no_matches" if not matched else "matched")
-        return {"state": state, "checked_at_jst": stamp.astimezone(JST).isoformat(timespec="seconds"),
+                 "no_matches" if not matched else
+                 "latest_unmatched" if latest.get("latest_observed_round") != latest.get("latest_matched_round")
+                 else "matched")
+        return {"state": state, **latest, "checked_at_jst": stamp.astimezone(JST).isoformat(timespec="seconds"),
                 "age_hours": round(max(0, age), 3), "bank_rows": bank,
                 "rakuten_rows": rakuten, "matched_rows": matched,
                 "denied_publishers": denied, "skipped_requests": skipped}

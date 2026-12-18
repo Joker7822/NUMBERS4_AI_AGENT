@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 from math import log
 
+from .box_strategy import forecast as box_forecast
 from .rules import PlayType, validate_play
 
 MODEL_RESEARCH = "positional-dirichlet-research-v1"
@@ -27,6 +28,14 @@ def ranked_candidates(history: list[dict], target_round: int, *,
         raise ValueError("duplicate training round")
     for r in rows:
         validate_play(r["winning_number"], "straight")
+    if mode is PlayType.BOX:
+        box = box_forecast(rows, target_round, count=count, method=method)
+        return {
+            **box, "mode": mode.value, "model_version": box["version"] + "/" + box["model"],
+            "data_cutoff_round": rows[-1]["round"] if rows else None,
+            "confidence": "not_established", "purchase_authorized": False,
+            "scope": "research_candidate_only_not_issued",
+        }
     recent = rows[-250:]
     use_empirical = method == "positional" and len(recent) >= 30
     probabilities = [[0.1] * 10 for _ in range(4)]

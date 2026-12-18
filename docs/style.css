@@ -54,7 +54,17 @@ h1{font-size:clamp(27px,4.4vw,48px);letter-spacing:-.7px;margin:14px 0}
 main [id]{scroll-margin-top:12px}
 .data-row>*{min-width:0;overflow-wrap:anywhere}
 .data-row strong{text-align:right}
-#latest-candidate-numbers{grid-template-columns:minmax(0,240px)}
+#latest-candidate-numbers{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+#latest-candidate-numbers .ticket{padding:16px 10px}
+#latest-candidate-numbers strong{font-size:32px;letter-spacing:.13em;margin:4px 0}
+#latest-candidate-numbers small{font-size:13px;line-height:1.65}
+#latest-candidate-numbers .box-pick{background:#271f1a;border-color:#624b34}
+#latest-candidate-numbers .box-pick strong{color:#ffbe76}
+.candidate-detail{margin-top:15px;font-size:13px}
+.candidate-detail summary{cursor:pointer;color:var(--accent)}
+.box-comparison-table td:not(:first-child),.box-comparison-table th:not(:first-child){text-align:right;white-space:nowrap}
+.box-comparison-table th[scope=row]{white-space:nowrap}
+.box-comparison-table td{font-variant-numeric:tabular-nums}
 @media(max-width:840px){.overview .stats,.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.hero{padding:22px 0 18px}.topbar{gap:8px}.brand{gap:8px}.overview .stat,.overview-metric{padding:12px}.overview-heading span{font-size:11px}.data-row{flex-direction:column;gap:5px}.data-row strong{text-align:left}.section-nav{gap:6px}.section-nav a{padding:8px 10px}.panel-head h2,#integrated-research-audit h2{font-size:18px}.subtle{font-size:13px}.ticket-grid,.grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){.overview .stats,.overview-grid{grid-template-columns:minmax(0,1fr)}.brand-name strong{font-size:11px}}
