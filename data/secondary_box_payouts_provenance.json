@@ -1,15 +1,15 @@
 {
   "version": "numbers4-secondary-box-payouts-v1",
   "status": "single_secondary_publisher_not_bank_verified",
-  "git_blob_sha1": "6fc2bf7f114a79cae97aed4ed21985b296948f2b",
-  "record_count": 7138,
+  "git_blob_sha1": "98c5fa60d7065b14138a9d913996b432e05f0a9b",
+  "record_count": 7139,
   "first_round": 1,
-  "last_round": 7138,
+  "last_round": 7139,
   "first_draw_date": "1994-10-07",
-  "last_draw_date": "2026-12-17",
+  "last_draw_date": "2026-12-18",
   "first_number": "1149",
-  "latest_number": "7147",
-  "eligible_box_draws": 7130,
+  "latest_number": "3339",
+  "eligible_box_draws": 7131,
   "ineligible_box_draws": 8,
   "ticket_price_yen": 200,
   "bank_primary_payouts_verified": false,
@@ -17,11 +17,11 @@
   "forecast_grading_authorized": false,
   "actual_purchase_records_present": false,
   "source": {
-    "url": "https://github.com/hazimekom/numbers4-api/blob/dd887b77484c740aeacf411829532a8ff348eb27/data/numbers4_results_v2.csv",
-    "commit_sha": "dd887b77484c740aeacf411829532a8ff348eb27",
-    "blob_sha": "c56239fca5e4de9de1d54ef710f39606e304ef13"
+    "url": "https://github.com/hazimekom/numbers4-api/blob/38b86a872c16fd5367470744aa5a9e207c2e5ed3/data/numbers4_results_v2.csv",
+    "commit_sha": "38b86a872c16fd5367470744aa5a9e207c2e5ed3",
+    "blob_sha": "f76ab17cac863b5beb582977da4e69c1a43f52dc"
   },
-  "other_source_number_crosscheck": "https://github.com/kodai721229/kujilab/blob/e19ad9facb6654ce7bf0aef08deb4ed1dd0a2367/public/data/numbers4.json",
+  "other_source_number_crosscheck": "https://github.com/kodai721229/kujilab/blob/0b569cd83918bef26a4606e5f99f29c8a1935c34/public/data/numbers4.json",
   "official_rule_url": "https://www.mizuhobank.co.jp/takarakuji/products/numbers/index.html",
   "interpretation": "Historical secondhand BOX payouts; blank means all four digits same and BOX application ineligible. No purchases."
 }
