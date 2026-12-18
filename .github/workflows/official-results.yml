@@ -190,6 +190,7 @@ jobs:
           print('- Mizuho bank observations: '+str(r['bank_rows']))
           print('- Rakuten observations: '+str(r['rakuten_rows']))
           print('- Bank+secondary matched: '+str(r['publisher_matched_rows']))
+          print('- Latest observed / jointly matched round:', r['latest_observed_round'], '/', r['latest_matched_round'])
           print('- Newly appended verified: '+str(r['new_verified_rows']))
           print('- Errors: '+str(len(r['errors'])))
           PY
@@ -209,6 +210,9 @@ jobs:
           if report['publisher_matched_rows'] == 0:
               print('::error::Official Numbers4 ingestion BLOCKED: zero independent bank/Rakuten matches. '
                     'See source diagnostics artifact and the persistent source-ingestion issue.')
+              raise SystemExit(1)
+          if report['latest_matched_round'] != report['latest_observed_round']:
+              print('::error::Only earlier draws matched. Latest observed round still lacks two publishers.')
               raise SystemExit(1)
           print('Officially corroborated published draws:', report['publisher_matched_rows'])
           PY

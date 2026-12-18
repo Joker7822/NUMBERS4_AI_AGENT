@@ -15,6 +15,7 @@ from .store import file_hash, load
 from .historical_archive import archive_summary, load_archive
 from .finance import load_payouts, summarize_reconstruction
 from .box_finance import load_box_payouts, simulate_box
+from .box_strategy import compare as compare_box
 from .online_learning import VERSION as ONLINE_VERSION
 from .online_ops import snapshot as operational_snapshot
 from .operational_health import snapshot as health_snapshot
@@ -274,6 +275,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "required_prospective_draws": prospective["required_prospective_draws"],
         "integrity_blocker": prospective["integrity_blocker"],
         "model_assessments": prospective["model_assessments"],
+        "box_research": prospective["box_research"],
         "model_code_from_search_results_executed": False,
         "unverified_secondary_training_authorized": False,
         "actual_purchase": False,
@@ -343,6 +345,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         research = report.get("research_unverified_history", {})
         if research.get("prediction_skill_confirmed") is not False or research.get("production_promotion_allowed") is not False:
             raise ValueError("unauthorized research-to-production claim")
+    box_strategy = None
     replay_path=root/"research/online_replay.json"
     round_path=root/"research/online_round_predictions.csv"
     if replay_path.is_file() and round_path.is_file():
@@ -405,6 +408,8 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
                     if box_verified!=box_finance:
                         raise ValueError("simulated BOX wins or finances differ from source evidence")
                     online["retrospective_box_finance"]=box_verified
+                    box_strategy = compare_box(archive_rows, history, box_payouts,
+                                               archive["git_blob_sha1"], box_meta["git_blob_sha1"])
                 else:
                     warnings.append("ボックスの仮想収支はまだ再計算されていません。")
             else:
@@ -435,6 +440,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "historical_research": walk_forward(root),
         "historical_archive": archive,
         "online_prequential_replay": online,
+        "box_strategy": box_strategy,
         "research_evolution": evolution,
         "latest_research_forecast": _add_change_metadata(
             root, latest_research_forecast(archive, evolution, online), now),

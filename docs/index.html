@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>NUMBERS4 AI AGENT | EVIDENCE DASHBOARD</title>
-  <link rel="stylesheet" href="style.css?v=20261126-cashflow">
-  <script type="module" src="app.js?v=20261126-cashflow"></script>
+  <link rel="stylesheet" href="style.css?v=20261219-box">
+  <script type="module" src="app.js?v=20261219-box"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -40,14 +40,41 @@
           <article class="overview-metric"><h3>公式学習データ</h3><strong id="overview-official">—</strong><p id="overview-ingestion">取得診断未確認</p></article>
           <article class="overview-metric"><h3>独立した将来検証</h3><strong id="overview-prospective">—</strong><progress id="overview-progress" max="1" value="0" aria-label="必要な独立将来検証件数に対する進捗"></progress><p>件数到達だけでは予測力を証明しません。</p></article>
           <article class="overview-metric"><h3>ストレート仮想回収率</h3><strong id="overview-straight">—</strong><p id="overview-straight-net">二次履歴・実購入なし</p></article>
-          <article class="overview-metric"><h3>BOX仮想回収率</h3><strong id="overview-box">—</strong><p id="overview-box-net">二次履歴・実購入なし</p></article>
+          <article class="overview-metric"><h3>従来BOXの仮想回収率</h3><strong id="overview-box">—</strong><p id="overview-box-net">二次履歴・実購入なし</p></article>
         </div>
         <p class="subtle" id="overview-history">履歴の範囲を確認中です。</p>
         <p class="subtle">仮想回収率＝仮想払戻額 ÷ 仮想購入額 × 100。仮想収益率（差引収支 ÷ 購入額）とは別の値です。券種は別々の仮想シナリオで、将来の収益予測ではありません。</p>
       </section>
       <nav class="section-nav" aria-label="ダッシュボード内の項目">
-        <a href="#overview">主要指標</a><a href="#recent-week-forecast-audit">直近7日</a><a href="#integrated-research-audit">回収率・リスク</a><a href="#cashflow-analysis">資金推移</a><a href="#historical-straight-finance">収支明細</a><a href="#online-operations">運用監視</a><a href="#predictive-auto-learning">将来検証</a><a href="#recursive-research-evolution">研究履歴</a>
+        <a href="#overview">主要指標</a><a href="#latest-research-forecast">次回候補・BOX比較</a><a href="#recent-week-forecast-audit">直近7日</a><a href="#integrated-research-audit">回収率・リスク</a><a href="#cashflow-analysis">資金推移</a><a href="#historical-straight-finance">収支明細</a><a href="#online-operations">運用監視</a><a href="#predictive-auto-learning">将来検証</a><a href="#recursive-research-evolution">研究履歴</a>
       </nav>
+      <section class="panel" id="latest-research-forecast">
+        <div class="panel-head"><span>NEXT / RESEARCH ONLY</span><h2>次回の研究候補</h2></div>
+        <p class="subtle">各方式を1口ずつ個別に評価します。いずれも二次履歴を使った研究候補で、未発行・未購入です。画面を開いたままでも2分おきに更新を確認します。</p>
+        <div id="latest-candidate-numbers" class="ticket-grid" aria-label="券種別の研究候補" aria-live="polite"></div>
+        <details class="candidate-detail">
+          <summary>ストレートの計算元と更新日時</summary>
+          <div id="latest-candidate-meta" class="panel-foot">研究候補を確認中です。</div>
+          <div class="data-row"><span>計算元・研究モデル</span><strong id="latest-candidate-source">—</strong></div>
+          <div class="data-row"><span>算出日時</span><strong id="latest-candidate-computed">—</strong></div>
+          <div class="data-row"><span>最終変更日時</span><strong id="latest-candidate-last-change">—</strong></div>
+          <p class="subtle" id="latest-candidate-change">変更状況を確認中です。</p>
+        </details>
+        <h3 class="research-subhead">ボックスの選び方と過去の結果</h3>
+        <p class="subtle" id="box-comparison-state" role="status">比較データを確認中です。</p>
+        <div id="box-comparison" hidden>
+          <div class="research-table-wrap" tabindex="0" role="region" aria-label="同じ口数でのボックス比較">
+            <table class="research-table box-comparison-table">
+              <thead><tr><th scope="col">選び方</th><th scope="col">平均理論率</th><th scope="col">的中</th><th scope="col">過去的中率</th><th scope="col">仮想回収率</th><th scope="col">仮想収支</th></tr></thead>
+              <tbody id="box-strategy-rows"></tbody>
+            </table>
+          </div>
+          <p id="box-comparison-late" class="subtle"></p>
+          <p class="subtle">4種類の数字を使うと1組につき24通りが当せん対象になります。桁別モデルは210組を比較します。的中が多くても回収率が下がる場合があります。</p>
+        </div>
+        <div class="data-row"><span>抽せん前に固定・照合したBOXの比較</span><strong id="box-prospective">未確認</strong></div>
+        <p class="subtle" id="box-evidence-note"></p>
+      </section>
       <section class="panel" id="recent-week-forecast-audit">
         <div class="panel-head"><span>LAST 7 DAYS / JAPAN TIME / EVIDENCE SEPARATED</span><h2>直近7日間の予測番号・当せん結果照合</h2></div>
         <p class="subtle" id="recent-week-window">日本時間で直近7日間の対象日を確認中です。</p>
@@ -171,16 +198,6 @@
         <div class="data-row"><span>公開スナップショット鮮度</span><strong id="health-freshness">未確認</strong></div>
         <p class="subtle">公式ルールの必須文言に変化があれば手動確認対象とし、予測コード・配当・発行済み記録を自動変更しません。監視記録：<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_reference_audit.json" rel="noopener noreferrer">公式情報監査</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_source_audit.json" rel="noopener noreferrer">公開データ監査</a>。</p>
       </section>
-      <section class="panel" id="latest-research-forecast">
-        <div class="panel-head"><span>NEXT / LATEST MODEL RESEARCH</span><h2>最新の予測1口（ストレート・ボックス共通の研究候補）</h2></div>
-        <p class="subtle">新しい研究世代や抽せん履歴の更新で候補が変わった場合は、最新の検証可能な研究1口へ自動で切り替えます。自己進化の評価がまだ終わっていない場合は、現在の履歴を使ったリプレイ候補を暫定表示します。画面を開いたままでも2分おきに最新情報を確認します。ストレートとボックスで番号は共通ですが、ボックスは並び順不問・4桁同一は購入不可です。正式な事前発行・購入実績ではありません。</p>
-        <div id="latest-candidate-meta" class="panel-foot" aria-live="polite">最新の研究予測を読み込み中です。</div>
-        <div id="latest-candidate-numbers" class="ticket-grid" aria-label="最新の研究予測1口"></div>
-        <div class="data-row"><span>計算元・研究モデル</span><strong id="latest-candidate-source">—</strong></div>
-        <div class="data-row"><span>研究予測の算出日時</span><strong id="latest-candidate-computed">—</strong></div>
-        <div class="data-row"><span>表示する予測が最後に変更された日時</span><strong id="latest-candidate-last-change">—</strong></div>
-        <p class="subtle" id="latest-candidate-change" role="status">前回公開分との変更状況を確認中です。</p>
-      </section>
       <div class="columns">
         <section class="panel">
           <div class="panel-head"><span>01 / PUBLISHED RESULT / TRUST</span><h2>直近の公表結果と照合状態</h2></div>
@@ -223,7 +240,7 @@
       </div>
       <div class="columns" id="historical-finance">
         <section class="panel">
-          <div class="panel-head"><span>HISTORY / SIMULATED PROFIT & LOSS</span><h2>ボックス購入の過去シミュレーション収支</h2></div>
+          <div class="panel-head"><span>HISTORY / SIMULATED PROFIT & LOSS</span><h2>従来候補のボックス仮想収支</h2></div>
           <p id="simulation-scope" class="subtle">過去予測と各回の当せん金を照合しています。</p>
           <div class="data-row"><span>仮想購入した有効なボックス口数</span><strong id="simulation-box-tickets">—</strong></div>
           <div class="data-row"><span>4桁同一で購入不可だった候補</span><strong id="simulation-ineligible">—</strong></div>

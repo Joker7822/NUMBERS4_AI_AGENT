@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from numbers4_agent.draw_schedule import reviewed_schedule, target_for_date
+from numbers4_agent.draw_schedule import register_review, reviewed_schedule, target_for_date
 from numbers4_agent.sources import JST
 
 
@@ -30,6 +30,26 @@ class DrawScheduleTests(unittest.TestCase):
         self.write([self.item])
         self.assertEqual(target_for_date(self.root,"2026-11-02"),self.item)
         self.assertIsNone(target_for_date(self.root,"2026-11-03"))
+
+    def test_registration_requires_real_review_and_preserves_existing_evidence(self):
+        def add(**changes):
+            args = dict(target_round=7105, draw_date=self.item["draw_date"],
+                        source_url=self.item["source_url"], human_reviewed=True,
+                        now=datetime(2026,11,2,12,tzinfo=JST))
+            return register_review(self.root, **{**args, **changes})
+        for bad in (dict(human_reviewed=False), dict(source_url="https://example.org/"),
+                    dict(now=datetime(2026,11,2,18,tzinfo=JST))):
+            with self.assertRaises(ValueError):
+                add(**bad)
+            self.assertFalse(self.path.exists())
+        self.assertEqual(add()["entry"],self.item)
+        first=self.path.read_bytes()
+        self.assertEqual(add()["status"], "already_reviewed")
+        with self.assertRaisesRegex(ValueError,"conflicting"):
+            add(target_round=7106)
+        self.assertEqual(first,self.path.read_bytes())
+        add(target_round=7106, draw_date="2026-11-03")
+        self.assertEqual(reviewed_schedule(self.root)[0],self.item)
 
     def test_duplicate_round_or_date_and_unordered_rejected(self):
         for second in (dict(self.item),dict(self.item,round=7106),

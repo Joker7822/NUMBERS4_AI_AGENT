@@ -14,10 +14,12 @@ from math import exp, isfinite, log, prod
 from pathlib import Path
 
 from .online_learning import best_five, positional_probs, uniform_numbers
-from .rules import four_digits
+from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
+from .rules import four_digits, grade_number
 from .sources import JST, automatic_verified_rows, reconcile
 from .store import append, canonical, file_hash, load
-from .draw_schedule import DEADLINE_CLOCK, entry_hash, require_target, validate_forecast_schedule
+from .draw_schedule import (DEADLINE_CLOCK, entry_hash, require_target,
+                             target_for_date, validate_forecast_schedule)
 
 VERSION = "numbers4-prospective-auto-learning-v1"
 FORECAST_PATH = Path("data/shadow_forecasts.jsonl")
@@ -167,6 +169,9 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         "training_sha256": _training_hash(verified),
         "source_status": "bank_primary_rakuten_publication_match",
         "models": spec_models, "baseline_number": reference,
+        # Both BOX choices are covered by the same pre-draw event hash and
+        # GitHub witness. Neither participates in the STRAIGHT promotion rule.
+        "box_research": box_forecast(verified, target_round),
         "champion_at_issue": champion,
         "champion_number": reference if champion == "uniform"
                            else spec_models[champion]["number"],
@@ -183,6 +188,23 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         "issued_forecasts_ledger_unchanged": True,
     }
 
+
+
+def scheduled_shadow(root: Path, now: datetime) -> dict:
+    """Return an explicit non-publication outcome for every blocked or idle run."""
+    now = now.astimezone(JST)
+    day = now.date().isoformat()
+    if now.weekday() >= 5 or now.time() >= DEADLINE_CLOCK:
+        return {"status": "outside_freeze_window", "draw_date": day}
+    item = target_for_date(root, day)
+    if item is None:
+        return {"status": "no_reviewed_schedule", "draw_date": day}
+    rnd = item["round"]
+    verified = _verified(root)
+    if not verified or verified[-1]["round"] != rnd - 1:
+        return {"status": "missing_previous_verified_draw", "draw_date": day,
+                "required_round": rnd - 1, "round": rnd}
+    return freeze_shadow(root, target_round=rnd, draw_date=day, now=now)
 
 
 def recommend_champion(root: Path, target_round: int) -> dict:
@@ -260,6 +282,12 @@ def assess(root: Path) -> dict:
     shadow = load(root / FORECAST_PATH)
     witnesses = _validated_witnesses(root, shadow)
     scored = []
+    box = {
+        "version": BOX_VERSION, "evaluated_draws": 0, "warmup_draws": 0,
+        "positional_hits": 0, "reference_hits": 0,
+        "prediction_skill_confirmed": False, "production_promotion_authorized": False,
+        "actual_purchase": False,
+    }
     gap = None
     if shadow:
         expected_round = shadow[0]["round"]
@@ -303,6 +331,19 @@ def assess(root: Path) -> dict:
                 gap = "baseline_changed_after_publication"
                 break
             number = four_digits(draw["winning_number"])
+            # Older STRAIGHT-only records never receive retrospective BOX picks.
+            if "box_research" in forecast:
+                expected_box = box_forecast(prior, forecast["round"])
+                if canonical(forecast["box_research"]) != canonical(expected_box):
+                    gap = "box_forecast_changed_after_publication"
+                    break
+                if expected_box["model"] == "uniform_distinct":
+                    box["warmup_draws"] += 1
+                else:
+                    box["evaluated_draws"] += 1
+                    for field, key in (("positional_hits", "numbers"),
+                                       ("reference_hits", "reference_numbers")):
+                        box[field] += int(grade_number(expected_box[key][0], number, "box") == "box")
             scored.append({
                 "round": forecast["round"],
                 "baseline_hit": int(number == forecast["baseline_number"]),
@@ -350,6 +391,7 @@ def assess(root: Path) -> dict:
         "eligible_prospective_draws": len(scored),
         "required_prospective_draws": MIN_PROSPECTIVE_DRAWS,
         "model_assessments": evidence,
+        "box_research": box,
         "eligible_champion": selection,
         "current_champion": read_champion(root)["champion"],
         "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",

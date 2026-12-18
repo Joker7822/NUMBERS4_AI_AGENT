@@ -98,6 +98,20 @@ class OfficialFetchTests(unittest.TestCase):
         self.assertEqual(len(cached['rows']),2)
         self.assertFalse(run(self.root)['prospective_skill_confirmed'])
 
+    def test_recovery_requires_the_named_draw_in_this_fetch_before_any_write(self):
+        incomplete = BANK_OCT.split('<tr><th>回別</th><td>第7104回')[0]
+        with self.assertRaisesRegex(ResultFetchError, 'required draw 7104'):
+            sync(self.root, now=self.now, months_back=2, opener=open_mocks(bank=incomplete),
+                 require_round=7104)
+        self.assertEqual(list(self.root.iterdir()), [])
+        report = sync(self.root, now=self.now, months_back=2, opener=open_mocks(), require_round=7104)
+        self.assertEqual(report['latest_matched_round'], 7104)
+        self.assertEqual(report['new_verified_rows'], 2)
+        with self.assertRaisesRegex(ResultFetchError, 'required draw 7104'):
+            sync(self.root, now=self.now, months_back=2, opener=open_mocks(bank=incomplete),
+                 require_round=7104)
+        self.assertEqual(len(corroborated_draws(self.root)),2)
+
     def test_bank_browser_fallback_can_recover_only_explicit_bank_draws(self):
         empty_bank = '<h1>ナンバーズ4抽せん数字一覧表</h1><table><tr><td>回別</td><td></td></tr></table>'
         with patch('numbers4_agent.official_fetch._render_bank_page',

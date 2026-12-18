@@ -12,9 +12,12 @@ from .ledger import issue
 from .models import ranked_candidates
 from .sources import corroborated_draws, record_observation, reconcile
 from .official_fetch import sync
+from .draw_schedule import register_review
+from .operational_health import compact_ingestion, INGESTION_PATH
 from .proof import run as research_proof, save_report
 from .historical_archive import archive_summary
 from .online_learning import write_replay
+from .box_strategy import audit as audit_box
 from .return_audit import audit as audit_returns
 from .payout_research import audit as audit_payouts
 from .integrated_audit import audit as audit_integrated
@@ -47,7 +50,8 @@ def parser() -> argparse.ArgumentParser:
     recommend = sub.add_parser("recommend", help="produce non-issued research candidates")
     recommend.add_argument("--target-round", type=int, required=True)
     recommend.add_argument("--mode", choices=["straight", "box", "set"], default="straight")
-    recommend.add_argument("--method", choices=["champion", "uniform", "positional"], default="champion")
+    recommend.add_argument("--method", choices=["champion", "uniform", "positional"],
+                           help="BOX defaults to positional research, STRAIGHT to champion")
     recommend.add_argument("--count", type=int, default=1)
     publish = sub.add_parser("issue", help="append one explicit advice-only, pre-deadline forecast")
     publish.add_argument("--target-round", type=int, required=True)
@@ -65,6 +69,11 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("assess-challengers", help="audit true prospective official-only candidate metrics")
     sub.add_parser("auto-promote", help="advance or rollback champion ONLY if rigorous gates pass")
     sub.add_parser("audit", help="print snapshot and source conflicts")
+    review = sub.add_parser("register-reviewed-draw", help="append a human-reviewed official draw schedule entry")
+    review.add_argument("--target-round", type=int, required=True)
+    review.add_argument("--draw-date", required=True)
+    review.add_argument("--source-url", required=True, help="official page documenting this exact round/date")
+    review.add_argument("--human-reviewed", action="store_true", required=True)
     sub.add_parser("evaluate", help="grade existing pre-issued tickets against two entered sources")
     sub.add_parser("backtest", help="historical walk-forward, never prospective confirmation")
     returns = sub.add_parser("audit-returns", help="read-only historical random-ticket return audit")
@@ -76,6 +85,7 @@ def parser() -> argparse.ArgumentParser:
     integrated.add_argument("--seed", type=int, default=20261126)
     sub.add_parser("audit-history", help="validate full secondary archive from round 1 (not officially verified)")
     sub.add_parser("replay-history", help="research-only predict each draw starting from round 2")
+    sub.add_parser("benchmark-box", help="compare distinct BOX models on matched historical dates and costs")
     challenger = sub.add_parser("benchmark-straight",
                                help="research-only rolling STRAIGHT models against a uniform reference")
     challenger.add_argument("--split-round", type=int, default=5000,
@@ -113,6 +123,9 @@ def parser() -> argparse.ArgumentParser:
                               help="pages to process this run; next_start_index continues the remaining list")
     fetch = sub.add_parser("fetch-official", help="retrieve bank/Rakuten and verify identical published draw rows")
     fetch.add_argument("--months-back", type=int, default=12)
+    fetch.add_argument("--require-round", type=int,
+                       help="require a fresh two-source match for this round before writing any rows")
+    fetch.add_argument("--save-status", action="store_true", help="save the compact ingestion status for authorized local recovery")
     fetch.add_argument("--bank-browser-fallback", action="store_true",
                        help="render the approved Mizuho result page with Chromium if raw HTML is empty")
     proof = sub.add_parser("prove", help="run preregistration-limited exploratory historical test")
@@ -130,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
             result = record_observation(root, round_number=args.round, draw_date=args.draw_date,
                                         number=args.number, source=args.source, url=args.url)
         elif args.command == "recommend":
+            if args.method is None:
+                args.method = "positional" if args.mode == "box" else "champion"
             if args.method == "champion":
                 if args.count != 1 or args.mode != "straight":
                     raise ValueError("automatic champion is a one-ticket STRAIGHT-only model")
@@ -137,6 +152,9 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 result = ranked_candidates(corroborated_draws(root), args.target_round,
                                            mode=args.mode, count=args.count, method=args.method)
+        elif args.command == "register-reviewed-draw":
+            result = register_review(root, target_round=args.target_round, draw_date=args.draw_date,
+                                     source_url=args.source_url, human_reviewed=args.human_reviewed)
         elif args.command == "freeze-shadow":
             result = freeze_shadow(root, target_round=args.target_round,
                                    draw_date=args.draw_date)
@@ -164,6 +182,8 @@ def main(argv: list[str] | None = None) -> int:
             result = archive_summary(root)
         elif args.command == "replay-history":
             result = write_replay(root)
+        elif args.command == "benchmark-box":
+            result = audit_box(root)
         elif args.command == "benchmark-straight":
             result = write_straight_benchmark(root, output=args.output,
                                               split_round=args.split_round)
@@ -200,7 +220,12 @@ def main(argv: list[str] | None = None) -> int:
                                         batch_size=args.batch_size)
         elif args.command == "fetch-official":
             result = sync(root, months_back=args.months_back,
-                          bank_browser_fallback=args.bank_browser_fallback)
+                          bank_browser_fallback=args.bank_browser_fallback, require_round=args.require_round)
+            if args.save_status:
+                path = root / INGESTION_PATH
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(compact_ingestion(result), ensure_ascii=False,
+                                           indent=2) + "\n", encoding="utf-8")
         elif args.command == "prove":
             result = save_report(root, root / args.output)
         elif args.command == "build-dashboard":
