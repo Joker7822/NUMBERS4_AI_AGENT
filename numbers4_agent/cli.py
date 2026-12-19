@@ -50,8 +50,8 @@ def parser() -> argparse.ArgumentParser:
     recommend = sub.add_parser("recommend", help="produce non-issued research candidates")
     recommend.add_argument("--target-round", type=int, required=True)
     recommend.add_argument("--mode", choices=["straight", "box", "set"], default="straight")
-    recommend.add_argument("--method", choices=["champion", "uniform", "positional"],
-                           help="BOX defaults to positional research, STRAIGHT to champion")
+    recommend.add_argument("--method", choices=["champion", "uniform", "positional", "expanding"],
+                           help="BOX/SET default to positional, STRAIGHT to champion. Expanding is STRAIGHT research.")
     recommend.add_argument("--count", type=int, default=1)
     publish = sub.add_parser("issue", help="append one explicit advice-only, pre-deadline forecast")
     publish.add_argument("--target-round", type=int, required=True)
@@ -86,6 +86,7 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("audit-history", help="validate full secondary archive from round 1 (not officially verified)")
     sub.add_parser("replay-history", help="research-only predict each draw starting from round 2")
     sub.add_parser("benchmark-box", help="compare distinct BOX models on matched historical dates and costs")
+    sub.add_parser("benchmark-set", help="compare exact and unordered SET hits on the same dates as BOX")
     challenger = sub.add_parser("benchmark-straight",
                                help="research-only rolling STRAIGHT models against a uniform reference")
     challenger.add_argument("--split-round", type=int, default=5000,
@@ -144,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
                                         number=args.number, source=args.source, url=args.url)
         elif args.command == "recommend":
             if args.method is None:
-                args.method = "positional" if args.mode == "box" else "champion"
+                args.method = "champion" if args.mode == "straight" else "positional"
             if args.method == "champion":
                 if args.count != 1 or args.mode != "straight":
                     raise ValueError("automatic champion is a one-ticket STRAIGHT-only model")
@@ -184,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
             result = write_replay(root)
         elif args.command == "benchmark-box":
             result = audit_box(root)
+        elif args.command == "benchmark-set":
+            result = audit_box(root)["set_strategy"]
         elif args.command == "benchmark-straight":
             result = write_straight_benchmark(root, output=args.output,
                                               split_round=args.split_round)

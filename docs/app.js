@@ -1,4 +1,4 @@
-import {normalizeStatus} from "./dashboard.mjs?v=20261219-box";
+import {normalizeStatus} from "./dashboard.mjs?v=20261219-set";
 import {normalizeIntegratedResearch} from "./integrated-research.mjs?v=20261126";
 import {loadPublicSnapshots,createRefreshGate,shouldAutoRefresh,recoveryPercent} from "./dashboard-refresh.mjs?v=20261126";
 import {chartData,drawChart} from "./cashflow-chart.mjs?v=20261126";
@@ -50,6 +50,43 @@ function renderBoxComparison(data,grid) {
   set("box-comparison-late",late.tickets?
     "第5,001回以降の"+late.tickets.toLocaleString("ja-JP")+"口では、一様選択が"+late.uniform_distinct.hits+
     "回、桁別モデルが"+late.positional_distinct.hits+"回的中。将来の優位性は未確認です。":"後半の比較対象はまだありません。");
+}
+function renderAdditionalResearch(data,grid){
+  const e=data.expanding_straight,s=data.box_strategy?.set_strategy;
+  const sep=n=>n.toLocaleString("ja-JP");
+  byId("expanding-panel").hidden=!e;
+  if(e){
+    set("expanding-pick","第"+e.next.target_round+"回　"+e.next.numbers[0]+"（未発行）");
+    const hits=c=>c?sep(c.evaluated_draws)+"回中、全期間学習 "+c.straight_hits+"回・一様 "+c.uniform_reference_hits+"回":"対象なし";
+    set("expanding-all",hits(e.all));
+    set("expanding-late",hits(e.late));
+    const score=e.late||e.all;
+    set("expanding-scores",(e.late?"第5,001回以降":"全評価期間")+"の平均対数スコア差 "+
+      score.mean_log_score_edge_vs_uniform.toFixed(7)+" ／ Brier改善 "+
+      score.mean_brier_improvement_vs_uniform.toExponential(3));
+  }
+  byId("set-comparison").hidden=!s;
+  byId("set-selection-note").hidden=!s||s.next.model==="uniform_distinct";
+  if(s){
+    const card=create("div","ticket set-pick");
+    card.append(create("small","","第"+s.next.target_round+"回　セット"),
+                create("strong","",s.next.numbers[0]),
+                create("small","",s.next.model==="uniform_distinct"?"学習準備中・一様選択":"完全一致 1通り ＋ 順不同 23通り"),
+                create("small","","理論 0.01% ＋ 0.23% ＝ 0.24%"));
+    grid.append(card);
+    set("set-comparison-state","ボックスと同じ"+sep(s.all.tickets)+"口で集計。セットの回別配当は未取得のため、収支は算出していません。");
+    const tiers=r=>"完全一致 "+r.straight_hits+"回・順不同のみ "+r.box_only_hits+"回（計"+r.total_hits+"回）";
+    set("set-positional",tiers(s.all.positional_distinct));
+    set("set-uniform",tiers(s.all.uniform_distinct));
+    const late=s.after_5000;
+    set("set-late",late.tickets?"第5,001回以降の"+sep(late.tickets)+"口での完全一致は、桁別 "+
+      late.positional_distinct.straight_hits+"回・一様 "+late.uniform_distinct.straight_hits+"回です。":"");
+  }
+  const a=data.auto_learning?.additional_research;
+  const block=data.auto_learning?.integrity_blocker?"証拠の不整合により保留":!a?"未集計":"";
+  set("expanding-prospective",block||a.evaluated_draws+"回中、全期間学習 "+a.expanding_hits+"回・一様 "+a.uniform_straight_hits+"回的中");
+  set("set-prospective",block||a.set_evaluated_draws+"回中、完全一致 "+a.set_straight_hits+
+    "回・順不同のみ "+a.set_box_only_hits+"回（一様 "+a.reference_set_straight_hits+"回・"+a.reference_set_box_only_hits+"回）");
 }
 function render(data){
   set("draw-count",data.consistent_rounds);set("issue-count",data.issued_draws);set("graded-count",data.graded_issued_draws);
@@ -219,6 +256,7 @@ function render(data){
     forecastGrid.append(card);
   }
   renderBoxComparison(data,forecastGrid);
+  renderAdditionalResearch(data,forecastGrid);
   if(!forecastGrid.children.length) forecastGrid.append(create("p","subtle","最新履歴での再計算を待っています。"));
   const f=box;
   set("simulation-scope",financeReady?

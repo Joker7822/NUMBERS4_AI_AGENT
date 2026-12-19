@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validateBoxStrategy} from "../docs/box-strategy.mjs";
+import {validateBoxStrategy,validateAdditionalResearch} from "../docs/box-strategy.mjs";
 
 const flags={version:"numbers4-distinct-box-v1",prediction_skill_confirmed:false,
   production_promotion_authorized:false,actual_purchase:false};
@@ -49,4 +49,61 @@ test("a historical BOX hit cannot enter the witnessed counter",()=>{
   s.auto_learning.eligible_prospective_draws=1;
   s.auto_learning.box_research.reference_hits=2;
   assert.throws(()=>validateBoxStrategy(s),/BOX/);
+});
+
+test("SET preserves the BOX group, exclusive tiers and correct evidence scope",()=>{
+  const s=fixture(),box=s.box_strategy,version="numbers4-distinct-set-v1";
+  const zero={straight_hits:0,box_only_hits:0,total_hits:0};
+  const scores=tickets=>({tickets,uniform_distinct:{...zero},positional_distinct:{...zero}});
+  box.set_strategy={...box,version,payout_yen:null,
+    next:{...box.next,version,theoretical_straight_rate:.0001,theoretical_box_only_rate:.0023},
+    all:scores(1),after_5000:scores(0)};
+  assert.doesNotThrow(()=>validateBoxStrategy(s));
+  for(const edit of [t=>t.next.numbers=["1234"],t=>t.next.theoretical_box_only_rate=.0024,
+    t=>t.all.positional_distinct.straight_hits++,t=>t.all.uniform_distinct.total_hits++,
+    t=>t.next.actual_purchase=true,t=>t.payout_yen=5000,t=>t.last_round++,t=>t.after_5000.tickets++]){
+    const copy=structuredClone(s);
+    edit(copy.box_strategy.set_strategy);
+    assert.throws(()=>validateBoxStrategy(copy),/セット/);
+  }
+});
+
+test("expanding STRAIGHT requires the current archive and cannot claim skill or promotion",()=>{
+  const s=fixture(),version="numbers4-expanding-straight-v1",meta={...flags,version};
+  s.expanding_straight={...meta,scope:"secondary_history_research_only",officially_verified:false,
+    last_round:2,archive_git_blob_sha1:s.historical_archive.git_blob_sha1,purchase_decision:"SKIP",
+    split_round:5000,late:null,next:{...meta,target_round:3,training_rounds:2,data_cutoff_round:2,
+      model:"positional_expanding_alpha1000",mode:"straight",alpha:1000,numbers:["0001"],
+      q:[0,0,0,1].map(d=>Array.from({length:10},(_,i)=>(i===d?1002:1000)/10002))},
+    all:{evaluated_draws:1,performance_advantage_confirmed:false,straight_hits:0,
+      uniform_reference_hits:0,mean_log_score_edge_vs_uniform:0,mean_brier_improvement_vs_uniform:0}};
+  assert.doesNotThrow(()=>validateAdditionalResearch(s));
+  for(const edit of [t=>t.next.alpha=10,t=>t.next.target_round++,t=>t.next.numbers=[1],
+    t=>t.next.numbers=["1000"],t=>t.next.q[0][0]=.9,
+    t=>t.archive_git_blob_sha1="c".repeat(40),t=>t.all.evaluated_draws++,t=>t.all.straight_hits=2,
+    t=>t.production_promotion_authorized=true,t=>t.next.prediction_skill_confirmed=true]){
+    const copy=structuredClone(s);
+    edit(copy.expanding_straight);
+    assert.throws(()=>validateAdditionalResearch(copy),/全期間/);
+  }
+});
+
+test("additional witnessed scores cannot exceed eligible forecasts or BOX matches",()=>{
+  const s=fixture(),a=s.auto_learning;
+  a.additional_research={...flags,evaluated_draws:0,expanding_hits:0,uniform_straight_hits:0,
+    mean_log_score_edge_vs_uniform:null,mean_brier_improvement_vs_uniform:null,
+    set_evaluated_draws:0,set_straight_hits:0,set_box_only_hits:0,reference_set_straight_hits:0,
+    reference_set_box_only_hits:0};
+  assert.doesNotThrow(()=>validateAdditionalResearch(s));
+  a.additional_research.evaluated_draws=1;
+  a.additional_research.mean_log_score_edge_vs_uniform=0;
+  a.additional_research.mean_brier_improvement_vs_uniform=0;
+  assert.throws(()=>validateAdditionalResearch(s),/事前/);
+  a.eligible_prospective_draws=a.box_research.evaluated_draws=a.additional_research.set_evaluated_draws=1;
+  a.additional_research.set_straight_hits=1;
+  assert.throws(()=>validateAdditionalResearch(s),/事前/);
+  a.box_research.positional_hits=1;
+  assert.doesNotThrow(()=>validateAdditionalResearch(s));
+  a.additional_research.set_box_only_hits=1;
+  assert.throws(()=>validateAdditionalResearch(s),/事前/);
 });

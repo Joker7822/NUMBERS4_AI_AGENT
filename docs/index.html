@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>NUMBERS4 AI AGENT | EVIDENCE DASHBOARD</title>
-  <link rel="stylesheet" href="style.css?v=20261219-box">
-  <script type="module" src="app.js?v=20261219-box"></script>
+  <link rel="stylesheet" href="style.css?v=20261219-set">
+  <script type="module" src="app.js?v=20261219-set"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -46,12 +46,21 @@
         <p class="subtle">仮想回収率＝仮想払戻額 ÷ 仮想購入額 × 100。仮想収益率（差引収支 ÷ 購入額）とは別の値です。券種は別々の仮想シナリオで、将来の収益予測ではありません。</p>
       </section>
       <nav class="section-nav" aria-label="ダッシュボード内の項目">
-        <a href="#overview">主要指標</a><a href="#latest-research-forecast">次回候補・BOX比較</a><a href="#recent-week-forecast-audit">直近7日</a><a href="#integrated-research-audit">回収率・リスク</a><a href="#cashflow-analysis">資金推移</a><a href="#historical-straight-finance">収支明細</a><a href="#online-operations">運用監視</a><a href="#predictive-auto-learning">将来検証</a><a href="#recursive-research-evolution">研究履歴</a>
+        <a href="#overview">主要指標</a><a href="#latest-research-forecast">券種別の研究候補</a><a href="#recent-week-forecast-audit">直近7日</a><a href="#integrated-research-audit">回収率・リスク</a><a href="#cashflow-analysis">資金推移</a><a href="#historical-straight-finance">収支明細</a><a href="#online-operations">運用監視</a><a href="#predictive-auto-learning">将来検証</a><a href="#recursive-research-evolution">研究履歴</a>
       </nav>
       <section class="panel" id="latest-research-forecast">
         <div class="panel-head"><span>NEXT / RESEARCH ONLY</span><h2>次回の研究候補</h2></div>
         <p class="subtle">各方式を1口ずつ個別に評価します。いずれも二次履歴を使った研究候補で、未発行・未購入です。画面を開いたままでも2分おきに更新を確認します。</p>
         <div id="latest-candidate-numbers" class="ticket-grid" aria-label="券種別の研究候補" aria-live="polite"></div>
+        <p id="set-selection-note" class="subtle" hidden>ボックスとセットは同じ4種類の数字を選びます。セットは24通りから桁別確率が最も高い並びを選び、完全一致と順不同のみの一致を分けて集計します。</p>
+        <details class="candidate-detail" id="expanding-panel" hidden>
+          <summary>ストレートの全期間学習を比較する</summary>
+          <div class="data-row"><span>比較用の研究候補</span><strong id="expanding-pick">—</strong></div>
+          <div class="data-row"><span>第2回からの的中</span><strong id="expanding-all">—</strong></div>
+          <div class="data-row"><span>第5,001回以降の的中</span><strong id="expanding-late">—</strong></div>
+          <p class="subtle" id="expanding-scores"></p>
+          <p class="subtle">各桁の数字に1,000件ずつ加えて、過去全回の出現率を均等な分布に近づけています。差が正なら一様基準より良い確率評価です。将来の当せん率向上は未確認です。</p>
+        </details>
         <details class="candidate-detail">
           <summary>ストレートの計算元と更新日時</summary>
           <div id="latest-candidate-meta" class="panel-foot">研究候補を確認中です。</div>
@@ -72,7 +81,17 @@
           <p id="box-comparison-late" class="subtle"></p>
           <p class="subtle">4種類の数字を使うと1組につき24通りが当せん対象になります。桁別モデルは210組を比較します。的中が多くても回収率が下がる場合があります。</p>
         </div>
-        <div class="data-row"><span>抽せん前に固定・照合したBOXの比較</span><strong id="box-prospective">未確認</strong></div>
+        <div id="set-comparison" hidden>
+          <h3 class="research-subhead">セットの過去的中内訳</h3>
+          <p class="subtle" id="set-comparison-state"></p>
+          <div class="data-row"><span>桁別モデル</span><strong id="set-positional">—</strong></div>
+          <div class="data-row"><span>一様選択</span><strong id="set-uniform">—</strong></div>
+          <p class="subtle" id="set-late"></p>
+        </div>
+        <h3 class="research-subhead">抽せん前に固定・照合した成績</h3>
+        <div class="data-row"><span>ストレート全期間学習</span><strong id="expanding-prospective">未確認</strong></div>
+        <div class="data-row"><span>ボックス</span><strong id="box-prospective">未確認</strong></div>
+        <div class="data-row"><span>セット</span><strong id="set-prospective">未確認</strong></div>
         <p class="subtle" id="box-evidence-note"></p>
       </section>
       <section class="panel" id="recent-week-forecast-audit">

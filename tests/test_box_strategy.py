@@ -72,6 +72,11 @@ class BoxStrategyTests(unittest.TestCase):
             return compare(rows, grades, [10000, None, 20000, 30000], "a"*40, "b"*40)
         result = run()
         self.assertEqual(result["excluded_rounds"], 1)
+        sets = result["set_strategy"]
+        self.assertEqual(sets["all"]["tickets"], 2)
+        self.assertEqual(sets["all"]["positional_distinct"],
+                         {"straight_hits": 0, "box_only_hits": 1, "total_hits": 1})
+        self.assertIsNone(sets["payout_yen"])
         all_rows = result["all"]
         self.assertEqual((all_rows["tickets"], all_rows["cost_yen"]), (2, 400))
         self.assertEqual(all_rows["legacy"]["covered_orders"], 16)
@@ -103,6 +108,13 @@ class BoxStrategyTests(unittest.TestCase):
         self.assertFalse(result["officially_verified"])
         self.assertEqual(result["purchase_decision"], "SKIP")
         if result["archive_git_blob_sha1"] == "44e8ea45dab95161ebdd97406d83e8c78c15adb5":
+            sets = result["set_strategy"]
+            self.assertEqual(sets["next"]["numbers"], ["9406"])
+            self.assertEqual(sets["all"]["positional_distinct"],
+                             {"straight_hits": 0, "box_only_hits": 21, "total_hits": 21})
+            self.assertEqual(sets["all"]["uniform_distinct"],
+                             {"straight_hits": 1, "box_only_hits": 19, "total_hits": 20})
+            self.assertEqual(sets["after_5000"]["positional_distinct"]["total_hits"], 6)
             self.assertEqual(result["all"]["tickets"], 7128)
             self.assertEqual(result["next"]["numbers"], ["0469"])
             for name, hits, net in [("legacy", 14, -480500), ("uniform_distinct", 20, -667400),

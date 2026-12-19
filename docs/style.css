@@ -60,6 +60,10 @@ main [id]{scroll-margin-top:12px}
 #latest-candidate-numbers small{font-size:13px;line-height:1.65}
 #latest-candidate-numbers .box-pick{background:#271f1a;border-color:#624b34}
 #latest-candidate-numbers .box-pick strong{color:#ffbe76}
+#latest-candidate-numbers .set-pick{background:#19223d;border-color:#405580}
+#latest-candidate-numbers .set-pick strong{color:#aabfff}
+#expanding-pick{color:var(--accent);font-variant-numeric:tabular-nums}
+#expanding-panel summary{padding:8px 0;font-weight:600}
 .candidate-detail{margin-top:15px;font-size:13px}
 .candidate-detail summary{cursor:pointer;color:var(--accent)}
 .box-comparison-table td:not(:first-child),.box-comparison-table th:not(:first-child){text-align:right;white-space:nowrap}

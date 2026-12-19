@@ -13,7 +13,8 @@ import json
 from math import exp, isfinite, log, prod
 from pathlib import Path
 
-from .online_learning import best_five, positional_probs, uniform_numbers
+from . import expanding
+from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
 from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
 from .rules import four_digits, grade_number
 from .sources import JST, automatic_verified_rows, reconcile
@@ -97,6 +98,12 @@ def _candidate_models(rows: list[dict], round_number: int) -> dict:
     return forecasts
 
 
+def _additional_research(rows, rnd):
+    """A separate, non-promotable comparison bound to the same witnessed event."""
+    return {"set": box_forecast(rows, rnd, mode="set"),
+            "expanding_straight": expanding.forecast(rows, rnd)}
+
+
 def read_champion(root: Path) -> dict:
     path = root / CHAMPION_PATH
     if not path.is_file():
@@ -146,7 +153,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
             if last["draw_date"] != draw_date:
                 raise ValueError("duplicate forecast round has a conflicting date")
             validate_forecast_schedule(root, last)
-            return {"status": "already_frozen", "round": target_round,
+            return {"status": "already_frozen", "round": target_round, "draw_date": draw_date,
                     "forecast_sha256": last["event_sha256"]}
         if target_round != last["round"] + 1:
             raise ValueError("shadow forecast sequence has a missing round")
@@ -172,6 +179,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         # Both BOX choices are covered by the same pre-draw event hash and
         # GitHub witness. Neither participates in the STRAIGHT promotion rule.
         "box_research": box_forecast(verified, target_round),
+        "additional_research": _additional_research(verified, target_round),
         "champion_at_issue": champion,
         "champion_number": reference if champion == "uniform"
                            else spec_models[champion]["number"],
@@ -288,6 +296,15 @@ def assess(root: Path) -> dict:
         "prediction_skill_confirmed": False, "production_promotion_authorized": False,
         "actual_purchase": False,
     }
+    additional = {
+        "evaluated_draws": 0, "expanding_hits": 0, "uniform_straight_hits": 0,
+        "mean_log_score_edge_vs_uniform": None, "mean_brier_improvement_vs_uniform": None,
+        "set_evaluated_draws": 0, "set_straight_hits": 0, "set_box_only_hits": 0,
+        "reference_set_straight_hits": 0, "reference_set_box_only_hits": 0,
+        "production_promotion_authorized": False, "actual_purchase": False,
+        "prediction_skill_confirmed": False,
+    }
+    expanding_log = expanding_brier = 0.0
     gap = None
     if shadow:
         expected_round = shadow[0]["round"]
@@ -331,12 +348,34 @@ def assess(root: Path) -> dict:
                 gap = "baseline_changed_after_publication"
                 break
             number = four_digits(draw["winning_number"])
-            # Older STRAIGHT-only records never receive retrospective BOX picks.
+            # Reproduce all recorded research before crediting any part of this draw.
+            # Old events without the optional fields receive no retroactive picks.
             if "box_research" in forecast:
                 expected_box = box_forecast(prior, forecast["round"])
                 if canonical(forecast["box_research"]) != canonical(expected_box):
                     gap = "box_forecast_changed_after_publication"
                     break
+            if "additional_research" in forecast:
+                expected = _additional_research(prior, forecast["round"])
+                if ("box_research" not in forecast or
+                        canonical(forecast["additional_research"]) != canonical(expected)):
+                    gap = "additional_research_changed_after_publication"
+                    break
+                additional["evaluated_draws"] += 1
+                full = expected["expanding_straight"]
+                log_edge, brier = grade_prob(full["q"], number)
+                expanding_log += log_edge
+                expanding_brier += brier
+                additional["expanding_hits"] += int(full["numbers"][0] == number)
+                additional["uniform_straight_hits"] += int(forecast["baseline_number"] == number)
+                ordered = expected["set"]
+                if ordered["model"] != "uniform_distinct":
+                    additional["set_evaluated_draws"] += 1
+                    for prefix, key in (("", "numbers"), ("reference_", "reference_numbers")):
+                        tier = grade_number(ordered[key][0], number, "set")
+                        additional[prefix + "set_straight_hits"] += int(tier == "set_straight")
+                        additional[prefix + "set_box_only_hits"] += int(tier == "set_box")
+            if "box_research" in forecast:
                 if expected_box["model"] == "uniform_distinct":
                     box["warmup_draws"] += 1
                 else:
@@ -354,6 +393,10 @@ def assess(root: Path) -> dict:
             })
         if rows and rows[-1]["round"] > shadow[-1]["round"]:
             gap = gap or "missing_future_shadow_forecast"
+    n = additional["evaluated_draws"]
+    if n:
+        additional["mean_log_score_edge_vs_uniform"] = round(expanding_log / n, 9)
+        additional["mean_brier_improvement_vs_uniform"] = round(expanding_brier / n, 12)
     evidence = {}
     for name in SPECS:
         log_e = sum(row["log_e"][name] for row in scored)
@@ -392,6 +435,7 @@ def assess(root: Path) -> dict:
         "required_prospective_draws": MIN_PROSPECTIVE_DRAWS,
         "model_assessments": evidence,
         "box_research": box,
+        "additional_research": additional,
         "eligible_champion": selection,
         "current_champion": read_champion(root)["champion"],
         "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",
