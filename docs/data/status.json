@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-19T22:01:10+09:00",
+  "generated_at_jst": "2026-12-20T02:32:20+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -21,8 +21,8 @@
   "recent_week": {
     "version": "numbers4-recent-week-v1",
     "days": 7,
-    "start_date": "2026-12-13",
-    "end_date": "2026-12-19",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-20",
     "issued_forecasts": [],
     "shadow_forecasts": [],
     "research_replay": [
@@ -151,7 +151,7 @@
       "accuracy_claim": false
     },
     "archive_git_blob_sha1": "44e8ea45dab95161ebdd97406d83e8c78c15adb5",
-    "generated_at_jst": "2026-12-19T22:01:07+09:00",
+    "generated_at_jst": "2026-12-20T02:32:19+09:00",
     "prediction_skill_confirmed": false,
     "officially_verified": false,
     "forecast_grading_authorized": false,
@@ -709,11 +709,11 @@
     "official_rule_status": "official_rule_anchors_consistent",
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
-    "rule_checked_at_jst": "2026-12-19T21:59:32+09:00",
-    "rule_audit_age_hours": 0.027,
+    "rule_checked_at_jst": "2026-12-20T02:32:15+09:00",
+    "rule_audit_age_hours": 0.001,
     "secondary_feed_status": "validated_no_new_draws",
-    "secondary_checked_at_jst": "2026-12-19T21:59:31+09:00",
-    "secondary_audit_age_hours": 0.028,
+    "secondary_checked_at_jst": "2026-12-20T02:32:14+09:00",
+    "secondary_audit_age_hours": 0.002,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -728,7 +728,7 @@
     "official_ingestion": {
       "state": "access_denied",
       "checked_at_jst": "2026-12-19T14:38:21+09:00",
-      "age_hours": 7.38,
+      "age_hours": 11.9,
       "bank_rows": 0,
       "rakuten_rows": 250,
       "matched_rows": 0,
