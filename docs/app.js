@@ -1,3 +1,4 @@
+import {mountViews,labelRows} from "./views.mjs?v=20261220-views";
 import {normalizeStatus} from "./dashboard.mjs?v=20261220-rank";
 import {renderAdaptive} from "./adaptive.mjs?v=20261220-rank";
 import {renderRanks} from "./ranking.mjs?v=20261220-rank";
@@ -10,6 +11,13 @@ const create=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.class
 const timeFormatter=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
 const japaneseTime=t=>timeFormatter.format(new Date(t))+" JST";
 const yen=n=>typeof n==="number"?n.toLocaleString("ja-JP")+"円":"未算定";
+const showView=mountViews();
+function candidateCard(style,label,number,rule,odds){
+  const card=create("div","ticket "+style);
+  card.append(create("span","ticket-label",label),create("strong","",number),
+    create("small","ticket-rule",rule+"　"+odds));
+  return card;
+}
 function renderBoxComparison(data,grid) {
   const b=data.box_strategy;
   const evidence=data.auto_learning?.box_research;
@@ -30,12 +38,7 @@ function renderBoxComparison(data,grid) {
     set("box-comparison-state","履歴・予測・配当の整合を確認できるまで、専用候補と過去比較を保留します。");
     return;
   }
-  const card=create("div","ticket box-pick");
-  card.append(create("small","","第"+b.next.target_round+"回　ボックス専用"),
-              create("strong","",b.next.numbers[0]),
-              create("small","",b.next.model==="uniform_distinct"?"学習準備中・一様選択":"桁別集計・直近"+b.next.training_rounds+"回"),
-              create("small","","順不同 24通り ｜ 理論 0.24%"));
-  grid.append(card);
+  grid.append(candidateCard("box-pick","ボックス",b.next.numbers[0],"順不同","0.24%"));
   const all=b.all;
   set("box-comparison-state","第2〜"+b.last_round+"回の二次履歴。従来方式で申込不可の"+b.excluded_rounds+
     "回を全方式から除外し、各"+all.tickets.toLocaleString("ja-JP")+"口（"+yen(all.cost_yen)+"）で再計算。");
@@ -70,12 +73,7 @@ function renderAdditionalResearch(data,grid){
   byId("set-comparison").hidden=!s;
   byId("set-selection-note").hidden=!s||s.next.model==="uniform_distinct";
   if(s){
-    const card=create("div","ticket set-pick");
-    card.append(create("small","","第"+s.next.target_round+"回　セット"),
-                create("strong","",s.next.numbers[0]),
-                create("small","",s.next.model==="uniform_distinct"?"学習準備中・一様選択":"完全一致 1通り ＋ 順不同 23通り"),
-                create("small","","理論 0.01% ＋ 0.23% ＝ 0.24%"));
-    grid.append(card);
+    grid.append(candidateCard("set-pick","セット",s.next.numbers[0],"完全一致＋順不同","0.24%"));
     set("set-comparison-state","ボックスと同じ"+sep(s.all.tickets)+"口で集計。セットの回別配当は未取得のため、収支は算出していません。");
     const tiers=r=>"完全一致 "+r.straight_hits+"回・順不同のみ "+r.box_only_hits+"回（計"+r.total_hits+"回）";
     set("set-positional",tiers(s.all.positional_distinct));
@@ -157,17 +155,22 @@ function render(data){
     addWeekRow(prospective,["データ更新待ち","—","—","—"]);
     addWeekRow(retrospective,["データ更新待ち","—","—","—"]);
   }
-  const label=data.source_status==="conflict"?"ソース不一致":data.auto_verified_rounds?"銀行＋販売元照合":data.consistent_rounds?"手入力2系統一致":"抽せん結果未登録";
-  set("status-pill",label);byId("status-pill").className="pill"+(data.source_status==="conflict"?" block":data.stale||!data.consistent_rounds?" warn":"");
-  set("refresh-time","生成 "+japaneseTime(data.generated_at_jst)+(data.stale?"・監視更新遅延":""));
   const draw=data.latest_consistent_draw;
   const secondary=data.latest_unverified_draw;
+  const conflict=data.source_status==="conflict";
   const visible=draw||secondary;
-  set("draw-number",visible?visible.winning_number.split("").join(" "):"— — — —");
-  set("draw-details",draw?
-    `第${draw.round}回 ・ ${draw.draw_date} ・ ${draw.status==="auto_verified_two_publishers"?"みずほ銀行＋楽天公開結果が一致":"2つの手入力記録が一致"}`:
-    secondary?`第${secondary.round}回 ・ ${secondary.draw_date} ・ 楽天公表の参考番号【みずほ銀行未照合・正式採点不可】`:
-    "照合一致した抽せん情報はまだありません。");
+  const label=conflict?"不一致":draw?"照合済み":secondary?"未照合":"未登録";
+  set("status-pill",label);
+  byId("status-pill").className="pill"+(conflict?" block":!draw?" warn":"");
+  set("refresh-time","データ生成 "+japaneseTime(data.generated_at_jst));
+  const digits=byId("draw-number");
+  digits.replaceChildren();
+  for(const digit of visible?.winning_number||"————")digits.append(create("span","",digit));
+  const origin=draw?(draw.status==="auto_verified_two_publishers"?"銀行・楽天で照合":"手入力2件が一致"):
+    "楽天公表・銀行未照合";
+  set("draw-details",visible?
+    "第"+visible.round.toLocaleString("ja-JP")+"回　"+visible.draw_date.replaceAll("-","/")+"\n"+origin:
+    "登録された結果はありません。");
   const issued=data.published_forecast,holder=byId("issued-numbers");holder.replaceChildren();
   const advice=data.operational_health?.issuance;
   const adviceLabels={
@@ -180,11 +183,19 @@ function render(data){
     unconfirmed_at_cutoff:"締切前の公開を確認できず、採点を保留しています。",
     publication_verified:"締切前のGitHub公開と台帳の一致を確認しました。"
   };
-  set("issue-status",advice?advice.draw_date+" "+(advice.target_round?"第"+advice.target_round+"回 ・ ":"")+
-    adviceLabels[advice.status]:"当日の発行状況を確認できません。");
-  set("issued-meta",issued?`第${issued.target_round}回 / ${issued.draw_date} / ${issued.mode} / 発行: ${japaneseTime(issued.issued_at_jst)}`:"正式発行を確認できた予測はありません。");
-  if(issued)for(const [i,num] of issued.numbers.entries()){
-    const card=create("div","ticket");card.append(create("small","",`予測 ${i+1}`),create("strong","",num));holder.append(card);
+  const waiting=advice?.status==="awaiting_publication_witness"||advice?.status==="unconfirmed_at_cutoff";
+  byId("issue-empty").hidden=Boolean(issued);
+  set("issue-empty",waiting?"公開確認待ち":advice?.status==="integrity_blocked"?"発行保留":"記録なし");
+  set("issue-status",advice?advice.draw_date.replaceAll("-","/")+(advice.target_round?"　第"+advice.target_round+"回":"")+
+    "\n"+adviceLabels[advice.status]:"当日の発行状況は未確認です。");
+  byId("issued-meta").hidden=!issued;
+  const mode={straight:"ストレート",box:"ボックス",set:"セット"};
+  set("issued-meta",issued?"直近は第"+issued.target_round+"回（"+(mode[issued.mode]||issued.mode)+"）"+
+    "　"+japaneseTime(issued.issued_at_jst)+"発行":"");
+  if(issued)for(const num of issued.numbers){
+    const card=create("div","ticket");
+    card.append(create("strong","",num));
+    holder.append(card);
   }
   const graded=data.latest_graded_issued_forecast,grades=byId("grades");grades.replaceChildren();
   set("grade-meta",graded?`第${graded.round}回 ・ 当せん番号 ${graded.winning_number} ・ ${graded.tickets.length}口中 ${graded.winning_tickets}口一致 ・ ${graded.verification==="bank_primary_rakuten_publication_match"?"銀行と楽天の自動照合":"手動2ソース記録の一致"}`:"2ソース入力一致と抽せん前発行の両方を確認できる成績はまだありません。");
@@ -262,14 +273,17 @@ function render(data){
       '予測候補に変更あり（対象回・数字・モデル・情報源のいずれか）':
       '前回公開分から予測候補に変更なし'):"予測の生成待ち");
   const forecastGrid=byId("latest-candidate-numbers");forecastGrid.replaceChildren();
+  const source=data.box_strategy?.next;
+  const round=current?.target_round??source?.target_round;
+  set("research-round",round?"第"+round.toLocaleString("ja-JP")+"回":"");
+  const methodology=[];
   if(current){
-    const card=create("div","ticket");
-    card.append(create("small","","第"+current.target_round+"回　ストレート"),
-                create("strong","",current.number),
-                create("small","",current.model==="uniform"?"一様選択":current.model),
-                create("small","","完全一致 1通り ｜ 理論 0.01%"));
-    forecastGrid.append(card);
+    forecastGrid.append(candidateCard("straight-pick","ストレート",current.number,"完全一致","0.01%"));
+    methodology.push("ストレートは"+(current.model==="uniform"?"一様選択":current.model)+"です。");
   }
+  if(source)methodology.push("ボックスは"+(source.model==="uniform_distinct"?"準備期間中の一様選択":"直近"+source.training_rounds+"回の桁別集計")+"で、順不同の24通りが対象です。");
+  if(data.box_strategy?.set_strategy)methodology.push("セットは完全一致1通り（0.01%）と、それ以外の順不同23通り（0.23%）です。");
+  set("ticket-methods",methodology.join(""));
   renderBoxComparison(data,forecastGrid);
   renderAdditionalResearch(data,forecastGrid);
   renderAdaptive(data);
@@ -490,8 +504,12 @@ function render(data){
   progress.max=automated?.required_prospective_draws||1;
   progress.value=automated?.eligible_prospective_draws||0;
   progress.hidden=!automated;
-  set("overview-alert",(data.stale?"公開スナップショットは更新遅延または時刻不正。表示値は生成時点の履歴です。 ":"")+
-    "将来の予測優位性・実収益は未証明。購入記録とは区別しています。");
+  const alerts=[];
+  if(data.stale)alerts.push("更新が遅れているか、生成時刻が不正です。表示はデータ生成時点の内容です。");
+  if(conflict)alerts.push("公開元の情報が一致していません。正式な採点は保留です。");
+  if(automated?.integrity_blocker||advice?.status==="integrity_blocked")alerts.push("記録の不整合を検出しました。運用状況を確認してください。");
+  byId("overview-alert").hidden=!alerts.length;
+  set("overview-alert",alerts.join(" "));
   set("health-ingestion-time",h?.checked_at_jst?japaneseTime(h.checked_at_jst):"未確認");
   set("health-counts",h?.bank_rows==null?"未確認":[h.bank_rows,h.rakuten_rows,h.matched_rows].join("／")+"件");
   set("health-schedule",labels[health?.schedule.state]??"未確認");
@@ -548,7 +566,9 @@ const gate=createRefreshGate(async()=>{
     const data=normalizeStatus(result.status);
     render(data);
     renderIntegrated(data,result.integrated);
+    labelRows();
     content.hidden=false;
+    showView();
   }catch(e){
     // All evidence-bearing values are hidden, not left behind an error banner.
     content.hidden=true;
