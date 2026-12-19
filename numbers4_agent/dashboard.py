@@ -9,7 +9,7 @@ from .rules import four_digits
 from .sources import iso_date
 
 from .evaluation import graded_predictions, walk_forward
-from .ledger import read_issued
+from .issuance import issuance_status, published_issues
 from .sources import JST, reconcile, corroborated_draws
 from .store import file_hash, load
 from .historical_archive import archive_summary, load_archive
@@ -282,7 +282,10 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "unverified_secondary_training_authorized": False,
         "actual_purchase": False,
     }
-    issued = read_issued(root)
+    issued = published_issues(root)
+    health = health_snapshot(root, now, prospective)
+    if health["schedule"]["state"] != "invalid_schedule":
+        health["issuance"] = issuance_status(root, now)
     graded = graded_predictions(root)
     latest = trusted[-1] if trusted else None
     recent_issued = max(issued, key=lambda r: r["target_round"]) if issued else None
@@ -313,7 +316,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         warnings.append("全回の過去履歴は二次公開リポジトリの一致記録です。銀行公式未照合のため、発行済み予測の正式採点には使いません。")
     warnings.extend(operations["warnings"])
     if not issued:
-        warnings.append("事前発行した予測はありません。研究候補を発行済みとして表示しません。")
+        warnings.append("正式発行を確認できた予測はありません。公開確認待ちの番号や研究候補は含みません。")
     else:
         if recent_issued["target_round"] not in {r["round"] for r in trusted}:
             warnings.append("最新の発行済み予測はまだ2ソース入力の一致結果で採点できません。")
@@ -452,7 +455,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "latest_research_forecast": _add_change_metadata(
             root, latest_research_forecast(archive, evolution, online), now),
         "online_operations": operations,
-        "operational_health": health_snapshot(root, now, prospective),
+        "operational_health": health,
         "auto_learning": model_automation,
         "historical_accuracy_proof": {
             "status": research.get("status", "not_yet_run"),

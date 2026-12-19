@@ -16,7 +16,8 @@ import urllib.request
 from urllib.parse import urlparse
 
 from .rules import four_digits
-from .sources import JST, iso_date
+from .draw_schedule import target_for_date, DEADLINE_CLOCK
+from .sources import JST, aware_time, iso_date, automatic_verified_rows
 from .store import append, file_hash, load
 
 BANK = "https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html"
@@ -25,6 +26,23 @@ AUTO_LEDGER = "auto_verified_draws.jsonl"
 RAW_RESEARCH = "historical_unverified.json"
 MAX_BYTES = 2_000_000
 MIN_PUBLISH_HOUR = 18
+
+
+def missing_predecessor(root: Path, *, now: datetime | None = None) -> int | None:
+    """Plan a targeted recovery only for an active, explicitly reviewed draw."""
+    stamp = now or datetime.now(JST)
+    if stamp.utcoffset() is None:
+        raise ValueError("an aware timestamp is required")
+    stamp = stamp.astimezone(JST)
+    if stamp.time() >= DEADLINE_CLOCK:
+        return None
+    target = target_for_date(root, stamp.date().isoformat())
+    if not target or aware_time(target["reviewed_at_jst"]) > stamp:
+        return None
+    required = target["round"] - 1
+    if any(r["round"] >= required for r in automatic_verified_rows(root)):
+        return None
+    return required
 
 
 class ResultFetchError(ValueError):
@@ -334,9 +352,9 @@ def sync(root: Path, *, now: datetime | None = None, months_back: int = 12,
         # A historical match, a cached row or a single publisher is insufficient
         # to demonstrate that the authorized access route is working again.
         detail = ", ".join(f"{name}: {reason}" for name, reason in denied.items())
-        raise ResultFetchError(f"required draw {require_round} was not matched in this fetch "
-                               f"(bank={len(bank)}, rakuten={len(rakuten)}, "
-                               f"matched={len(common)}) {detail}")
+        error = PublisherAccessDenied if denied else ResultFetchError
+        raise error(f"required draw {require_round} was not matched in this fetch "
+                    f"(bank={len(bank)}, rakuten={len(rakuten)}, matched={len(common)}) {detail}")
     # A correction conflicting with any pre-existing verification must abort
     # the whole batch, not commit part of the new official history.
     for rnd in common:

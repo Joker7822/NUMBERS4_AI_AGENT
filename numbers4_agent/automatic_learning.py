@@ -247,6 +247,25 @@ def recommend_champion(root: Path, target_round: int) -> dict:
         "actual_purchase": False,
     }
 
+
+def validate_publication_receipt(row: dict, issued: dict, version: str) -> None:
+    when = _time(row["github_run_created_at"])
+    if (row.get("version") != version or
+            row.get("forecast_event_sha256") != issued["event_sha256"] or
+            row.get("github_event") not in {"push", "workflow_dispatch"} or
+            row.get("github_repo") != "Joker7822/NUMBERS4_AI_AGENT" or
+            row.get("github_workflow") != "Numbers4 CI" or
+            type(row.get("github_run_id")) is not int or
+            row["github_run_id"] <= 0 or
+            not isinstance(row.get("github_head_sha"), str) or
+            len(row["github_head_sha"]) != 40 or
+            any(c not in "0123456789abcdef" for c in row["github_head_sha"]) or
+            row.get("github_server_verified") is not True or
+            not _time(issued["issued_at_jst"]) <= when <
+            _time(issued["freeze_deadline_jst"])):
+        raise ValueError("publication lacks pre-draw GitHub server witness")
+
+
 def _validated_witnesses(root: Path, forecasts: list[dict]) -> dict[int, dict]:
     witnesses = load(root / WITNESS_PATH)
     forecast_by_round = {r["round"]: r for r in forecasts}
@@ -260,21 +279,7 @@ def _validated_witnesses(root: Path, forecasts: list[dict]) -> dict[int, dict]:
         if type(rnd) is not int or rnd in records or rnd not in forecast_by_round:
             raise ValueError("orphan, duplicated or invalid publication witness")
         issued = forecast_by_round[rnd]
-        when = _time(row["github_run_created_at"])
-        if (row.get("version") != VERSION or
-                row.get("forecast_event_sha256") != issued["event_sha256"] or
-                row.get("github_event") not in {"push", "workflow_dispatch"} or
-                row.get("github_repo") != "Joker7822/NUMBERS4_AI_AGENT" or
-                row.get("github_workflow") != "Numbers4 CI" or
-                type(row.get("github_run_id")) is not int or
-                row["github_run_id"] <= 0 or
-                not isinstance(row.get("github_head_sha"), str) or
-                len(row["github_head_sha"]) != 40 or
-                any(c not in "0123456789abcdef" for c in row["github_head_sha"]) or
-                row.get("github_server_verified") is not True or
-                not _time(issued["issued_at_jst"]) <= when <
-                _time(issued["freeze_deadline_jst"])):
-            raise ValueError("publication lacks pre-draw GitHub server witness")
+        validate_publication_receipt(row, issued, VERSION)
         records[rnd] = row
     return records
 

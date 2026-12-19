@@ -495,6 +495,28 @@ export function normalizeStatus(s){
     const n=x=>Number.isSafeInteger(x)&&x>=0;
     const state=(x,allowed)=>x&&allowed.includes(x.state);
     const i=h?.official_ingestion, c=h?.schedule, t=h?.training, p=h?.publication, q=h?.prospective;
+    if(h?.issuance!==undefined){
+      const a=h.issuance;
+      const confirmed=a?.status==="publication_verified";
+      const pending=["awaiting_publication_witness","unconfirmed_at_cutoff"].includes(a?.status);
+      const exists=confirmed||pending||a?.status==="existing_manual_advice";
+      if(!a||!["outside_window","no_reviewed_schedule","review_not_yet_effective","missing_previous_verified_draw",
+          "outcome_already_observed","integrity_blocked","ready_to_issue","existing_manual_advice",
+          "awaiting_publication_witness","missed_deadline","unconfirmed_at_cutoff","publication_verified"].includes(a.status)||
+          a.actual_purchase!==false||a.publication_verified!==confirmed||a.target_round!==c?.target_round||
+          a.draw_date!==new Date(Date.parse(s.generated_at_jst)+9*3600000).toISOString().slice(0,10)||
+          (a.target_round===null?!["no_reviewed_schedule","outside_window"].includes(a.status):
+            !n(a.target_round)||a.target_round<2||a.status==="no_reviewed_schedule")||
+          (exists&&!/^[a-f0-9]{64}$/.test(a.event_sha256))||
+          (confirmed&&(!n(a.github_run_id)||a.github_run_id<1||!/^[a-f0-9]{40}$/.test(a.github_head_sha)||
+            s.issued_draws<1||!s.published_forecast||s.published_forecast.target_round<a.target_round||
+            (s.published_forecast.target_round===a.target_round&&
+              (s.published_forecast.draw_date!==a.draw_date||s.published_forecast.mode!=="straight"||
+               s.published_forecast.numbers.length!==1||!s.published_forecast.model_version?.startsWith("verified-advice-v1/")))))||
+          (pending&&s.published_forecast?.target_round===a.target_round)){
+        throw new Error("自動発行の状態と台帳・公開証拠が一致しません");
+      }
+    }
     if(h?.version!=="numbers4-operational-health-v1"||h.actual_purchase!==false||h.promotion_authorized_by_monitor!==false||h.max_ingestion_age_hours!==96||
        !state(i,["not_checked","invalid_evidence","stale","publisher_disagreement","access_denied","no_matches","matched","latest_unmatched"])||
        !Array.isArray(i.denied_publishers)||i.denied_publishers.some(x=>!["mizuhobank","rakuten"].includes(x))||

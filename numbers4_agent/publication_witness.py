@@ -37,11 +37,11 @@ def _git(root: Path, *args: str) -> str:
     return cp.stdout
 
 
-def _find_introduction_commit(root: Path, row: dict) -> str:
+def _find_introduction_commit(root: Path, row: dict, ledger: Path = FORECAST_PATH) -> str:
     """Check the first commit that contains the actual SHA-chained forecast."""
     target = row["event_sha256"]
-    path = FORECAST_PATH.as_posix()
-    commits = _git(root, "log", "--format=%H", "HEAD", "--", path).splitlines()
+    path = ledger.as_posix()
+    commits = _git(root, "log", "--format=%H", "-S" + target, "HEAD", "--", path).splitlines()
     earliest = None
     for sha in reversed(commits):
         if not COMMIT.fullmatch(sha):
@@ -76,6 +76,36 @@ def _github_runs(commit: str, *, fetch=None) -> list[dict]:
     return data["workflow_runs"]
 
 
+def publication_receipt(row: dict, commit: str, *, fetch=None) -> dict | None:
+    """Require a GitHub server event for the exact main commit, never author time."""
+    accepted = []
+    for run in _github_runs(commit, fetch=fetch):
+        if (not isinstance(run, dict)
+                or run.get("event") not in {"push", "workflow_dispatch"}
+                or run.get("head_sha") != commit or run.get("head_branch") != "main"
+                or run.get("name") != "Numbers4 CI"
+                or type(run.get("id")) is not int or run["id"] <= 0):
+            continue
+        try:
+            created = _time(run["created_at"])
+        except (ValueError, TypeError, KeyError):
+            continue
+        if _time(row["issued_at_jst"]) <= created < _time(row["freeze_deadline_jst"]):
+            accepted.append((created, run["id"], run["event"]))
+    if not accepted:
+        return None
+    when, run_id, event = min(accepted)
+    return {
+        "forecast_event_sha256": row["event_sha256"],
+        "github_repo": PUBLIC_REPO, "github_event": event,
+        "github_workflow": "Numbers4 CI",
+        "github_head_sha": commit, "github_run_id": run_id,
+        "github_run_created_at": when.astimezone(timezone.utc).isoformat(),
+        "github_server_verified": True,
+        "authority_scope": "public_push_run_created_before_draw_no_digital_signature",
+    }
+
+
 def verify_and_record(root: Path, *, fetch=None) -> dict:
     """Record independently verified push-run witnesses; append only.
 
@@ -91,38 +121,12 @@ def verify_and_record(root: Path, *, fetch=None) -> dict:
         if row["round"] in existing:
             continue
         commit = _find_introduction_commit(root, row)
-        accepted = []
-        for run in _github_runs(commit, fetch=fetch):
-            if not isinstance(run, dict):
-                continue
-            if (run.get("event") not in {"push", "workflow_dispatch"} or
-                    run.get("head_sha") != commit or
-                    run.get("head_branch") != "main" or
-                    run.get("name") != "Numbers4 CI" or
-                    type(run.get("id")) is not int or run["id"] <= 0):
-                continue
-            try:
-                created = _time(run["created_at"])
-                issued = _time(row["issued_at_jst"])
-                deadline = _time(row["freeze_deadline_jst"])
-            except (ValueError, TypeError, KeyError):
-                continue
-            if not issued <= created < deadline:
-                continue
-            accepted.append((created, run["id"], run["event"]))
-        if not accepted:
+        receipt = publication_receipt(row, commit, fetch=fetch)
+        if receipt is None:
             pending.append(row["round"])
             continue
-        when, run_id, event = min(accepted)
         append(root / WITNESS_PATH, {
-            "version": VERSION, "round": row["round"],
-            "forecast_event_sha256": row["event_sha256"],
-            "github_repo": PUBLIC_REPO, "github_event": event,
-            "github_workflow": "Numbers4 CI",
-            "github_head_sha": commit, "github_run_id": run_id,
-            "github_run_created_at": when.astimezone(timezone.utc).isoformat(),
-            "github_server_verified": True,
-            "authority_scope": "public_push_run_created_before_draw_no_digital_signature",
+            "version": VERSION, "round": row["round"], **receipt,
         })
         new += 1
     return {

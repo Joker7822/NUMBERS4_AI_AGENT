@@ -1,4 +1,4 @@
-import {normalizeStatus} from "./dashboard.mjs?v=20261219-set";
+import {normalizeStatus} from "./dashboard.mjs?v=20261219-advice";
 import {normalizeIntegratedResearch} from "./integrated-research.mjs?v=20261126";
 import {loadPublicSnapshots,createRefreshGate,shouldAutoRefresh,recoveryPercent} from "./dashboard-refresh.mjs?v=20261126";
 import {chartData,drawChart} from "./cashflow-chart.mjs?v=20261126";
@@ -167,7 +167,20 @@ function render(data){
     secondary?`第${secondary.round}回 ・ ${secondary.draw_date} ・ 楽天公表の参考番号【みずほ銀行未照合・正式採点不可】`:
     "照合一致した抽せん情報はまだありません。");
   const issued=data.published_forecast,holder=byId("issued-numbers");holder.replaceChildren();
-  set("issued-meta",issued?`第${issued.target_round}回 / ${issued.draw_date} / ${issued.mode} / 発行: ${japaneseTime(issued.issued_at_jst)}`:"事前発行した予測はありません。研究候補は公開済みとして扱いません。");
+  const advice=data.operational_health?.issuance;
+  const adviceLabels={
+    outside_window:"自動発行の時間外です。",no_reviewed_schedule:"承認済みの抽せん日程がありません。",
+    review_not_yet_effective:"日程の承認時刻前です。",missing_previous_verified_draw:"直前回の銀行・楽天の照合待ちです。",
+    outcome_already_observed:"対象回以降の結果があるため発行を停止しました。",integrity_blocked:"記録に不整合があるため発行を停止しました。",
+    ready_to_issue:"発行条件を満たしています。台帳には未登録です。",existing_manual_advice:"手動で発行した記録があります。",
+    awaiting_publication_witness:"台帳に登録済みです。締切前の公開を確認しています。",
+    missed_deadline:"未発行のまま自動発行の締切を過ぎました。",
+    unconfirmed_at_cutoff:"締切前の公開を確認できず、採点を保留しています。",
+    publication_verified:"締切前のGitHub公開と台帳の一致を確認しました。"
+  };
+  set("issue-status",advice?advice.draw_date+" "+(advice.target_round?"第"+advice.target_round+"回 ・ ":"")+
+    adviceLabels[advice.status]:"当日の発行状況を確認できません。");
+  set("issued-meta",issued?`第${issued.target_round}回 / ${issued.draw_date} / ${issued.mode} / 発行: ${japaneseTime(issued.issued_at_jst)}`:"正式発行を確認できた予測はありません。");
   if(issued)for(const [i,num] of issued.numbers.entries()){
     const card=create("div","ticket");card.append(create("small","",`予測 ${i+1}`),create("strong","",num));holder.append(card);
   }
