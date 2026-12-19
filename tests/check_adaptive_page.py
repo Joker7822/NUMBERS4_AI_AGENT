@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 
-def check(status_file):
+def check(status_file, screenshots=None):
     docs = Path("docs").resolve()
     data = json.loads(Path(status_file).read_text(encoding="utf-8"))
     research = data["adaptive_straight"]
@@ -30,14 +30,37 @@ def check(status_file):
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
-        for width in (360, 1280):
+        for width in (360, 1280, 320, 768):
             errors = []
-            page = browser.new_page(viewport={"width": width, "height": 900}, locale="ja-JP")
+            page = browser.new_page(viewport={"width": width, "height": 900}, locale="ja-JP", timezone_id="Asia/Tokyo")
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.route("**/*", local_only)
             page.goto("https://numbers4.test/")
             page.wait_for_selector("#dashboard-content:not([hidden]), #error:not([hidden])")
             assert page.locator("#error").is_hidden(), page.locator("#error").text_content()
+            def check_view(name):
+                page.wait_for_selector("#"+name+":visible")
+                assert page.locator("[data-view]:visible").count() == 1
+                assert page.locator(".section-nav [aria-current=page]").get_attribute("href") == "#"+name
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, name)
+                if screenshots and width in (360, 1280):
+                    screenshots.mkdir(exist_ok=True, parents=True)
+                    page.screenshot(path=screenshots / f"{name}-{width}.png", full_page=name=="overview")
+
+            check_view("overview")
+            if data["latest_research_forecast"]:
+                assert page.locator(".straight-pick strong").inner_text() == data["latest_research_forecast"]["number"]
+            assert page.locator("#issue-empty").is_visible() == (data["published_forecast"] is None)
+            assert "未発行" in page.locator(".research-flag").inner_text()
+            for view in ("results", "returns", "operations"):
+                page.locator(f'.section-nav a[href="#{view}"]').click()
+                check_view(view)
+            page.locator("#predictive-auto-learning summary").click()
+            assert page.locator("#auto-learning-status").is_visible()
+            page.go_back()
+            page.wait_for_selector("#returns:visible")
+            page.locator('.section-nav a[href="#overview"]').click()
+            page.wait_for_selector("#overview:visible")
             page.locator("#adaptive-panel summary").click()
             rows = page.locator("#adaptive-rows tr")
             assert rows.count() == 7
@@ -70,8 +93,20 @@ def check(status_file):
                     assert cells.nth(1).inner_text() == f"{count:,}回"
                     assert cells.nth(2).inner_text() == f"{count*100/cohort['evaluated_draws']:.3f}%"
             assert page.locator("#rank-panel").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
-            print("Verified 10000-way ranking filters at", width, "px")
+            with page.expect_response("**/data/status.json"):
+                page.locator("#refresh").click()
+            page.wait_for_selector('#dashboard-content[aria-busy="false"]')
+            assert page.locator("#rank-period").input_value() == "b2"
+            assert page.locator("#rank-k").input_value() == "100"
+            assert page.locator("#rank-panel[open]").is_visible()
             assert page.locator("#issued-numbers .ticket").count() == len((data["published_forecast"] or {}).get("numbers", []))
+            page.goto("https://numbers4.test/#historical-straight-finance")
+            page.wait_for_selector("#historical-straight-finance[open]:visible")
+            page.reload()
+            page.wait_for_selector("#historical-straight-finance[open]:visible")
+            assert page.locator("#returns").is_visible()
+            print("Verified four dashboard views, history, deep links and refresh at", width, "px")
+            print("Verified 10000-way ranking filters at", width, "px")
             assert not errors, errors
             print("Verified adaptive STRAIGHT comparison and issuance separation at", width, "px")
             page.close()
@@ -79,4 +114,4 @@ def check(status_file):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1])
+    check(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) > 2 else None)

@@ -262,7 +262,18 @@ jobs:
       - name: Check the dashboard in Chrome at mobile and desktop widths
         run: |
           python -m pip install 'playwright>=1.50,<2'
-          python tests/check_adaptive_page.py /tmp/numbers4-chart-status.json
+          if ! fc-list :lang=ja | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fi
+          python tests/check_adaptive_page.py /tmp/numbers4-chart-status.json /tmp/numbers4-dashboard
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-previews
+          path: /tmp/numbers4-dashboard/*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: integrated-research-audit
@@ -284,5 +295,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check docs/app.js && node --check docs/dashboard.mjs && node --check docs/integrated-research.mjs && node --check docs/dashboard-refresh.mjs && node --check docs/cashflow-chart.mjs
+      - run: node --check docs/app.js && node --check docs/dashboard.mjs && node --check docs/views.mjs && node --check docs/integrated-research.mjs && node --check docs/dashboard-refresh.mjs && node --check docs/cashflow-chart.mjs
       - run: node --test tests/*.test.mjs

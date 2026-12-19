@@ -1,20 +1,18 @@
-# Dashboard overview and refresh optimization
+# ダッシュボードの見方
 
-The overview moves verified counters to the first screen and distinguishes
-official training history, prospective sample count, historical STRAIGHT and
-BOX gross recovery, and hypothetical net balance. Existing evidence tables,
-research and operational details remain accessible through fragment links.
-The browser retains the full existing status and integrated provenance
-validators; the optional integrated panel stays hidden when its evidence
-is unavailable. Main snapshot failure hides all evidence-bearing panels.
+2026年12月20日（日本時間）更新。画面上部の4項目で表示を切り替えます。
 
-Requests use stable URLs with HTTP revalidation, independent parallel fetches,
-12-second per-request abort signals, and a shared in-flight refresh gate.
-Automatic refresh remains every 120 seconds when visible, and returning to
-a tab does not re-fetch within that interval. HTTP 304 or byte savings depend
-on server and browser caching; no network performance claim is made.
-CSS improves narrow-screen rows, keyboard focus, table containment and
-reduced motion. The test suite covers request orchestration, failure, progress
-and finance calculation semantics and markup anchors. Actual browser layout,
-accessibility audits and live Pages deployment require separate verification.
-No evidence or model authority is changed.
+| 画面 | 確認できる内容 |
+|---|---|
+| 概要 | 抽せん結果の照合状況、正式予測、未発行の研究候補、過去の順位・券種別比較 |
+| 予測成績 | 正式発行と採点の件数、直近7日の照合、事前に固定した研究候補の成績 |
+| 仮想収支 | ストレートとボックスを別々に試算した回収率、収支の推移、的中履歴 |
+| 運用・研究 | 公開元での照合、日程の承認、学習状況、システムの警告、過去の検証 |
+
+「未照合」の結果は楽天の公表番号を参考表示している状態です。「記録なし」は表示できる正式予測がないことを示します。研究候補は正式予測や購入記録に含みません。過去の再計算から将来の当せんは保証できません。
+
+詳細は見出しを押すと開閉できます。画面を切り替えるとURLの末尾が変わり、ブラウザーの戻る・進む操作で移動できます。以前の各項目へのリンクも、該当画面の詳細を開いて表示します。順位比較の期間と範囲は、ページを開いたままの自動更新時にも維持します。
+
+データ生成時刻は日本時間です。表示中は2分おきに更新を確認します。更新時には2つのJSONを並行して取得し、1リクエストあたり12秒を上限とします。メインデータを検証できないときは結果を非表示にします。統合研究の検証に失敗した場合は該当する値とグラフの表示を保留します。
+
+CIでは生成した公開用データを使い、Chromeで幅320・360・768・1,280pxの画面切り替え、リンク、更新処理、横方向のはみ出しを確認します。幅360pxと1,280pxの画面例はGitHub Actionsの `dashboard-previews` に7日間保存します。
