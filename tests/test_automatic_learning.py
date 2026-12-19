@@ -225,7 +225,7 @@ class AutomaticLearningTests(unittest.TestCase):
             row=json.loads(json.dumps(frozen))
             del row["previous_sha256"],row["event_sha256"]
             if changed=="legacy":
-                del row["adaptive_research"]
+                del row["adaptive_research"],row["rank_research"]
             elif changed=="weights":
                 row["adaptive_research"]["weights"]["adaptive"]["lag"]=0
             else:
@@ -240,6 +240,45 @@ class AutomaticLearningTests(unittest.TestCase):
                 self.assertEqual(result["integrity_blocker"],"adaptive_research_changed_after_publication")
                 self.assertEqual(result["eligible_prospective_draws"],0)
                 self.assertEqual(result["additional_research"]["evaluated_draws"],0)
+
+    def test_rank_selector_requires_a_matching_publication_and_never_backfills(self):
+        self.prepare()
+        scheduled_shadow(self.root, self.now)
+        frozen = load(self.root/FORECAST_PATH)[0]
+        rank = frozen["rank_research"]
+        self.assertEqual(rank["selected_model"], "uniform")
+        self.assertEqual(rank["number"], frozen["baseline_number"])
+        self.assertEqual(rank["window_sizes"], [0, 0])
+        official(self.root, rank["number"], 7105, DAY)
+        self.assertEqual(assess(self.root)["rank_research"]["evaluated_draws"], 0)
+        witness(self.root, frozen)
+        report = assess(self.root)
+        self.assertEqual(report["rank_research"]["models"]["selector"]["hits"]["1"], 1)
+        self.assertFalse(report["rank_research"]["production_promotion_authorized"])
+        self.assertEqual(set(report["model_assessments"]), set(SPECS))
+        for change in ("number", "window", "unbound", "legacy"):
+            for path in (FORECAST_PATH, WITNESS_PATH):
+                (self.root/path).unlink()
+            row = json.loads(json.dumps(frozen))
+            del row["previous_sha256"], row["event_sha256"]
+            if change == "number":
+                row["rank_research"]["number"] = f"{(int(rank['number'])+1)%10000:04}"
+            elif change == "window":
+                row["rank_research"]["recent_then_older_rank_sums"][0]["lag"] = 2
+            elif change == "unbound":
+                del row["adaptive_research"]
+            else:
+                del row["rank_research"]
+            witness(self.root, append(self.root/FORECAST_PATH, row))
+            report = assess(self.root)
+            self.assertEqual(report["rank_research"]["evaluated_draws"], 0)
+            self.assertEqual(report["eligible_prospective_draws"], int(change == "legacy"))
+            self.assertEqual(report["adaptive_research"]["evaluated_draws"], int(change == "legacy"))
+            if change == "legacy":
+                self.assertIsNone(report["integrity_blocker"])
+            else:
+                self.assertTrue(report["integrity_blocker"].startswith("rank_research_"))
+        self.assertFalse((self.root/"data/issued_forecasts.jsonl").exists())
 
     def test_multi_day_adaptive_replay_uses_each_verified_prefix_once(self):
         from numbers4_agent.draw_schedule import register_review
@@ -258,6 +297,8 @@ class AutomaticLearningTests(unittest.TestCase):
             result=assess(self.root)
             self.assertIsNone(result["integrity_blocker"])
             self.assertEqual(result["adaptive_research"]["evaluated_draws"],i+1)
+            self.assertEqual(result["rank_research"]["evaluated_draws"],i+1)
+            self.assertEqual(result["rank_research"]["choices"]["uniform"],i+1)
             self.assertEqual(result["adaptive_research"]["guarded_uniform_only_draws"],i+1)
 
     def test_verified_prepublished_data_scored_but_500_draw_gate_blocks(self):

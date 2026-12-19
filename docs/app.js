@@ -1,5 +1,6 @@
-import {normalizeStatus} from "./dashboard.mjs?v=20261219-compare";
-import {renderAdaptive} from "./adaptive.mjs?v=20261219-compare";
+import {normalizeStatus} from "./dashboard.mjs?v=20261220-rank";
+import {renderAdaptive} from "./adaptive.mjs?v=20261220-rank";
+import {renderRanks} from "./ranking.mjs?v=20261220-rank";
 import {normalizeIntegratedResearch} from "./integrated-research.mjs?v=20261126";
 import {loadPublicSnapshots,createRefreshGate,shouldAutoRefresh,recoveryPercent} from "./dashboard-refresh.mjs?v=20261126";
 import {chartData,drawChart} from "./cashflow-chart.mjs?v=20261126";
@@ -272,6 +273,7 @@ function render(data){
   renderBoxComparison(data,forecastGrid);
   renderAdditionalResearch(data,forecastGrid);
   renderAdaptive(data);
+  renderRanks(data);
   if(!forecastGrid.children.length) forecastGrid.append(create("p","subtle","最新履歴での再計算を待っています。"));
   const f=box;
   set("simulation-scope",financeReady?

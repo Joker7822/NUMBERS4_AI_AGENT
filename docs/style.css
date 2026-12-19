@@ -65,6 +65,15 @@ main [id]{scroll-margin-top:12px}
 #expanding-pick{color:var(--accent);font-variant-numeric:tabular-nums}
 #expanding-panel summary{padding:8px 0;font-weight:600}
 #adaptive-panel summary{padding:8px 0;font-weight:600}
+#rank-panel summary{padding:8px 0;font-weight:600}
+#rank-pick{color:var(--accent);font-variant-numeric:tabular-nums}
+.rank-filters label{display:flex;align-items:center;max-width:100%;white-space:nowrap}
+.rank-filters select{min-width:0;max-width:100%;min-height:44px}
+.rank-table{min-width:0}
+.rank-table th:not(:first-child),.rank-table td{text-align:right;white-space:nowrap}
+.rank-table tbody tr:last-child{background:#103340;font-weight:700}
+#rank-range,#rank-breakdown{line-height:1.65;font-variant-numeric:tabular-nums}
+@media(max-width:580px){.rank-table th,.rank-table td{padding:9px 4px;font-size:11px}.rank-filters label{width:100%;justify-content:space-between}.rank-filters select{max-width:75%}}
 #adaptive-number{color:var(--accent);font-variant-numeric:tabular-nums}
 #adaptive-weights,#adaptive-guard{line-height:1.8}
 .adaptive-filter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px}

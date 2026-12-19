@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>NUMBERS4 AI AGENT | EVIDENCE DASHBOARD</title>
-  <link rel="stylesheet" href="style.css?v=20261219-compare">
-  <script type="module" src="app.js?v=20261219-compare"></script>
+  <link rel="stylesheet" href="style.css?v=20261220-rank">
+  <script type="module" src="app.js?v=20261220-rank"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -53,6 +53,30 @@
         <p class="subtle">各方式を1口ずつ個別に評価します。いずれも二次履歴を使った研究候補で、未発行・未購入です。画面を開いたままでも2分おきに更新を確認します。</p>
         <div id="latest-candidate-numbers" class="ticket-grid" aria-label="券種別の研究候補" aria-live="polite"></div>
         <p id="set-selection-note" class="subtle" hidden>ボックスとセットは同じ4種類の数字を選びます。セットは24通りから桁別確率が最も高い並びを選び、完全一致と順不同のみの一致を分けて集計します。</p>
+        <details class="candidate-detail" id="rank-panel" hidden>
+          <summary>当せん番号の順位と1口選択を比較する</summary>
+          <div class="data-row"><span id="rank-label">未発行の研究候補</span><strong id="rank-pick">—</strong></div>
+          <p id="rank-reason" class="subtle"></p>
+          <p class="subtle">全10,000通りの中で、当せん番号を何位に置けたかを比較します。平均順位は小さいほど良く、一様な抽せんなら期待値は5,000.5位です。</p>
+          <div class="adaptive-filter rank-filters">
+            <label>期間<select id="rank-period"></select></label>
+            <label>集計範囲<select id="rank-k">
+              <option value="1">1位のみ</option><option value="5">5位以内</option>
+              <option value="10">10位以内</option><option value="50">50位以内</option>
+              <option value="100">100位以内</option>
+            </select></label>
+          </div>
+          <p id="rank-range" aria-live="polite"></p>
+          <div class="research-table-wrap" role="region" aria-label="当せん番号の順位と該当率" tabindex="0">
+            <table class="research-table rank-table">
+              <thead><tr><th scope="col">方式</th><th scope="col">平均順位</th><th scope="col" id="rank-count">1位</th><th scope="col">該当率</th></tr></thead>
+              <tbody id="rank-rows"></tbody>
+            </table>
+          </div>
+          <p id="rank-breakdown"></p>
+          <p id="rank-test" class="subtle"></p>
+          <p class="subtle">上位に入った回数は順位の評価です。1口での的中は1位のみです。すべて過去の二次履歴からの再計算で、将来の当せん率向上は未確認です。</p>
+        </details>
         <details class="candidate-detail" id="adaptive-panel" hidden>
           <summary>ストレートの7方式を期間別に比較する</summary>
           <div class="data-row"><span id="adaptive-next">研究候補</span><strong id="adaptive-number">—</strong></div>
@@ -117,6 +141,7 @@
           <p class="subtle" id="set-late"></p>
         </div>
         <h3 class="research-subhead">抽せん前に固定・照合した成績</h3>
+        <div class="data-row"><span>順位による1口選択</span><strong id="rank-live">未確認</strong></div>
         <div class="data-row"><span>動的合成と2区間判定</span><strong id="adaptive-live">未確認</strong></div>
         <div class="data-row"><span>ストレート全期間学習</span><strong id="expanding-prospective">未確認</strong></div>
         <div class="data-row"><span>ボックス</span><strong id="box-prospective">未確認</strong></div>

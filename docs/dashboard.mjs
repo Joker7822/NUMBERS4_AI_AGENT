@@ -1,5 +1,6 @@
 import {validateBoxStrategy,validateAdditionalResearch} from "./box-strategy.mjs?v=20261219-set";
-import {validateAdaptive} from "./adaptive.mjs?v=20261219-compare";
+import {validateAdaptive} from "./adaptive.mjs?v=20261220-rank";
+import {validateRanks} from "./ranking.mjs?v=20261220-rank";
 // Pure validator. Distinguish bank/Rakuten matching records from manual claims.
 export const VERSION="numbers4-dashboard-v1";
 const safeDigits=n=>typeof n==="string"&&/^[0-9]{4}$/.test(n);
@@ -537,6 +538,7 @@ export function normalizeStatus(s){
   validateBoxStrategy(s);
   validateAdditionalResearch(s);
   validateAdaptive(s);
+  validateRanks(s);
   const ageMinutes=(Date.now()-Date.parse(s.generated_at_jst))/60000;
   // Scheduled research runs every 120 minutes; allow a 30-minute Actions delay.
   return {...s,ageMinutes,stale:ageMinutes>150||ageMinutes< -5};
