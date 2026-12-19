@@ -1,13 +1,13 @@
 {
   "version": "numbers4-recursive-research-evolution-v1",
-  "generation": 116,
-  "generated_at_jst": "2026-12-19T05:59:13+09:00",
+  "generation": 117,
+  "generated_at_jst": "2026-12-19T09:19:01+09:00",
   "archive_git_blob_sha1": "44e8ea45dab95161ebdd97406d83e8c78c15adb5",
   "archive_latest_round": 7139,
-  "current_archive_new_rounds_since_previous_generation": 1,
+  "current_archive_new_rounds_since_previous_generation": 0,
   "research_discovery": {
     "version": "numbers4-continuous-discovery-v1",
-    "searched_at_jst": "2026-12-19T05:59:13+09:00",
+    "searched_at_jst": "2026-12-19T09:19:01+09:00",
     "queries": [
       "lottery draw statistical randomness tests prediction",
       "lottery forecast model comparison data snooping prevention",
@@ -19,18 +19,18 @@
     ],
     "web_search_enabled": false,
     "web_search_provider_requires_configured_key": true,
-    "candidate_count": 22,
+    "candidate_count": 34,
     "candidates": [
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1109/allerton.2018.8636086",
-        "title": "Policy Design for Active Sequential Hypothesis Testing using Deep Learning",
-        "source_url": "https://doi.org/10.1109/allerton.2018.8636086",
+        "id": "10.1101/285353",
+        "title": "Social intelligence model with multiple internal models",
+        "source_url": "https://doi.org/10.1101/285353",
         "publication_year": 2018,
-        "venue": "2018 56th Annual Allerton Conference on Communication, Control, and Computing (Allerton)",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "3aaca22b7ae5aa2fa4d068e656729526d4107278fe42ef1bf1f4d093a735058c",
         "method_signals": [],
         "research_categories": [
           "machine_learning"
@@ -45,13 +45,34 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1051/cocv/2019045",
-        "title": "Bayesian sequential testing with expectation constraints",
-        "source_url": "https://doi.org/10.1051/cocv/2019045",
-        "publication_year": 2020,
-        "venue": "ESAIM: Control, Optimisation and Calculus of Variations",
+        "id": "10.7717/peerj.20557/table-2",
+        "title": "Table 2: Performance metrics of the three machine learning models in the training, testing, and validation cohorts.",
+        "source_url": "https://doi.org/10.7717/peerj.20557/table-2",
+        "publication_year": null,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": true,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.358340",
+        "title": "Testing for Structural Breaks in Nonlinear Dynamic Models Using Artificial Neural Network Approximations",
+        "source_url": "https://doi.org/10.2139/ssrn.358340",
+        "publication_year": 2003,
+        "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "221a275c81afd3f9774a7bb7d851a6218665153f0794ff17f56d704e80c2398e",
+        "abstract_sha256": "ced878d8cf30c0e9bba178f0e129a10d61bb7a08a996497cb5b84383ea3ea02e",
         "method_signals": [],
         "research_categories": [
           "machine_learning"
@@ -66,40 +87,20 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.35629/5252-0702551583",
-        "title": "Application of Randomness and Fuzzy Logic in Symbolic Prediction Research: A Systematic Review Based on Tarot and Oracle Card Bibliometrics and Visualization",
-        "source_url": "https://doi.org/10.35629/5252-0702551583",
-        "publication_year": 2025,
-        "venue": "International Journal of Advances in Engineering and Management",
+        "id": "10.3390/forecast3040054",
+        "title": "Improving Hotel Room Demand Forecasts for Vienna across Hotel Classes and Forecast Horizons: Single Models and Combination Techniques Based on Encompassing Tests",
+        "source_url": "https://doi.org/10.3390/forecast3040054",
+        "publication_year": 2021,
+        "venue": "Forecasting",
         "abstract_metadata_present": true,
-        "abstract_sha256": "d3355cb9a6f59f70e4c80b842c62d7d04d4473cca7d09fa3b90b7016dc48746d",
+        "abstract_sha256": "51735d9ccedb8056e3d50a8a784654d41701f918315d92b8a898d58daf67fd4f",
         "method_signals": [],
         "research_categories": [
-          "randomness"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1093/med/9780190259587.003.0002",
-        "title": "The Peripheral Nervous System",
-        "source_url": "https://doi.org/10.1093/med/9780190259587.003.0002",
-        "publication_year": 2017,
-        "venue": "Neuroanatomy",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "bc0a9194d7c0d5762c0175d6775c817af2d4574a710b271c968ddea9659eb06a",
-        "method_signals": [],
-        "research_categories": [
+          "validation",
           "machine_learning"
         ],
         "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "discovery_query": "sequential multiple testing overfitting forecast models",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
@@ -108,19 +109,19 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.3386/w3769",
-        "title": "The \"Gambler's Fallacy\" in Lottery Play",
-        "source_url": "https://doi.org/10.3386/w3769",
-        "publication_year": 1991,
+        "id": "10.1101/2021.01.11.426197",
+        "title": "MultipleTesting.com: a tool for life science researchers for multiple hypothesis testing correction",
+        "source_url": "https://doi.org/10.1101/2021.01.11.426197",
+        "publication_year": 2021,
         "venue": "",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
+        "abstract_metadata_present": true,
+        "abstract_sha256": "39bca3b4b21152ec6e77f9969247814fc4765dcd2cede2601432c9cebbfb590c",
         "method_signals": [],
         "research_categories": [
           "randomness"
         ],
         "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "discovery_query": "sequential multiple testing overfitting forecast models",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
@@ -129,17 +130,101 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.31219/osf.io/epbdt_v1",
-        "title": "Can Consciousness Nudge Randomness?",
-        "source_url": "https://doi.org/10.31219/osf.io/epbdt_v1",
-        "publication_year": 2025,
+        "id": "10.2139/ssrn.6872158",
+        "title": "Short-term Reversal in Chinese A-Shares: Statistical Predictability, Economic Tradability, and Multiple Testing",
+        "source_url": "https://doi.org/10.2139/ssrn.6872158",
+        "publication_year": 2026,
         "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "9e3209898d86554e7bdbe2860fe769c52c579d35fee88cf0fa22437a76cc69dd",
+        "abstract_sha256": "822ba140d04e9a8b26412a04967f0b40ec8012722802ee6040fa9d284708c4d7",
         "method_signals": [],
         "research_categories": [
           "randomness",
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.7038281",
+        "title": "Learning to forecast together or alone: Global vs local vs time series foundational models for individual load forecasting in energy communities",
+        "source_url": "https://doi.org/10.2139/ssrn.7038281",
+        "publication_year": 2026,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "08d63f2c3ef9de53fa4f1b6cf63b2d697c1c3e7ae0fd43c22fbeae32c305d423",
+        "method_signals": [],
+        "research_categories": [
           "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2307/3816736",
+        "title": "Fielding's Ballad Opera \"The Lottery\" (1732) and the English State Lottery of 1731",
+        "source_url": "https://doi.org/10.2307/3816736",
+        "publication_year": 1963,
+        "venue": "Huntington Library Quarterly",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.5245592",
+        "title": "Developing Automatic Lottery System by Python",
+        "source_url": "https://doi.org/10.2139/ssrn.5245592",
+        "publication_year": 2025,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "b39b66834b8304385f1cbe1531f2569cd4371abd775fa6d7c9216ff09562642e",
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2307/j.ctvjhzr8r",
+        "title": "The Birthright Lottery",
+        "source_url": "https://doi.org/10.2307/j.ctvjhzr8r",
+        "publication_year": 2009,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
         ],
         "retraction_or_update_metadata_present": true,
         "discovery_query": "lottery draw statistical randomness tests prediction",
@@ -151,18 +236,18 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.33540/3576",
-        "title": "Randomness and symmetry of polynomials",
-        "source_url": "https://doi.org/10.33540/3576",
-        "publication_year": null,
-        "venue": "",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "70d47d51015c0f4f655743e0bae0578321f853f5460914858016992981d19305",
+        "id": "10.1007/978-3-031-53078-4_5",
+        "title": "The Question of Conjecture in Economics and Probability: On the Applicability of Probability Theory to the Randomness of Economic Events",
+        "source_url": "https://doi.org/10.1007/978-3-031-53078-4_5",
+        "publication_year": 2024,
+        "venue": "The Economic Analysis of Random Events",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
           "randomness"
         ],
-        "retraction_or_update_metadata_present": false,
+        "retraction_or_update_metadata_present": true,
         "discovery_query": "lottery draw statistical randomness tests prediction",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
@@ -172,11 +257,95 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1109/csnt.2012.63",
-        "title": "Input Vector Comparison for Hourly Load Forecast of Small Load Area Using Artificial Neural Network",
-        "source_url": "https://doi.org/10.1109/csnt.2012.63",
-        "publication_year": 2012,
-        "venue": "2012 International Conference on Communication Systems and Network Technologies",
+        "id": "10.7551/mitpress/9968.001.0001",
+        "title": "Why Architects Still Draw",
+        "source_url": "https://doi.org/10.7551/mitpress/9968.001.0001",
+        "publication_year": 2014,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "53ca08426a88f559ab4ab99028c6696001de219f2f1b0a0b8ae1b47fb3e1ac87",
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": true,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.21203/rs.3.rs-4784321/v1",
+        "title": "Drought forecast model based on Artificial Neural Networks for Brazilian municipalities",
+        "source_url": "https://doi.org/10.21203/rs.3.rs-4784321/v1",
+        "publication_year": 2024,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "f4a82371956343eeda4bd695f8315bed9670d358fac768c9eac8f7e47766832e",
+        "method_signals": [],
+        "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.55277/researchhub.1zt423mt",
+        "title": "+$$.Lotto Champ Reviews 2026:- Is this lottery system Legit or a Scam?",
+        "source_url": "https://doi.org/10.55277/researchhub.1zt423mt",
+        "publication_year": 2026,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.1525634",
+        "title": "Per Capita State Spending and Lottery Revenue: Determining a Relationship",
+        "source_url": "https://doi.org/10.2139/ssrn.1525634",
+        "publication_year": 2009,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "a529cb9665d6cc3938964fb53f2430a118671aa7970733c970be44189c446444",
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1007/s40808-024-02074-4",
+        "title": "Data-driven predictive modeling of pollen concentration for allergy prevention in Islamabad and Rawalpindi",
+        "source_url": "https://doi.org/10.1007/s40808-024-02074-4",
+        "publication_year": 2024,
+        "venue": "Modeling Earth Systems and Environment",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [],
@@ -193,13 +362,13 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.5006/2229",
-        "title": "Comparison of Model Predictions and Field Data: The Case of Top of the Line Corrosion",
-        "source_url": "https://doi.org/10.5006/2229",
-        "publication_year": 2017,
-        "venue": "Corrosion",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "7c417c227c47397656871d99a40ffd7692364a5fdfdee7cd45029c52d9c76c5b",
+        "id": "10.1109/icosp.2002.1180159",
+        "title": "A new model of synthetic integration for meteorological forecast based on neural networks and fuzzy logic",
+        "source_url": "https://doi.org/10.1109/icosp.2002.1180159",
+        "publication_year": null,
+        "venue": "6th International Conference on Signal Processing, 2002.",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
           "machine_learning"
@@ -214,15 +383,40 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.32664/ic-itechs.v5i1.1637",
-        "title": "New Energy Vehicle Brand Sales Trend Forecast and User Evaluation Research",
-        "source_url": "https://doi.org/10.32664/ic-itechs.v5i1.1637",
-        "publication_year": 2024,
-        "venue": "IC-ITECHS",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "a797fe42f32575c5ff203b800ad73bda929df7a4c0d64db3df615319c32bcde3",
+        "id": "10.1007/11596448_153",
+        "title": "Credit Evaluation Model and Applications Based on Probabilistic Neural Network",
+        "source_url": "https://doi.org/10.1007/11596448_153",
+        "publication_year": 2005,
+        "venue": "Lecture Notes in Computer Science",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": true,
+        "discovery_query": "proper scoring rules probabilistic forecast evaluation",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.3390/en19153552",
+        "title": "Recent Advances in Probabilistic Electricity Price Forecasting: A Review of Methods and Evaluation Metrics",
+        "source_url": "https://doi.org/10.3390/en19153552",
+        "publication_year": 2026,
+        "venue": "Energies",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "c96c5a0210803f2b712a78603f05b67eacab240b10c1364db4d9bea2f35f6a9c",
+        "method_signals": [
+          "calibration"
+        ],
+        "research_categories": [
+          "validation",
+          "probability",
           "machine_learning"
         ],
         "retraction_or_update_metadata_present": false,
@@ -235,19 +429,19 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1007/978-94-011-2410-2_8",
-        "title": "Forecast Evaluation Based on a Multiplicative Decomposition of Mean Square Errors",
-        "source_url": "https://doi.org/10.1007/978-94-011-2410-2_8",
-        "publication_year": 1992,
-        "venue": "Advanced Studies in Theoretical and Applied Econometrics",
+        "id": "10.2307/2533569",
+        "title": "A Note on Multiple Testing Procedures in Dose Finding",
+        "source_url": "https://doi.org/10.2307/2533569",
+        "publication_year": 1997,
+        "venue": "Biometrics",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
           "validation"
         ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "proper scoring rules probabilistic forecast evaluation",
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
@@ -256,9 +450,30 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1021/acs.chas.2c00088.s002",
-        "title": "Comparing LD50/LC50 Machine Learning Models for Multiple Species",
-        "source_url": "https://doi.org/10.1021/acs.chas.2c00088.s002",
+        "id": "10.1109/icassp39728.2021.9413662",
+        "title": "Convex Neural Autoregressive Models: Towards Tractable, Expressive, and Theoretically-Backed Models for Sequential Forecasting and Generation",
+        "source_url": "https://doi.org/10.1109/icassp39728.2021.9413662",
+        "publication_year": 2021,
+        "venue": "ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.7717/peerj.20557/table-2",
+        "title": "Table 2: Performance metrics of the three machine learning models in the training, testing, and validation cohorts.",
+        "source_url": "https://doi.org/10.7717/peerj.20557/table-2",
         "publication_year": null,
         "venue": "",
         "abstract_metadata_present": false,
@@ -277,20 +492,18 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1137/s0040585x97t989258",
-        "title": "Bayesian Sequential Testing Problem for a Brownian Bridge",
-        "source_url": "https://doi.org/10.1137/s0040585x97t989258",
-        "publication_year": 2019,
-        "venue": "Theory of Probability &amp; Its Applications",
+        "id": "10.2139/ssrn.358340",
+        "title": "Testing for Structural Breaks in Nonlinear Dynamic Models Using Artificial Neural Network Approximations",
+        "source_url": "https://doi.org/10.2139/ssrn.358340",
+        "publication_year": 2003,
+        "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "f41bed067ae8dc543e0c5efacf9c573b2cc7b16310752ae1dc35c6643c2432d9",
-        "method_signals": [
-          "markov"
-        ],
+        "abstract_sha256": "ced878d8cf30c0e9bba178f0e129a10d61bb7a08a996497cb5b84383ea3ea02e",
+        "method_signals": [],
         "research_categories": [
           "machine_learning"
         ],
-        "retraction_or_update_metadata_present": true,
+        "retraction_or_update_metadata_present": false,
         "discovery_query": "sequential multiple testing overfitting forecast models",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
@@ -300,13 +513,34 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.5139383",
-        "title": "Dynamic Testing of Volatility Models’ Calibration with E-Values",
-        "source_url": "https://doi.org/10.2139/ssrn.5139383",
-        "publication_year": 2025,
+        "id": "10.22541/au.166801190.00303336/v2",
+        "title": "EWSmethods: an R package to forecast tipping points at the community level using early warning signals and machine learning models",
+        "source_url": "https://doi.org/10.22541/au.166801190.00303336/v2",
+        "publication_year": 2022,
         "venue": "",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
+        "abstract_metadata_present": true,
+        "abstract_sha256": "132776b1d46997b0b6f007641ec7dc4a99e12253b84aa27e292275264fc20ea8",
+        "method_signals": [],
+        "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.3390/atmos17030304",
+        "title": "Comparative Evaluation of Short-Range Extreme Rainfall Forecast by Two High-Resolution Global Models",
+        "source_url": "https://doi.org/10.3390/atmos17030304",
+        "publication_year": 2026,
+        "venue": "Atmosphere",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "3e7ae83e5af683e85efebe07c6020b6b23f1b898bca6f9d36d93c53e03c3f816",
         "method_signals": [
           "calibration"
         ],
@@ -323,19 +557,19 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.58837/chula.is.2024.345",
-        "title": "Performance of lottery stocks held by Thai mutual funds",
-        "source_url": "https://doi.org/10.58837/chula.is.2024.345",
-        "publication_year": null,
-        "venue": "",
+        "id": "10.1093/oso/9780198872979.003.0010",
+        "title": "Multiple testing",
+        "source_url": "https://doi.org/10.1093/oso/9780198872979.003.0010",
+        "publication_year": 2024,
+        "venue": "The Statistical Analysis of Small Data Sets",
         "abstract_metadata_present": true,
-        "abstract_sha256": "025af1d94f0f6c29e3380963969939d2a736a19e35215f88e6c57bc9bc89428b",
+        "abstract_sha256": "7e592da5942e25fabc97edb6f3fbbc4bb31d05a98b5efbefe12bc5f8aebc116f",
         "method_signals": [],
         "research_categories": [
-          "randomness"
+          "validation"
         ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "retraction_or_update_metadata_present": true,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
@@ -367,11 +601,34 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1257/rct.17428-1.0",
-        "title": "Why do People Play the Lottery",
-        "source_url": "https://doi.org/10.1257/rct.17428-1.0",
-        "publication_year": 2025,
-        "venue": "AEA Randomized Controlled Trials",
+        "id": "10.1080/00949650410001690079",
+        "title": "Markov chain Monte Carlo exact tests for incomplete two-way contingency tables",
+        "source_url": "https://doi.org/10.1080/00949650410001690079",
+        "publication_year": 2005,
+        "venue": "Journal of Statistical Computation and Simulation",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [
+          "markov"
+        ],
+        "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1007/978-1-4020-5614-7_2700",
+        "title": "Postcode Lottery",
+        "source_url": "https://doi.org/10.1007/978-1-4020-5614-7_2700",
+        "publication_year": 2008,
+        "venue": "Encyclopedia of Public Health",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [],
@@ -388,78 +645,55 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.20481/kscdp.2021.8.4.221",
-        "title": "Hidden Markov Model(HMM)-Based Fishing Activity Prediction Using V-Pass Data",
-        "source_url": "https://doi.org/10.20481/kscdp.2021.8.4.221",
-        "publication_year": 2021,
-        "venue": "Journal of Coastal Disaster Prevention",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "4f9b81fa670c028146f9e5af8da85eff42660358f4949b03e3922a565a5021af",
-        "method_signals": [
-          "markov"
-        ],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.4108/eai.28-10-2022.2328429",
-        "title": "Cryptocurrency Price Forecast with Use of Time Series Model, Conventional Statistic Model and Machine Learning Approaches",
-        "source_url": "https://doi.org/10.4108/eai.28-10-2022.2328429",
-        "publication_year": 2023,
-        "venue": "Proceedings of the International Conference on Financial Innovation, FinTech and Information Technology, FFIT 2022, October 28-30, 2022, Shenzhen, Chi",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1109/icdici66477.2025.11135111",
-        "title": "Forecast Bias and Inventory Inaccuracy: A Machine Learning Approach to Root Cause Analysis",
-        "source_url": "https://doi.org/10.1109/icdici66477.2025.11135111",
-        "publication_year": 2025,
-        "venue": "2025 6th International Conference on Data Intelligence and Cognitive Informatics (ICDICI)",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.3223638",
-        "title": "Why Do Mutual Funds Hold Lottery Stocks?",
-        "source_url": "https://doi.org/10.2139/ssrn.3223638",
-        "publication_year": 2018,
+        "id": "10.2139/ssrn.2353154",
+        "title": "Essays on Experimental Investigation of Lottery Contests",
+        "source_url": "https://doi.org/10.2139/ssrn.2353154",
+        "publication_year": 2013,
         "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "197db0c2331d49771be22ed71b276e03aa87e5f9b7c7aebe117137f9d79dcb76",
+        "abstract_sha256": "46f1673cac435fab0c05d0aad825198712681a964c87fb5292f388d611d5fdb6",
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.5375548",
+        "title": "Interval Forecast of Natural Gas Daily Consumption Based on Spatial-Temporal Bayesian Model",
+        "source_url": "https://doi.org/10.2139/ssrn.5375548",
+        "publication_year": 2025,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.55277/researchhub.ti05qyzg",
+        "title": "~+Lotto Champ Reviews (2026) # Can AI Really Predict Winning Lottery Numbers?",
+        "source_url": "https://doi.org/10.55277/researchhub.ti05qyzg",
+        "publication_year": 2026,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
           "randomness"
@@ -474,13 +708,13 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.3389/fdata.2024.1412837",
-        "title": "Particulate matter forecast and prediction in Curitiba using machine learning",
-        "source_url": "https://doi.org/10.3389/fdata.2024.1412837",
-        "publication_year": 2024,
-        "venue": "Frontiers in Big Data",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "924d4e26265c0ab7c7356446bb6091bf17ef9d4ca30a8ededd53f381a16668cc",
+        "id": "10.1109/is.2006.348529",
+        "title": "Forecast Method of Steel Output based on Self-Adaptive Wavelet Neural Network Model",
+        "source_url": "https://doi.org/10.1109/is.2006.348529",
+        "publication_year": 2006,
+        "venue": "2006 3rd International IEEE Conference Intelligent Systems",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
           "machine_learning"
@@ -491,12 +725,37 @@
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
         "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.3390/en19153552",
+        "title": "Recent Advances in Probabilistic Electricity Price Forecasting: A Review of Methods and Evaluation Metrics",
+        "source_url": "https://doi.org/10.3390/en19153552",
+        "publication_year": 2026,
+        "venue": "Energies",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "c96c5a0210803f2b712a78603f05b67eacab240b10c1364db4d9bea2f35f6a9c",
+        "method_signals": [
+          "calibration"
+        ],
+        "research_categories": [
+          "validation",
+          "probability",
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "proper scoring rules probabilistic forecast evaluation",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
       }
     ],
-    "new_unique_sources": 17,
-    "lifetime_unique_sources_after_commit": 2925,
-    "lifetime_unique_sources_before_run": 2908,
-    "cumulative_batches_before_run": 112,
+    "new_unique_sources": 23,
+    "lifetime_unique_sources_after_commit": 2948,
+    "lifetime_unique_sources_before_run": 2925,
+    "cumulative_batches_before_run": 113,
     "request_budget_this_run": 8,
     "requests_attempted_this_run": 8,
     "pages_received_this_run": 8,
@@ -514,8 +773,8 @@
   },
   "retrieved_method_metadata_leads": [
     {
-      "source_id": "10.1051/cocv/2019045",
-      "source_url": "https://doi.org/10.1051/cocv/2019045",
+      "source_id": "10.3390/en19153552",
+      "source_url": "https://doi.org/10.3390/en19153552",
       "mapped_to_approved_implementations": [
         "rolling"
       ],
@@ -524,19 +783,8 @@
       "claimed_predictive_ability_verified": false
     },
     {
-      "source_id": "10.1137/s0040585x97t989258",
-      "source_url": "https://doi.org/10.1137/s0040585x97t989258",
-      "mapped_to_approved_implementations": [
-        "markov",
-        "rolling"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.2139/ssrn.5139383",
-      "source_url": "https://doi.org/10.2139/ssrn.5139383",
+      "source_id": "10.3390/atmos17030304",
+      "source_url": "https://doi.org/10.3390/atmos17030304",
       "mapped_to_approved_implementations": [
         "rolling"
       ],
@@ -555,10 +803,30 @@
       "claimed_predictive_ability_verified": false
     },
     {
-      "source_id": "10.20481/kscdp.2021.8.4.221",
-      "source_url": "https://doi.org/10.20481/kscdp.2021.8.4.221",
+      "source_id": "10.1080/00949650410001690079",
+      "source_url": "https://doi.org/10.1080/00949650410001690079",
       "mapped_to_approved_implementations": [
         "markov"
+      ],
+      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
+      "full_paper_independently_reviewed": false,
+      "claimed_predictive_ability_verified": false
+    },
+    {
+      "source_id": "10.2139/ssrn.5375548",
+      "source_url": "https://doi.org/10.2139/ssrn.5375548",
+      "mapped_to_approved_implementations": [
+        "rolling"
+      ],
+      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
+      "full_paper_independently_reviewed": false,
+      "claimed_predictive_ability_verified": false
+    },
+    {
+      "source_id": "10.3390/en19153552",
+      "source_url": "https://doi.org/10.3390/en19153552",
+      "mapped_to_approved_implementations": [
+        "rolling"
       ],
       "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
       "full_paper_independently_reviewed": false,
@@ -575,7 +843,7 @@
   "original_replay_version": "numbers4-prequential-online-replay-one-ticket-v2",
   "original_replay_straight_hits": 1,
   "original_replay_uniform_hits": 1,
-  "original_replay_sha256": "73ef943ffb0846aea2d1eaa75ca765e3cdad085c2eedcb8ef0c20ec7462b7f81",
+  "original_replay_sha256": "9246b55c070bdfcbe9398e0e6aa8fc8187767d1f8da7fb5a63a06378d45e1f97",
   "research_round_csv_sha256": "03799bb5b7901e5041b5a9f5b27b5ea5beea82c68050da03ecab3ceb7b653056",
   "next_generation_queries": [
     "lottery draw statistical randomness tests prediction",
@@ -617,7 +885,12 @@
     },
     {
       "family": "rolling",
-      "window": 60,
+      "window": 500,
+      "alpha": 5
+    },
+    {
+      "family": "markov",
+      "window": 120,
       "alpha": 20
     }
   ],
@@ -627,7 +900,8 @@
     "ema_0p99_alpha10",
     "markov_250_alpha20",
     "rolling_120_alpha10",
-    "rolling_60_alpha20"
+    "rolling_500_alpha5",
+    "markov_120_alpha20"
   ],
   "development": {
     "first_round": 2,
@@ -681,11 +955,19 @@
         "expected_uniform_hits_per_one_ticket": 0.4999,
         "confirmed_prospective_skill": false
       },
-      "rolling_60_alpha20": {
+      "rolling_500_alpha5": {
+        "draws": 4999,
+        "straight_hits": 2,
+        "mean_log_score_edge_vs_uniform": -0.030483344,
+        "mean_brier_edge_vs_uniform": -6.060807e-06,
+        "expected_uniform_hits_per_one_ticket": 0.4999,
+        "confirmed_prospective_skill": false
+      },
+      "markov_120_alpha20": {
         "draws": 4999,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.016248679,
-        "mean_brier_edge_vs_uniform": -3.224152e-06,
+        "mean_log_score_edge_vs_uniform": -0.00500821,
+        "mean_brier_edge_vs_uniform": -1.01835e-06,
         "expected_uniform_hits_per_one_ticket": 0.4999,
         "confirmed_prospective_skill": false
       },
@@ -751,11 +1033,19 @@
         "expected_uniform_hits_per_one_ticket": 0.2139,
         "confirmed_prospective_skill": false
       },
-      "rolling_60_alpha20": {
+      "rolling_500_alpha5": {
         "draws": 2139,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.009962049,
-        "mean_brier_edge_vs_uniform": -2.042983e-06,
+        "mean_log_score_edge_vs_uniform": -0.027316976,
+        "mean_brier_edge_vs_uniform": -5.717807e-06,
+        "expected_uniform_hits_per_one_ticket": 0.2139,
+        "confirmed_prospective_skill": false
+      },
+      "markov_120_alpha20": {
+        "draws": 2139,
+        "straight_hits": 0,
+        "mean_log_score_edge_vs_uniform": -0.003882125,
+        "mean_brier_edge_vs_uniform": -8.05962e-07,
         "expected_uniform_hits_per_one_ticket": 0.2139,
         "confirmed_prospective_skill": false
       },
