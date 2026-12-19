@@ -38,6 +38,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ "$FAILED_NAME" = 'Numbers4 Official-Primary Results and Historical Evidence' ]; then
+            refused="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs" --jq '[.jobs[].steps[]? | select(.name == "Publisher refusal recorded" and .conclusion == "success")] | length')"
+            if [ "$refused" -gt 0 ]; then
+              echo 'Explicit publisher denial. No immediate retry.'
+              exit 0
+            fi
+          fi
           gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/rerun-failed-jobs"
           echo "One safe retry requested for run ${RUN_ID}."
       - name: Open deduplicated incident after repeated failure

@@ -7,7 +7,7 @@ from unittest.mock import patch
 from urllib.error import URLError, HTTPError
 
 from numbers4_agent.official_fetch import (
-    ResultFetchError, parse_mizuhobank, parse_rakuten, sync, _download,
+    ResultFetchError, PublisherAccessDenied, parse_mizuhobank, parse_rakuten, sync, _download,
 )
 from numbers4_agent.sources import JST, reconcile, corroborated_draws
 from numbers4_agent.proof import prequential, run
@@ -111,6 +111,13 @@ class OfficialFetchTests(unittest.TestCase):
             sync(self.root, now=self.now, months_back=2, opener=open_mocks(bank=incomplete),
                  require_round=7104)
         self.assertEqual(len(corroborated_draws(self.root)),2)
+
+    def test_required_round_preserves_denial_for_retry_control(self):
+        def blocked(request, timeout):
+            raise HTTPError(request.full_url, 403, "Forbidden", {}, None)
+        with self.assertRaisesRegex(PublisherAccessDenied, "required draw 7104"):
+            sync(self.root, now=self.now, months_back=2, opener=blocked, require_round=7104)
+        self.assertEqual(list(self.root.iterdir()), [])
 
     def test_bank_browser_fallback_can_recover_only_explicit_bank_draws(self):
         empty_bank = '<h1>ナンバーズ4抽せん数字一覧表</h1><table><tr><td>回別</td><td></td></tr></table>'

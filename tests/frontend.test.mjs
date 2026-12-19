@@ -587,3 +587,36 @@ test('dashboard freshness follows 120-minute learning schedule plus 30-minute gr
     Date.now=original;
   }
 });
+
+test('automatic advice needs an exact main receipt and a matching one-ticket publication',()=>{
+  const s=source();
+  const h=s.operational_health;
+  const day=new Date(Date.parse(s.generated_at_jst)+9*3600000).toISOString().slice(0,10);
+  h.schedule={state:"reviewed_target",reviewed_entries_today_or_later:1,target_round:7301};
+  h.issuance={draw_date:day,target_round:7301,status:"awaiting_publication_witness",
+    publication_verified:false,event_sha256:"1".repeat(64),actual_purchase:false};
+  assert.equal(normalizeStatus(s).operational_health.issuance.publication_verified,false);
+  s.published_forecast={target_round:7301,draw_date:day,issued_at_jst:day+"T16:05:00+09:00",
+    mode:"straight",numbers:["0123"],model_version:"verified-advice-v1/uniform",actual_purchase:false};
+  s.issued_draws=1;
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+  Object.assign(h.issuance,{status:"publication_verified",publication_verified:true});
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+  Object.assign(h.issuance,{github_run_id:123,github_head_sha:"b".repeat(40)});
+  assert.equal(normalizeStatus(s).published_forecast.numbers[0],"0123");
+  s.published_forecast.mode="box";
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+});
+
+test('skipped monitoring and schedule mismatches cannot claim success',()=>{
+  const s=source(),h=s.operational_health;
+  h.schedule={state:"no_reviewed_target",reviewed_entries_today_or_later:0,target_round:null};
+  h.issuance={draw_date:new Date(Date.parse(s.generated_at_jst)+9*3600000).toISOString().slice(0,10),
+    target_round:null,status:"outside_window",actual_purchase:false,publication_verified:false};
+  assert.equal(normalizeStatus(s).operational_health.issuance.status,"outside_window");
+  h.issuance.publication_verified=true;
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+  h.issuance.publication_verified=false;
+  h.issuance.target_round=7301;
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+});

@@ -2,6 +2,7 @@
 from __future__ import annotations
 from datetime import datetime, time, timedelta
 from pathlib import Path
+import re
 
 from .rules import validate_play, PlayType
 from .sources import JST, iso_date, aware_time, corroborated_draws
@@ -10,6 +11,16 @@ from .store import append, load, file_hash
 ISSUED_FILE = "issued_forecasts.jsonl"
 CURRENT_TICKET_POLICY = "one_ticket_per_draw_v1"
 MAX_PUBLICATION_CLOCK = time(18, 30)
+AUTO_PREFIX = "verified-advice-v1/"
+
+
+def _check_binding(version: str, shadow: str | None) -> None:
+    if not isinstance(version, str) or not 1 <= len(version) <= 80:
+        raise ValueError("invalid model version")
+    if version.startswith(AUTO_PREFIX) or shadow is not None:
+        if (not version.startswith(AUTO_PREFIX) or not isinstance(shadow, str)
+                or not re.fullmatch("[0-9a-f]{64}", shadow)):
+            raise ValueError("automatic advice requires a bound shadow event")
 
 
 def read_issued(root: Path) -> list[dict]:
@@ -42,12 +53,17 @@ def read_issued(root: Path) -> list[dict]:
             raise ValueError("issued forecast is not demonstrably pre-deadline")
         if r.get("actual_purchase") is not False or r.get("scope") != "published_advice_not_purchase":
             raise ValueError("publication authority overstated")
+        if "shadow_event_sha256" in r or str(r.get("model_version")).startswith(AUTO_PREFIX):
+            _check_binding(r.get("model_version"), r.get("shadow_event_sha256"))
+            if r.get("shadow_event_sha256") is None:
+                raise ValueError("invalid shadow binding")
     return records
 
 
 def issue(root: Path, *, target_round: int, draw_date: str,
           mode: str, numbers: list[str], deadline_jst: str,
-          model_version: str, now: datetime | None = None) -> dict:
+          model_version: str, now: datetime | None = None,
+          shadow_event_sha256: str | None = None) -> dict:
     now = now or datetime.now(JST)
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("issue timestamp must be timezone aware")
@@ -78,8 +94,7 @@ def issue(root: Path, *, target_round: int, draw_date: str,
     draws = corroborated_draws(root)
     if draws and target_round <= max(r["round"] for r in draws):
         raise ValueError("target must be after latest corroborated draw")
-    if not model_version or not isinstance(model_version, str) or len(model_version) > 80:
-        raise ValueError("invalid model version")
+    _check_binding(model_version, shadow_event_sha256)
     return append(root / "data" / ISSUED_FILE, {
         "target_round": target_round, "draw_date": draw_date,
         "mode": selected_mode.value, "numbers": list(numbers),
@@ -87,6 +102,7 @@ def issue(root: Path, *, target_round: int, draw_date: str,
         "freeze_deadline_jst": deadline.isoformat(timespec="seconds"),
         "issued_at_jst": now.isoformat(timespec="seconds"),
         "model_version": model_version,
+        **({"shadow_event_sha256": shadow_event_sha256} if shadow_event_sha256 else {}),
         "observations_prefix_sha256": file_hash(root / "data" / "source_observations.jsonl"),
         "actual_purchase": False, "scope": "published_advice_not_purchase",
         "promotion_eligible": False,

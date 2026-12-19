@@ -9,9 +9,10 @@ import sys
 from .dashboard import snapshot, write_dashboard
 from .evaluation import graded_predictions, walk_forward
 from .ledger import issue
+from .issuance import issuance_status, recover_advice, witness_issues
 from .models import ranked_candidates
 from .sources import corroborated_draws, record_observation, reconcile
-from .official_fetch import sync
+from .official_fetch import PublisherAccessDenied, sync
 from .draw_schedule import register_review
 from .operational_health import compact_ingestion, INGESTION_PATH
 from .proof import run as research_proof, save_report
@@ -66,6 +67,10 @@ def parser() -> argparse.ArgumentParser:
     frozen.add_argument("--target-round", type=int, required=True)
     frozen.add_argument("--draw-date", required=True)
     sub.add_parser("witness-shadow", help="verify public GitHub push-run predraw publication receipts")
+    sub.add_parser("issuance-status", help="check today's reviewed target and published advice")
+    recovery = sub.add_parser("recover-advice", help="prepare one missing pre-draw forecast for publication")
+    recovery.add_argument("--ack-advice-only", action="store_true", required=True)
+    sub.add_parser("witness-advice", help="verify committed shadow and advice against GitHub server times")
     sub.add_parser("assess-challengers", help="audit true prospective official-only candidate metrics")
     sub.add_parser("auto-promote", help="advance or rollback champion ONLY if rigorous gates pass")
     sub.add_parser("audit", help="print snapshot and source conflicts")
@@ -74,7 +79,7 @@ def parser() -> argparse.ArgumentParser:
     review.add_argument("--draw-date", required=True)
     review.add_argument("--source-url", required=True, help="official page documenting this exact round/date")
     review.add_argument("--human-reviewed", action="store_true", required=True)
-    sub.add_parser("evaluate", help="grade existing pre-issued tickets against two entered sources")
+    sub.add_parser("evaluate", help="grade published advice against matching approved sources")
     sub.add_parser("backtest", help="historical walk-forward, never prospective confirmation")
     returns = sub.add_parser("audit-returns", help="read-only historical random-ticket return audit")
     returns.add_argument("--simulations", type=int, default=10000)
@@ -161,6 +166,14 @@ def main(argv: list[str] | None = None) -> int:
                                    draw_date=args.draw_date)
         elif args.command == "witness-shadow":
             result = verify_shadow_publication(root)
+        elif args.command == "issuance-status":
+            result = issuance_status(root)
+        elif args.command == "recover-advice":
+            result = recover_advice(root)
+        elif args.command == "witness-advice":
+            shadow = verify_shadow_publication(root)
+            result = {"shadow": shadow, "new_advice_receipts": witness_issues(root),
+                      "today": issuance_status(root)}
         elif args.command == "assess-challengers":
             result = assess_prospective(root)
         elif args.command == "auto-promote":
@@ -170,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
                            mode=args.mode, numbers=args.numbers,
                            deadline_jst=args.deadline_jst, model_version=args.model_version)
         elif args.command == "evaluate":
-            result = {"status": "two_source_manual_entry_only", "graded": graded_predictions(root)}
+            result = {"status": "matched_sources_only", "graded": graded_predictions(root)}
         elif args.command == "backtest":
             result = walk_forward(root)
         elif args.command == "audit-returns":
@@ -238,6 +251,9 @@ def main(argv: list[str] | None = None) -> int:
             result["source_rounds"] = reconcile(root)
         print_json(result)
         return 0
+    except PublisherAccessDenied as exc:
+        print(f"公開元が取得を拒否しました: {exc}", file=sys.stderr)
+        return 3
     except (ValueError, TypeError, KeyError, OSError) as exc:
         print(f"検証エラー: {exc}", file=sys.stderr)
         return 2

@@ -3,12 +3,11 @@ name: Numbers4 Verified Auto-Learning and Gated Champion
 on:
   workflow_dispatch:
   schedule:
-    # 16:05 JST and 17:15 retry, 22:45 proof/evaluation, 10:15 JST retry.
-    # GitHub schedule delays are possible. Runtime refuses after the 18:00 cutoff.
-    - cron: '5 7 * * 1-5'
-    - cron: '15 8 * * 1-5'
-    - cron: '45 13 * * 1-5'
-    - cron: '15 1 * * 2-6'
+    # Runtime uses JST. The eight pre-draw checks may be delayed or skipped by GitHub.
+    - cron: '5,20,35,50 7-8 * * 1-5'  # 16:05 through 17:50 JST
+    - cron: '5 9 * * 1-5'            # 18:05 JST readback, no late issuance
+    - cron: '45 13 * * 1-5'          # 22:45 JST evaluation
+    - cron: '15 1 * * 2-6'           # 10:15 JST retry
 
 permissions:
   contents: write
@@ -20,7 +19,7 @@ concurrency:
 
 jobs:
   train-witness-evaluate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'Joker7822/NUMBERS4_AI_AGENT'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -31,87 +30,57 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test forecast prepublication and prospective promotion safeguards
-        run: |
-          python -m unittest discover -s tests -v
-      - name: Verify external publication witness, assess true future draws and safely train
+      - name: Test forecast publication and prospective promotion safeguards
+        run: python -m unittest discover -s tests -v
+      - name: Check reviewed draws, publish once and verify origin/main
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
+          AUTO_ADVICE: ${{ vars.NUMBERS4_AUTO_ISSUE_ADVICE }}
+          MONITOR: ${{ github.event.schedule == '5,20,35,50 7-8 * * 1-5' }}
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'numbers4-ai-agent[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            python - <<'PY'
-          import os
-          from datetime import datetime
-          from pathlib import Path
-          from numbers4_agent.sources import JST
-          from numbers4_agent.automatic_learning import scheduled_shadow, apply_policy
-          from numbers4_agent.publication_witness import verify_and_record
-
-          root=Path('.')
-          # Validate GitHub server push run BEFORE any candidate evaluation.
-          proof=verify_and_record(root)
-          print('Third-party push-run witnesses:',proof['total_verified_witnesses'])
-          result=apply_policy(root)
-          print('Champion:',result['production_champion'],
-                'verified prospective draws:',result['eligible_prospective_draws'],
-                'action:',result['action'],
-                'blocker:',result['integrity_blocker'])
-
-          attempt = scheduled_shadow(root, datetime.now(JST))
-          state = attempt['status']
-          print('Pre-draw:', attempt)
-          if state == 'no_reviewed_schedule':
-              print('::warning::No pre-draw record. Review the official draw number and date.')
-          if state == 'missing_previous_verified_draw':
-              print('::warning::No pre-draw record. Missing bank/Rakuten match for round',
-                    attempt['required_round'])
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-              print('### Pre-draw STRAIGHT / BOX', attempt['draw_date'], file=summary)
-              print('- Freeze attempt:', state, file=summary)
-              print('- Confirmed GitHub witnesses:', proof['total_verified_witnesses'], file=summary)
-              print('- Verified BOX comparisons:', result['box_research']['evaluated_draws'], file=summary)
-          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
-              print('PREDRAW_STATE=' + state, file=env)
-          PY
-            git diff --exit-code -- data/issued_forecasts.jsonl data/source_observations.jsonl data/auto_verified_draws.jsonl
-            for output in data/shadow_forecasts.jsonl data/shadow_publication_witnesses.jsonl data/production_champion.json research/prospective_auto_learning_status.json; do
-              if [ -f "$output" ]; then git add -- "$output"; fi
-            done
-            unexpected="$(git diff --cached --name-only | grep -Ev '^(data/(shadow_forecasts.jsonl|shadow_publication_witnesses.jsonl|production_champion.json)|research/prospective_auto_learning_status.json)$' || true)"
-            if [ -n "$unexpected" ]; then echo "::error::Unexpected staged path: $unexpected"; exit 1; fi
-            if git diff --cached --quiet; then echo 'No auto-learning changes'; exit 0; fi
-            shadow_changed="$(git diff --cached --name-only | grep -Fx 'data/shadow_forecasts.jsonl' || true)"
-            git commit -m "research: assess champion and record pre-draw status"
-            if git push origin HEAD:main; then
-              echo 'Audited automatic learning state published'
-              if [ -n "$shadow_changed" ]; then
-                # Bot GITHUB_TOKEN pushes do not trigger CI automatically.
-                # Dispatching CI AFTER push generates a server timestamp
-                # bound to this exact now-published head SHA.
-                gh workflow run ci.yml --ref main
-                echo 'Independent GitHub CI publication witness dispatched'
+          changed_receipt=false
+          for phase in prepare confirm; do
+            report="$RUNNER_TEMP/$phase.json"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git reset --hard origin/main
+              python -m numbers4_agent.verified_cycle "$phase" > "$report"
+              cat "$report"
+              git diff --exit-code -- data/source_observations.jsonl data/auto_verified_draws.jsonl
+              if [[ "$AUTO_ADVICE" != true || "$phase" == confirm ]]; then
+                git diff --exit-code -- data/issued_forecasts.jsonl
               fi
-              exit 0
+              for output in data/shadow_forecasts.jsonl data/shadow_publication_witnesses.jsonl data/production_champion.json data/issued_forecasts.jsonl data/issued_publication_witnesses.jsonl research/prospective_auto_learning_status.json; do
+                if [ -f "$output" ]; then git add -- "$output"; fi
+              done
+              unexpected="$(git diff --cached --name-only | grep -Ev '^(data/(shadow_forecasts[.]jsonl|shadow_publication_witnesses[.]jsonl|production_champion[.]json|issued_forecasts[.]jsonl|issued_publication_witnesses[.]jsonl)|research/prospective_auto_learning_status[.]json)$' || true)"
+              if [ -n "$unexpected" ]; then echo "::error::Unexpected staged path: $unexpected"; exit 1; fi
+              if git diff --cached --quiet; then break; fi
+              git commit -m "research: $phase reviewed advice and verified learning evidence"
+              if ! git diff --quiet HEAD^ HEAD -- data/issued_forecasts.jsonl data/shadow_forecasts.jsonl; then
+                python -c 'from datetime import datetime; from numbers4_agent.sources import JST; from numbers4_agent.draw_schedule import DEADLINE_CLOCK; import json,sys; day=json.load(open(sys.argv[1]))["advice"]["draw_date"]; now=datetime.now(JST); sys.exit(int(now.date().isoformat()!=day or now.time()>=DEADLINE_CLOCK))' "$report"
+              fi
+              if git push origin HEAD:main; then
+                if ! git diff --quiet HEAD^ HEAD -- data/issued_publication_witnesses.jsonl; then changed_receipt=true; fi
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then echo '::error::Push conflict on main'; exit 1; fi
+            done
+            if [ "$phase" = prepare ]; then
+              if ! jq -e '.dispatch_ci == true' "$report" > /dev/null; then break; fi
+              # A GITHUB_TOKEN push alone does not start CI. The API receipt
+              # must still match the introducing commit, main branch and deadline.
+              gh workflow run ci.yml --ref main
+              sleep 5
             fi
-            if [ "$attempt" -eq 3 ]; then echo '::error::Could not publish without racing main'; exit 1; fi
           done
-      - name: Reject a missed freeze for a reviewed draw after the final scheduled retry
-        if: github.event.schedule == '15 8 * * 1-5' && env.PREDRAW_STATE == 'missing_previous_verified_draw'
-        run: |
-          echo "::error::The approved draw is missing its prior verified outcome. No forecast was frozen."
-          exit 1
-      - name: Summarize training and promotion (no ticket purchases)
-        if: always()
-        run: |
-          echo '## Verified-only automated predictive research' >> "$GITHUB_STEP_SUMMARY"
-          echo '- Training inputs: bank+publisher reconciled results only; never secondary mirrors or web snippets.' >> "$GITHUB_STEP_SUMMARY"
-          echo '- Publication proof: actual GitHub push or explicit CI-dispatch run created before the Numbers4 draw.' >> "$GITHUB_STEP_SUMMARY"
-          echo '- Champion promotion: >=500 future verified draws, anytime e-process family alpha 0.01 and more 1-ticket STRAIGHT hits than uniform.' >> "$GITHUB_STEP_SUMMARY"
-          echo '- No code execution from research websites, issuance of tickets, or automatic purchases.' >> "$GITHUB_STEP_SUMMARY"
+          git fetch origin main
+          git merge-base --is-ancestor HEAD origin/main
+          git reset --hard origin/main
+          python -m numbers4_agent.verified_cycle readback "$RUNNER_TEMP/prepare.json"
+          if [ "$changed_receipt" = true ]; then gh workflow run pages.yml --ref main; fi
