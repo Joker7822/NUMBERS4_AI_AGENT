@@ -59,4 +59,74 @@ export function validateBoxStrategy(s) {
   for (const key of ["legacy","uniform_distinct","positional_distinct"]) {
     check(b.after_5000[key].hits <= b.all[key].hits && b.after_5000[key].payout_yen <= b.all[key].payout_yen);
   }
+  if (b.set_strategy !== undefined) validateSet(b.set_strategy,b);
+}
+
+function validateSet(t,b) {
+  const ok = cond => { if(!cond) throw new Error("セットの候補または的中内訳が不正です"); };
+  const next=t?.next, group=n=>[...n].sort().join("");
+  ok(t?.version==="numbers4-distinct-set-v1" && next?.version===t.version &&
+    [t,next].every(r=>r.actual_purchase===false && r.production_promotion_authorized===false &&
+      r.prediction_skill_confirmed===false) && t.payout_yen===null &&
+    ["scope","last_round","last_draw_date","excluded_rounds","officially_verified",
+     "archive_git_blob_sha1","purchase_decision"].every(k=>t[k]===b[k]) &&
+    ["target_round","training_rounds","model","groups","theoretical_hit_rate",
+     "orders_per_ticket"].every(k=>next[k]===b.next[k]) &&
+    one(next.numbers) && one(next.reference_numbers) &&
+    next.reference_numbers[0]===b.next.reference_numbers[0] &&
+    group(next.numbers[0])===group(b.next.numbers[0]) &&
+    (next.model!=="uniform_distinct" || next.numbers[0]===next.reference_numbers[0]) &&
+    next.theoretical_straight_rate===0.0001 && next.theoretical_box_only_rate===0.0023);
+  for(const part of ["all","after_5000"]){
+    ok(t[part]?.tickets===b[part].tickets);
+    for(const k of ["uniform_distinct","positional_distinct"]){
+      const r=t[part][k];
+      ok(natural(r?.straight_hits) && natural(r.box_only_hits) &&
+        r.straight_hits+r.box_only_hits===r.total_hits && r.total_hits===b[part][k].hits &&
+        r.straight_hits<=t.all[k].straight_hits && r.box_only_hits<=t.all[k].box_only_hits);
+    }
+  }
+}
+
+export function validateAdditionalResearch(s) {
+  const ok=cond=>{if(!cond) throw new Error("全期間学習または事前比較の集計が不正です");};
+  const researchOnly=x=>x?.actual_purchase===false && x.production_promotion_authorized===false &&
+    x.prediction_skill_confirmed===false;
+  const a=s.auto_learning?.additional_research;
+  if(a!==undefined){
+    ok(researchOnly(a) && natural(a.evaluated_draws) &&
+      a.evaluated_draws<=s.auto_learning.eligible_prospective_draws &&
+      [a.expanding_hits,a.uniform_straight_hits].every(n=>natural(n) && n<=a.evaluated_draws) &&
+      [a.mean_log_score_edge_vs_uniform,a.mean_brier_improvement_vs_uniform].every(
+        x=>a.evaluated_draws ? Number.isFinite(x) : x===null) &&
+      natural(a.set_evaluated_draws) && a.set_evaluated_draws<=a.evaluated_draws &&
+      a.set_evaluated_draws<=s.auto_learning.box_research?.evaluated_draws);
+    for(const [prefix,key] of [["","positional_hits"],["reference_","reference_hits"]]){
+      const exact=a[prefix+"set_straight_hits"], other=a[prefix+"set_box_only_hits"];
+      ok(natural(exact) && natural(other) && exact+other<=a.set_evaluated_draws &&
+         exact+other<=s.auto_learning.box_research[key]);
+    }
+  }
+  const e=s.expanding_straight;
+  if(e==null) return;
+  const pick=e.next, last=e.last_round;
+  ok(researchOnly(e) && researchOnly(pick) && e.version==="numbers4-expanding-straight-v1" &&
+    e.scope==="secondary_history_research_only" && e.officially_verified===false &&
+    e.purchase_decision==="SKIP" && e.split_round===5000 && natural(last) && last>=2 &&
+    last===s.historical_archive?.last_round && last===s.online_prequential_replay?.last_evaluated_round &&
+    e.archive_git_blob_sha1===s.historical_archive.git_blob_sha1 &&
+    /^[a-f0-9]{40}$/.test(e.archive_git_blob_sha1) &&
+    pick.version===e.version && pick.mode==="straight" && pick.model==="positional_expanding_alpha1000" &&
+    pick.target_round===last+1 && pick.data_cutoff_round===last && pick.training_rounds===last &&
+    pick.alpha===1000 && Array.isArray(pick.numbers) && pick.numbers.length===1 &&
+    typeof pick.numbers[0]==="string" && /^[0-9]{4}$/.test(pick.numbers[0]));
+  ok(Array.isArray(pick.q) && pick.q.length===4 && pick.q.every((line,i)=>
+    Array.isArray(line) && line.length===10 && line.every(x=>probability(x)&&x>0) &&
+    close(line.reduce((a,b)=>a+b,0),1) && line.indexOf(Math.max(...line))===Number(pick.numbers[0][i])));
+  const cohortOK=(c,n)=>c?.evaluated_draws===n && c.performance_advantage_confirmed===false &&
+    [c.straight_hits,c.uniform_reference_hits].every(h=>natural(h)&&h<=n) &&
+    Number.isFinite(c.mean_log_score_edge_vs_uniform) && Number.isFinite(c.mean_brier_improvement_vs_uniform);
+  ok(cohortOK(e.all,last-1) && (last<=5000 ? e.late===null :
+    cohortOK(e.late,last-5000) && e.late.straight_hits<=e.all.straight_hits &&
+      e.late.uniform_reference_hits<=e.all.uniform_reference_hits));
 }

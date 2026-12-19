@@ -121,13 +121,19 @@ class AutomaticLearningTests(unittest.TestCase):
         self.assertEqual(scheduled_shadow(self.root,self.now.replace(hour=18))["status"],"outside_freeze_window")
         self.assertFalse((self.root/FORECAST_PATH).exists())
         self.prepare()
-        scheduled_shadow(self.root,self.now)
-        self.assertEqual(scheduled_shadow(self.root,self.now.replace(hour=17))["status"],"already_frozen")
+        first=scheduled_shadow(self.root,self.now)
+        retry=scheduled_shadow(self.root,self.now.replace(hour=17,minute=15))
+        self.assertEqual(retry["status"],"already_frozen")
+        self.assertEqual(retry["draw_date"],DAY)
+        self.assertEqual(first["forecast_sha256"],retry["forecast_sha256"])
+        self.assertEqual(len(load(self.root/FORECAST_PATH)),1)
         row=load(self.root/FORECAST_PATH)[0]
         witness(self.root,row)
         official(self.root,"0134",7105,DAY)
         box=assess(self.root)["box_research"]
         self.assertEqual((box["warmup_draws"],box["evaluated_draws"]),(1,0))
+        extra=assess(self.root)["additional_research"]
+        self.assertEqual((extra["evaluated_draws"],extra["set_evaluated_draws"]),(1,0))
 
     def test_unordered_box_score_requires_witness_and_can_never_promote(self):
         days=[]
@@ -150,6 +156,9 @@ class AutomaticLearningTests(unittest.TestCase):
         self.assertEqual((box["evaluated_draws"],box["positional_hits"]),(1,1))
         self.assertFalse(box["production_promotion_authorized"])
         self.assertEqual(result["eligible_champion"],"uniform")
+        extra=result["additional_research"]
+        self.assertEqual((extra["set_evaluated_draws"],extra["set_straight_hits"],
+                          extra["set_box_only_hits"]),(1,0,1))
         # Even a self-consistent replacement ledger and witness must be reproduced.
         for path in (FORECAST_PATH,WITNESS_PATH):
             (self.root/path).unlink()
@@ -159,6 +168,41 @@ class AutomaticLearningTests(unittest.TestCase):
         result=assess(self.root)
         self.assertEqual(result["integrity_blocker"],"box_forecast_changed_after_publication")
         self.assertEqual(result["box_research"]["evaluated_draws"],0)
+
+    def test_additional_candidates_require_identical_witnessed_reproduction(self):
+        self.prepare()
+        scheduled_shadow(self.root,self.now)
+        row=load(self.root/FORECAST_PATH)[0]
+        official(self.root,"1234",7105,DAY)
+        self.assertEqual(assess(self.root)["additional_research"]["evaluated_draws"],0)
+        witness(self.root,row)
+        result=assess(self.root)
+        self.assertEqual(result["additional_research"]["expanding_hits"],1)
+        self.assertGreater(result["additional_research"]["mean_log_score_edge_vs_uniform"],0)
+        self.assertGreater(result["additional_research"]["mean_brier_improvement_vs_uniform"],0)
+        self.assertFalse(result["additional_research"]["production_promotion_authorized"])
+        self.assertEqual(set(result["model_assessments"]),set(SPECS))
+        self.assertEqual(result["eligible_champion"],"uniform")
+        for key in ("set","expanding_straight",None):
+            for path in (FORECAST_PATH,WITNESS_PATH):
+                (self.root/path).unlink()
+            updated=json.loads(json.dumps(row))
+            del updated["previous_sha256"],updated["event_sha256"]
+            if key:
+                pick=updated["additional_research"][key]["numbers"][0]
+                updated["additional_research"][key]["numbers"]=[pick[::-1] if key=="set" else "0000"]
+            else:
+                del updated["additional_research"]  # Pre-existing BOX-only event.
+            witness(self.root,append(self.root/FORECAST_PATH,updated))
+            result=assess(self.root)
+            self.assertEqual(result["additional_research"]["evaluated_draws"],0)
+            if key:
+                self.assertEqual(result["integrity_blocker"],"additional_research_changed_after_publication")
+                self.assertEqual(result["eligible_prospective_draws"],0)
+                self.assertEqual(result["box_research"]["warmup_draws"],0)
+            else:
+                self.assertIsNone(result["integrity_blocker"])
+                self.assertEqual(result["eligible_prospective_draws"],1)
 
     def test_verified_prepublished_data_scored_but_500_draw_gate_blocks(self):
         self.prepare()

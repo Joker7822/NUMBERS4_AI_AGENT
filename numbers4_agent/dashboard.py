@@ -16,6 +16,7 @@ from .historical_archive import archive_summary, load_archive
 from .finance import load_payouts, summarize_reconstruction
 from .box_finance import load_box_payouts, simulate_box
 from .box_strategy import compare as compare_box
+from .straight_challenger import expanding_report
 from .online_learning import VERSION as ONLINE_VERSION
 from .online_ops import snapshot as operational_snapshot
 from .operational_health import snapshot as health_snapshot
@@ -276,6 +277,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "integrity_blocker": prospective["integrity_blocker"],
         "model_assessments": prospective["model_assessments"],
         "box_research": prospective["box_research"],
+        "additional_research": prospective["additional_research"],
         "model_code_from_search_results_executed": False,
         "unverified_secondary_training_authorized": False,
         "actual_purchase": False,
@@ -346,6 +348,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         if research.get("prediction_skill_confirmed") is not False or research.get("production_promotion_allowed") is not False:
             raise ValueError("unauthorized research-to-production claim")
     box_strategy = None
+    expanding_straight = None
     replay_path=root/"research/online_replay.json"
     round_path=root/"research/online_round_predictions.csv"
     if replay_path.is_file() and round_path.is_file():
@@ -385,7 +388,10 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
                            "forecast_grading_authorized":False,"production_model_changed":False})
             finance=replay.get("retrospective_finance")
             if finance is not None:
-                archive_rows,_=load_archive(root)
+                archive_rows, archive_meta = load_archive(root)
+                if archive_meta["git_blob_sha1"] != archive["git_blob_sha1"]:
+                    raise ValueError("historical archive changed during dashboard generation")
+                expanding_straight = expanding_report(archive_rows, archive_meta["git_blob_sha1"])
                 payout_rows,payout_meta=load_payouts(root,archive_rows)
                 with round_path.open(encoding="utf-8",newline="") as handle:
                     history=list(csv.DictReader(handle))
@@ -441,6 +447,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "historical_archive": archive,
         "online_prequential_replay": online,
         "box_strategy": box_strategy,
+        "expanding_straight": expanding_straight,
         "research_evolution": evolution,
         "latest_research_forecast": _add_change_metadata(
             root, latest_research_forecast(archive, evolution, online), now),

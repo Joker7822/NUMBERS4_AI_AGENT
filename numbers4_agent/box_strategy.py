@@ -1,17 +1,19 @@
-"""One BOX ticket per strategy. Research only, with an equal-coverage control."""
+"""BOX and SET research. Rank groups by any-win mass, then order SET digits."""
 from __future__ import annotations
 
 from collections import deque
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 
 from .box_finance import box_valid, load_box_payouts, signature
 from .historical_archive import load_archive
 from .online_learning import replay, uniform_rng
-from .rules import OUTCOMES, PRICE_PER_TICKET_YEN, four_digits, permutation_count
+from .rules import (OUTCOMES, PRICE_PER_TICKET_YEN, four_digits, grade_number,
+                    permutation_count, theoretical_odds)
 from .statistics import binomial_right_tail
 
 VERSION = "numbers4-distinct-box-v1"
+SET_VERSION = "numbers4-distinct-set-v1"
 WINDOW, WARMUP, ALPHA = 250, 30, 5
 PAIRS = tuple(combinations(range(10), 2))
 _PAIR_INDEX = {pair: i for i, pair in enumerate(PAIRS)}
@@ -66,6 +68,24 @@ class BoxWindow:
         for group, splits in GROUPS:
             yield group, sum(left[i]*right[j] for i, j in splits)
 
+    def _set_order(self, group: str) -> str:
+        # The common denominator cancels. Compare integer products, retaining
+        # the first (lexicographically lowest) permutation in a tie.
+        a, b, c, d = self.counts
+        best = max(permutations(map(int, sorted(group))),
+                   key=lambda p: a[p[0]] * b[p[1]] * c[p[2]] * d[p[3]])
+        return "".join(map(str, best))
+
+    def as_set(self, box: dict) -> dict:
+        """Keep all 24 covered orders. Pick one of them for the exact tier."""
+        numbers = box["numbers"]
+        if box["model"] != "uniform_distinct":
+            numbers = [self._set_order(group) for group in numbers]
+        odds = theoretical_odds(numbers[0], "set")
+        return {**box, "version": SET_VERSION, "numbers": numbers,
+                "theoretical_straight_rate": odds.straight,
+                "theoretical_box_only_rate": odds.box_only}
+
     def forecast(self, target_round: int, *, count=1, method="positional") -> dict:
         if method not in {"positional", "uniform"}:
             raise ValueError("unknown BOX method")
@@ -89,7 +109,8 @@ class BoxWindow:
         }
 
 
-def forecast(history: list[dict], target_round: int, *, count=1, method="positional") -> dict:
+def forecast(history: list[dict], target_round: int, *, count=1, method="positional",
+             mode="box") -> dict:
     """Requires ordered earlier rounds. No current or future outcomes are inputs."""
     last = 0
     for row in history:
@@ -99,7 +120,22 @@ def forecast(history: list[dict], target_round: int, *, count=1, method="positio
     window = BoxWindow()
     for row in history[-WINDOW:]:
         window.observe(row["winning_number"])
-    return window.forecast(target_round, count=count, method=method)
+    box = window.forecast(target_round, count=count, method=method)
+    if mode == "set":
+        return window.as_set(box)
+    if mode != "box":
+        raise ValueError("expected box or set")
+    return box
+
+
+def _set_summary(results):
+    summary = {"tickets": len(results)}
+    for k, model in enumerate(("uniform_distinct", "positional_distinct")):
+        exact = sum(pair[k] == "set_straight" for pair in results)
+        other = sum(pair[k] == "set_box" for pair in results)
+        summary[model] = {"straight_hits": exact, "box_only_hits": other,
+                          "total_hits": exact + other}
+    return summary
 
 
 def _summary(events):
@@ -133,6 +169,7 @@ def compare(rows, grades, payouts, archive_sha, payout_sha):
         raise ValueError("incomplete BOX research inputs")
     window = BoxWindow()
     events, late = [], []
+    set_events, set_late = [], []
     for index, draw in enumerate(rows):
         rnd = index + 1
         if draw["round"] != rnd:
@@ -147,6 +184,9 @@ def compare(rows, grades, payouts, archive_sha, payout_sha):
             if box_valid(old):
                 proposal = window.forecast(rnd)
                 ref, candidate = proposal["reference_numbers"][0], proposal["numbers"][0]
+                ordered = window.as_set(proposal)["numbers"][0]
+                set_result = tuple(grade_number(n, draw["winning_number"], "set")
+                                   for n in (ref, ordered))
                 actual = signature(draw["winning_number"])
                 prize = payouts[index]
                 if box_valid(actual) != (prize is not None) or (
@@ -156,19 +196,28 @@ def compare(rows, grades, payouts, archive_sha, payout_sha):
                          signature(ref) == actual, signature(candidate) == actual,
                          len(set(actual)) == 4)
                 events.append(event)
+                set_events.append(set_result)
                 if rnd > 5000:
                     late.append(event)
+                    set_late.append(set_result)
         # Skips still enter the history, but only after their own round.
         window.observe(draw["winning_number"])
-    return {
-        "version": VERSION, "scope": "secondary_history_research_only",
-        "archive_git_blob_sha1": archive_sha, "payout_git_blob_sha1": payout_sha,
+    next_box = window.forecast(len(rows) + 1)
+    common = {
+        "scope": "secondary_history_research_only", "archive_git_blob_sha1": archive_sha,
         "last_round": len(rows), "last_draw_date": rows[-1]["draw_date"],
-        "excluded_rounds": len(grades) - len(events), "all": _summary(events),
-        "after_5000": _summary(late), "next": window.forecast(len(rows) + 1),
-        "officially_verified": False, "prediction_skill_confirmed": False,
-        "production_promotion_authorized": False, "actual_purchase": False,
-        "purchase_decision": "SKIP",
+        "excluded_rounds": len(grades) - len(events), "officially_verified": False,
+        "prediction_skill_confirmed": False, "production_promotion_authorized": False,
+        "actual_purchase": False, "purchase_decision": "SKIP",
+    }
+    return {
+        **common, "version": VERSION, "payout_git_blob_sha1": payout_sha,
+        "all": _summary(events), "after_5000": _summary(late), "next": next_box,
+        "set_strategy": {
+            **common, "version": SET_VERSION, "next": window.as_set(next_box),
+            "all": _set_summary(set_events), "after_5000": _set_summary(set_late),
+            "payout_yen": None,  # No SET payout archive. Never use BOX payouts.
+        },
     }
 
 
