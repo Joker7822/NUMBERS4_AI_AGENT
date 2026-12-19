@@ -17,6 +17,7 @@ from .finance import load_payouts, summarize_reconstruction
 from .box_finance import load_box_payouts, simulate_box
 from .box_strategy import compare as compare_box
 from .straight_challenger import expanding_report
+from .adaptive_replay import evaluate as adaptive_report
 from .online_learning import VERSION as ONLINE_VERSION
 from .online_ops import snapshot as operational_snapshot
 from .operational_health import snapshot as health_snapshot
@@ -278,6 +279,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "model_assessments": prospective["model_assessments"],
         "box_research": prospective["box_research"],
         "additional_research": prospective["additional_research"],
+        "adaptive_research": prospective["adaptive_research"],
         "model_code_from_search_results_executed": False,
         "unverified_secondary_training_authorized": False,
         "actual_purchase": False,
@@ -352,6 +354,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
             raise ValueError("unauthorized research-to-production claim")
     box_strategy = None
     expanding_straight = None
+    adaptive_straight = None
     replay_path=root/"research/online_replay.json"
     round_path=root/"research/online_round_predictions.csv"
     if replay_path.is_file() and round_path.is_file():
@@ -395,6 +398,8 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
                 if archive_meta["git_blob_sha1"] != archive["git_blob_sha1"]:
                     raise ValueError("historical archive changed during dashboard generation")
                 expanding_straight = expanding_report(archive_rows, archive_meta["git_blob_sha1"])
+                adaptive_straight = adaptive_report(archive_rows)
+                adaptive_straight["archive_git_blob_sha1"] = archive_meta["git_blob_sha1"]
                 payout_rows,payout_meta=load_payouts(root,archive_rows)
                 with round_path.open(encoding="utf-8",newline="") as handle:
                     history=list(csv.DictReader(handle))
@@ -451,6 +456,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "online_prequential_replay": online,
         "box_strategy": box_strategy,
         "expanding_straight": expanding_straight,
+        "adaptive_straight": adaptive_straight,
         "research_evolution": evolution,
         "latest_research_forecast": _add_change_metadata(
             root, latest_research_forecast(archive, evolution, online), now),

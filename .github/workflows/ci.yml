@@ -211,12 +211,37 @@ jobs:
           JS
           git diff --exit-code
           test -z "$(git status --porcelain --untracked-files=normal)"
+      - name: Recheck past-only adaptive STRAIGHT forecasts and export per-draw results
+        run: |
+          python -m numbers4_agent.cli benchmark-adaptive --csv > /tmp/numbers4-adaptive.csv
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          status=json.loads(Path('/tmp/numbers4-chart-status.json').read_text())
+          report=status['adaptive_straight']
+          with Path('/tmp/numbers4-adaptive.csv').open() as source:
+              rows=list(csv.DictReader(source))
+          assert report['prediction_skill_confirmed'] is report['production_promotion_authorized'] is False
+          assert len(rows)==report['last_round']-1==report['all']['evaluated_draws']
+          assert all(int(r['round'])==i and int(r['data_cutoff_round'])==i-1
+                     and r['scope']=='secondary_replay_only_not_issued' for i,r in enumerate(rows,2))
+          for name,model in report['all']['models'].items():
+              assert sum(r[name+'_number']==r['actual'] for r in rows)==model['straight_hits']
+              print(name,model['straight_hits'],model['mean_log_edge'],model['mean_brier_edge'])
+          Path('/tmp/numbers4-adaptive.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+          PY
+      - name: Check the dashboard in Chrome at mobile and desktop widths
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python tests/check_adaptive_page.py /tmp/numbers4-chart-status.json
       - uses: actions/upload-artifact@v4
         with:
           name: integrated-research-audit
           path: |
             /tmp/numbers4-integrated.json
             /tmp/numbers4-stability.json
+            /tmp/numbers4-adaptive.json
+            /tmp/numbers4-adaptive.csv
           retention-days: 30
   frontend:
     runs-on: ubuntu-latest
