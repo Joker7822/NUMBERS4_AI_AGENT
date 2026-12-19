@@ -23,6 +23,7 @@ from .return_audit import audit as audit_returns
 from .payout_research import audit as audit_payouts
 from .integrated_audit import audit as audit_integrated
 from .straight_challenger import write_report as write_straight_benchmark
+from .adaptive_replay import audit as audit_adaptive
 from .open_web import inspect_urls as inspect_public_web
 from .research_discovery import (
     DEFAULT_TOPICS, write_research_cycle as write_predictive_research_cycle,
@@ -92,6 +93,8 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("replay-history", help="research-only predict each draw starting from round 2")
     sub.add_parser("benchmark-box", help="compare distinct BOX models on matched historical dates and costs")
     sub.add_parser("benchmark-set", help="compare exact and unordered SET hits on the same dates as BOX")
+    adaptive = sub.add_parser("benchmark-adaptive", help="compare past-only conditional STRAIGHT models")
+    adaptive.add_argument("--csv", action="store_true", help="emit one research row per draw to stdout")
     challenger = sub.add_parser("benchmark-straight",
                                help="research-only rolling STRAIGHT models against a uniform reference")
     challenger.add_argument("--split-round", type=int, default=5000,
@@ -200,6 +203,10 @@ def main(argv: list[str] | None = None) -> int:
             result = audit_box(root)
         elif args.command == "benchmark-set":
             result = audit_box(root)["set_strategy"]
+        elif args.command == "benchmark-adaptive":
+            result = audit_adaptive(root, csv_file=sys.stdout if args.csv else None)
+            if args.csv:
+                return 0
         elif args.command == "benchmark-straight":
             result = write_straight_benchmark(root, output=args.output,
                                               split_round=args.split_round)

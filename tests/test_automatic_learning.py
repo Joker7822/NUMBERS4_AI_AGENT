@@ -39,7 +39,7 @@ def witness(root, shadow, hour=15):
         "github_repo": "Joker7822/NUMBERS4_AI_AGENT",
         "github_event": "push", "github_workflow": "Numbers4 CI",
         "github_head_sha": "a"*40, "github_run_id": 123456,
-        "github_run_created_at": f"{DAY}T{hour:02d}:10:00+09:00",
+        "github_run_created_at": f"{shadow['draw_date']}T{hour:02d}:10:00+09:00",
         "github_server_verified": True,
     })
 
@@ -203,6 +203,62 @@ class AutomaticLearningTests(unittest.TestCase):
             else:
                 self.assertIsNone(result["integrity_blocker"])
                 self.assertEqual(result["eligible_prospective_draws"],1)
+
+    def test_adaptive_research_needs_witness_outcome_and_reproduction(self):
+        self.prepare()
+        scheduled_shadow(self.root,self.now)
+        frozen=load(self.root/FORECAST_PATH)[0]
+        self.assertEqual(frozen["adaptive_research"]["data_cutoff_round"],7104)
+        official(self.root,frozen["adaptive_research"]["numbers"]["adaptive"],7105,DAY)
+        self.assertEqual(assess(self.root)["adaptive_research"]["evaluated_draws"],0)
+        witness(self.root,frozen)
+        result=assess(self.root)
+        research=result["adaptive_research"]
+        self.assertEqual(research["evaluated_draws"],1)
+        self.assertEqual(research["models"]["adaptive"]["straight_hits"],1)
+        self.assertFalse(research["production_promotion_authorized"])
+        self.assertEqual(set(result["model_assessments"]),set(SPECS))
+        self.assertFalse((self.root/"data/issued_forecasts.jsonl").exists())
+        for changed in ("weights","distribution","legacy"):
+            for path in (FORECAST_PATH,WITNESS_PATH):
+                (self.root/path).unlink()
+            row=json.loads(json.dumps(frozen))
+            del row["previous_sha256"],row["event_sha256"]
+            if changed=="legacy":
+                del row["adaptive_research"]
+            elif changed=="weights":
+                row["adaptive_research"]["weights"]["adaptive"]["lag"]=0
+            else:
+                row["adaptive_research"]["distribution_sha256"]="0"*64
+            witness(self.root,append(self.root/FORECAST_PATH,row))
+            result=assess(self.root)
+            self.assertEqual(result["adaptive_research"]["evaluated_draws"],0)
+            if changed=="legacy":
+                self.assertIsNone(result["integrity_blocker"])
+                self.assertEqual(result["eligible_prospective_draws"],1)
+            else:
+                self.assertEqual(result["integrity_blocker"],"adaptive_research_changed_after_publication")
+                self.assertEqual(result["eligible_prospective_draws"],0)
+                self.assertEqual(result["additional_research"]["evaluated_draws"],0)
+
+    def test_multi_day_adaptive_replay_uses_each_verified_prefix_once(self):
+        from numbers4_agent.draw_schedule import register_review
+        self.prepare()
+        for i in range(3):
+            now=self.now+timedelta(days=i)
+            day=now.date().isoformat()
+            if i:
+                register_review(self.root, target_round=7105+i, draw_date=day, source_url=VALID_BANK,
+                                human_reviewed=True, now=now-timedelta(hours=2))
+            scheduled_shadow(self.root,now)
+            row=load(self.root/FORECAST_PATH)[-1]
+            witness(self.root,row)
+            self.assertEqual(assess(self.root)["adaptive_research"]["evaluated_draws"],i)
+            official(self.root,"002"+str(i),7105+i,day)
+            result=assess(self.root)
+            self.assertIsNone(result["integrity_blocker"])
+            self.assertEqual(result["adaptive_research"]["evaluated_draws"],i+1)
+            self.assertEqual(result["adaptive_research"]["guarded_uniform_only_draws"],i+1)
 
     def test_verified_prepublished_data_scored_but_500_draw_gate_blocks(self):
         self.prepare()

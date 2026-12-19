@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>NUMBERS4 AI AGENT | EVIDENCE DASHBOARD</title>
-  <link rel="stylesheet" href="style.css?v=20261219-set">
-  <script type="module" src="app.js?v=20261219-advice"></script>
+  <link rel="stylesheet" href="style.css?v=20261219-compare">
+  <script type="module" src="app.js?v=20261219-compare"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -53,6 +53,34 @@
         <p class="subtle">各方式を1口ずつ個別に評価します。いずれも二次履歴を使った研究候補で、未発行・未購入です。画面を開いたままでも2分おきに更新を確認します。</p>
         <div id="latest-candidate-numbers" class="ticket-grid" aria-label="券種別の研究候補" aria-live="polite"></div>
         <p id="set-selection-note" class="subtle" hidden>ボックスとセットは同じ4種類の数字を選びます。セットは24通りから桁別確率が最も高い並びを選び、完全一致と順不同のみの一致を分けて集計します。</p>
+        <details class="candidate-detail" id="adaptive-panel" hidden>
+          <summary>ストレートの7方式を期間別に比較する</summary>
+          <div class="data-row"><span id="adaptive-next">研究候補</span><strong id="adaptive-number">—</strong></div>
+          <p class="subtle">動的合成は、直近最大250回の確率評価を使って次回の比率を決めます。</p>
+          <p id="adaptive-weights"></p>
+          <p class="subtle">2区間判定は、直近250回とその前の250回で対数スコアとBrierスコアがともに一様基準を上回った方式だけを、一様基準に加えます。</p>
+          <p id="adaptive-guard"></p>
+          <div class="adaptive-filter">
+            <label>比較期間
+              <select id="adaptive-period">
+                <option value="all">全評価期間</option>
+                <option value="early">第5,000回まで</option>
+                <option value="late" id="adaptive-late">第5,001回以降</option>
+              </select>
+            </label>
+            <span id="adaptive-range" aria-live="polite"></span>
+          </div>
+          <div class="research-table-wrap" role="region" aria-label="ストレート1口の過去比較" tabindex="0">
+            <table class="research-table adaptive-table">
+              <thead><tr><th scope="col">方式</th><th scope="col">的中</th><th scope="col">平均対数差</th><th scope="col">Brier改善</th></tr></thead>
+              <tbody id="adaptive-rows"></tbody>
+            </table>
+          </div>
+          <p class="subtle">どちらのスコアも正の値が一様基準より良い評価を示します。過去の二次履歴での比較です。後半の期間も将来の優位性を証明する独立検証には使えません。</p>
+          <p id="adaptive-tail" class="subtle"></p>
+          <p id="adaptive-fallback" class="subtle"></p>
+          <p id="adaptive-stability" class="subtle"></p>
+        </details>
         <details class="candidate-detail" id="expanding-panel" hidden>
           <summary>ストレートの全期間学習を比較する</summary>
           <div class="data-row"><span>比較用の研究候補</span><strong id="expanding-pick">—</strong></div>
@@ -89,6 +117,7 @@
           <p class="subtle" id="set-late"></p>
         </div>
         <h3 class="research-subhead">抽せん前に固定・照合した成績</h3>
+        <div class="data-row"><span>動的合成と2区間判定</span><strong id="adaptive-live">未確認</strong></div>
         <div class="data-row"><span>ストレート全期間学習</span><strong id="expanding-prospective">未確認</strong></div>
         <div class="data-row"><span>ボックス</span><strong id="box-prospective">未確認</strong></div>
         <div class="data-row"><span>セット</span><strong id="set-prospective">未確認</strong></div>

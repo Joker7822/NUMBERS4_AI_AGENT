@@ -64,6 +64,15 @@ main [id]{scroll-margin-top:12px}
 #latest-candidate-numbers .set-pick strong{color:#aabfff}
 #expanding-pick{color:var(--accent);font-variant-numeric:tabular-nums}
 #expanding-panel summary{padding:8px 0;font-weight:600}
+#adaptive-panel summary{padding:8px 0;font-weight:600}
+#adaptive-number{color:var(--accent);font-variant-numeric:tabular-nums}
+#adaptive-weights,#adaptive-guard{line-height:1.8}
+.adaptive-filter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px}
+.adaptive-filter select{color:var(--text);background:var(--panel);font:inherit;border:1px solid var(--line);border-radius:7px;margin-left:6px;padding:9px}
+.adaptive-table th:not(:first-child),.adaptive-table td{text-align:right;white-space:nowrap}
+.adaptive-table th[scope=row]{white-space:nowrap}
+.adaptive-table tr:nth-last-child(-n+2){background:#102f39}
+@media(max-width:580px){.adaptive-table{min-width:0}.adaptive-table td,.adaptive-table th{padding:9px 4px;font-size:11px}.adaptive-filter select{min-height:44px}}
 .candidate-detail{margin-top:15px;font-size:13px}
 .candidate-detail summary{cursor:pointer;color:var(--accent)}
 .box-comparison-table td:not(:first-child),.box-comparison-table th:not(:first-child){text-align:right;white-space:nowrap}

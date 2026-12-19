@@ -13,7 +13,7 @@ import json
 from math import exp, isfinite, log, prod
 from pathlib import Path
 
-from . import expanding
+from . import adaptive, adaptive_replay, expanding
 from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
 from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
 from .rules import four_digits, grade_number
@@ -180,6 +180,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         # GitHub witness. Neither participates in the STRAIGHT promotion rule.
         "box_research": box_forecast(verified, target_round),
         "additional_research": _additional_research(verified, target_round),
+        "adaptive_research": adaptive.frozen_record(verified, target_round),
         "champion_at_issue": champion,
         "champion_number": reference if champion == "uniform"
                            else spec_models[champion]["number"],
@@ -295,6 +296,7 @@ def assess(root: Path) -> dict:
     shadow = load(root / FORECAST_PATH)
     witnesses = _validated_witnesses(root, shadow)
     scored = []
+    comparison = adaptive_replay.Prospective()
     box = {
         "version": BOX_VERSION, "evaluated_draws": 0, "warmup_draws": 0,
         "positional_hits": 0, "reference_hits": 0,
@@ -366,6 +368,10 @@ def assess(root: Path) -> dict:
                         canonical(forecast["additional_research"]) != canonical(expected)):
                     gap = "additional_research_changed_after_publication"
                     break
+            if "adaptive_research" in forecast and not comparison.reproduce(prior, forecast, number):
+                gap = "adaptive_research_changed_after_publication"
+                break
+            if "additional_research" in forecast:
                 additional["evaluated_draws"] += 1
                 full = expected["expanding_straight"]
                 log_edge, brier = grade_prob(full["q"], number)
@@ -441,6 +447,9 @@ def assess(root: Path) -> dict:
         "model_assessments": evidence,
         "box_research": box,
         "additional_research": additional,
+        "adaptive_research": {"scope": "witnessed_verified_straight_only",
+                              "protocol_sha256": adaptive.PROTOCOL_HASH,
+                              **comparison.results.summary()},
         "eligible_champion": selection,
         "current_champion": read_champion(root)["champion"],
         "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",
