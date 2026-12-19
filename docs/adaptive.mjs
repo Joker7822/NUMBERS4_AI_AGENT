@@ -3,6 +3,7 @@ const version="numbers4-adaptive-straight-v1";
 const protocol="5481530203341df7cf7739d672da888389db4a583cf4a5b7a78974beb05ad747";
 const names={uniform:"一様基準",expanding:"全期間",adjacent:"隣接桁",gap:"空白期間",
              lag:"出現周期",adaptive:"動的合成",guarded:"2区間判定"};
+export {names as adaptiveNames};
 const experts=["expanding","adjacent","gap","lag"];
 const bases=["uniform",...experts];
 const check=value=>{if(!value)throw new Error("ストレートのモデル比較と検証記録が一致しません");};

@@ -64,6 +64,7 @@ test('round-two replay is historical only and never published as a winning predi
   delete s.box_strategy; // Discard the full-archive projection for this 4-round fixture.
   delete s.expanding_straight;
   delete s.adaptive_straight;
+  delete s.straight_ranks;
   s.historical_archive={
     status:'secondary_public_mirrors_agree_not_officially_verified',
     record_count:4,first_round:1,last_round:4,

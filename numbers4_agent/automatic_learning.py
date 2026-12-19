@@ -13,7 +13,7 @@ import json
 from math import exp, isfinite, log, prod
 from pathlib import Path
 
-from . import adaptive, adaptive_replay, expanding
+from . import adaptive, adaptive_replay, expanding, ranking
 from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
 from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
 from .rules import four_digits, grade_number
@@ -164,6 +164,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
             raise ValueError("promoted champion lacks current verified prospective evidence")
     spec_models = _candidate_models(verified, target_round)
     reference = uniform_numbers(target_round)[0]
+    models_record, rank_record = ranking.frozen_records(verified, target_round)
     record = append(root / FORECAST_PATH, {
         "version": VERSION, "protocol_sha256": PROTOCOL_HASH,
         "round": target_round, "draw_date": draw_date,
@@ -180,7 +181,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         # GitHub witness. Neither participates in the STRAIGHT promotion rule.
         "box_research": box_forecast(verified, target_round),
         "additional_research": _additional_research(verified, target_round),
-        "adaptive_research": adaptive.frozen_record(verified, target_round),
+        "adaptive_research": models_record, "rank_research": rank_record,
         "champion_at_issue": champion,
         "champion_number": reference if champion == "uniform"
                            else spec_models[champion]["number"],
@@ -368,8 +369,11 @@ def assess(root: Path) -> dict:
                         canonical(forecast["additional_research"]) != canonical(expected)):
                     gap = "additional_research_changed_after_publication"
                     break
+            if "rank_research" in forecast and "adaptive_research" not in forecast:
+                gap = "rank_research_missing_adaptive_record"
+                break
             if "adaptive_research" in forecast and not comparison.reproduce(prior, forecast, number):
-                gap = "adaptive_research_changed_after_publication"
+                gap = comparison.integrity_blocker
                 break
             if "additional_research" in forecast:
                 additional["evaluated_draws"] += 1
@@ -450,6 +454,9 @@ def assess(root: Path) -> dict:
         "adaptive_research": {"scope": "witnessed_verified_straight_only",
                               "protocol_sha256": adaptive.PROTOCOL_HASH,
                               **comparison.results.summary()},
+        "rank_research": {"scope": "witnessed_verified_ranks_only",
+                          "protocol_sha256": ranking.PROTOCOL_HASH, **ranking.SAFETY,
+                          **comparison.rank_results.summary()},
         "eligible_champion": selection,
         "current_champion": read_champion(root)["champion"],
         "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",

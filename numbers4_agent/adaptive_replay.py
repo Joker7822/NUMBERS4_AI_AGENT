@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .adaptive import BASES, EXPERTS, MODELS, PROTOCOL, PROTOCOL_HASH, VERSION, Stream
 from .historical_archive import load_archive
+from . import ranking
 from .statistics import binomial_right_tail
 from .store import canonical
 
@@ -96,7 +97,7 @@ def _csv_header():
             "scope"]
 
 
-def evaluate(rows, *, csv_file=None):
+def evaluate(rows, *, csv_file=None, ranks=None):
     if len(rows) < 2:
         raise ValueError("two or more historical draws required")
     writer = csv.writer(csv_file, lineterminator="\n") if csv_file is not None else None
@@ -114,6 +115,8 @@ def evaluate(rows, *, csv_file=None):
             raise ValueError("adaptive history must be consecutive and chronological from draw 1")
         previous_date = day
         prediction = stream.predict(rnd) if rnd > 1 else None
+        if prediction and ranks is not None:
+            ranks.score(prediction, day, row["winning_number"])
         grades = stream.observe(rnd, row["winning_number"], prediction=prediction)
         if not prediction:
             continue
@@ -154,6 +157,25 @@ def audit(root: Path, *, csv_file=None):
     return report
 
 
+def ranked_reports(rows, archive_hash, *, csv_file=None, prefix=()):
+    ranks = ranking.Replay(csv_file, prefix)
+    baseline = evaluate(rows, ranks=ranks)
+    baseline["archive_git_blob_sha1"] = archive_hash
+    report = ranks.report(baseline["next"], archive_hash, rows[-1]["draw_date"])
+    for key in ("all", "early", "late"):
+        if baseline[key] is None:
+            continue
+        for name in MODELS:
+            if report[key]["models"][name]["hits"]["1"] != baseline[key]["models"][name]["straight_hits"]:
+                raise ValueError("rank-one results differ from frozen tickets")
+    return baseline, report
+
+
+def audit_ranks(root: Path, *, csv_file=None):
+    rows, meta = load_archive(root)
+    return ranked_reports(rows, meta["git_blob_sha1"], csv_file=csv_file)[1]
+
+
 class Prospective:
     """Advance through verified data once, with no fabricated legacy forecasts."""
 
@@ -161,17 +183,27 @@ class Prospective:
         self.stream = Stream()
         self.consumed = 0
         self.results = Results()
+        self.rank_selector = ranking.Selector()
+        self.rank_results = ranking.Metrics()
+        self.integrity_blocker = None
         self.previous = None
 
     def reproduce(self, prior, forecast, actual):
         """Caller checks primary evidence, the freeze deadline and GitHub receipts."""
         rnd = forecast["round"]
-        for row in prior[self.consumed:]:
-            self.stream.observe(row["round"], row["winning_number"])
+        self.rank_selector = ranking.advance(self.stream, self.rank_selector, prior[self.consumed:])
         self.consumed = len(prior)
         prediction = self.stream.predict(rnd)
-        if canonical(prediction.record()) != canonical(forecast["adaptive_research"]):
+        record = prediction.record()
+        if canonical(record) != canonical(forecast["adaptive_research"]):
+            self.integrity_blocker = "adaptive_research_changed_after_publication"
             return False
+        if "rank_research" in forecast:
+            choice = self.rank_selector.record(record)
+            if canonical(choice) != canonical(forecast["rank_research"]):
+                self.integrity_blocker = "rank_research_changed_after_publication"
+                return False
+            self.rank_results.add(rnd, choice["selected_model"], ranking.winning_ranks(prediction, actual))
         previous = self.previous if self.results.last == rnd - 1 else None
         self.results.add(prediction, prediction.grade(actual), previous)
         self.previous = prediction.states

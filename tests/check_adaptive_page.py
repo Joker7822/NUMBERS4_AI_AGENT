@@ -52,6 +52,25 @@ def check(status_file):
                 assert rows.nth(5).locator("td").first.inner_text() == str(cohort["models"]["adaptive"]["straight_hits"])+"回"
             panel = page.locator("#adaptive-panel")
             assert panel.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+            rank = data["straight_ranks"]
+            page.locator("#rank-panel summary").click()
+            assert rank["next"]["number"] in page.locator("#rank-pick").inner_text()
+            methods = page.locator("#rank-rows tr")
+            assert methods.count() == 8
+            for period in ("all", "early", "late", "b2"):
+                cohort = rank["blocks"][0] if period == "b2" else rank[period]
+                if cohort is None:
+                    continue
+                page.locator("#rank-period").select_option(period)
+                assert f"{cohort['evaluated_draws']:,}" in page.locator("#rank-range").inner_text()
+                for k in ("1", "5", "10", "50", "100"):
+                    page.locator("#rank-k").select_option(k)
+                    count = cohort["models"]["selector"]["hits"][k]
+                    cells = methods.last.locator("td")
+                    assert cells.nth(1).inner_text() == f"{count:,}回"
+                    assert cells.nth(2).inner_text() == f"{count*100/cohort['evaluated_draws']:.3f}%"
+            assert page.locator("#rank-panel").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+            print("Verified 10000-way ranking filters at", width, "px")
             assert page.locator("#issued-numbers .ticket").count() == len((data["published_forecast"] or {}).get("numbers", []))
             assert not errors, errors
             print("Verified adaptive STRAIGHT comparison and issuance separation at", width, "px")
