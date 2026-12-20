@@ -1,4 +1,5 @@
-import {mountViews,labelRows} from "./views.mjs?v=20261220-views";
+import {drawSummary,candidateWindow,mountWeekPreview} from "./overview.mjs?v=20261220-week";
+import {mountViews,labelRows} from "./views.mjs?v=20261220-week";
 import {normalizeStatus} from "./dashboard.mjs?v=20261220-rank";
 import {renderAdaptive} from "./adaptive.mjs?v=20261220-rank";
 import {renderRanks} from "./ranking.mjs?v=20261220-rank";
@@ -12,6 +13,7 @@ const timeFormatter=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:
 const japaneseTime=t=>timeFormatter.format(new Date(t))+" JST";
 const yen=n=>typeof n==="number"?n.toLocaleString("ja-JP")+"円":"未算定";
 const showView=mountViews();
+const showWeek=mountWeekPreview();
 function candidateCard(style,label,number,rule,odds){
   const card=create("div","ticket "+style);
   card.append(create("span","ticket-label",label),create("strong","",number),
@@ -91,6 +93,7 @@ function renderAdditionalResearch(data,grid){
 function render(data){
   set("draw-count",data.consistent_rounds);set("issue-count",data.issued_draws);set("graded-count",data.graded_issued_draws);
   const week=data.recent_week;
+  showWeek(week);
   const prospective=byId("recent-week-prospective-rows");
   const retrospective=byId("recent-week-research-rows");
   prospective.replaceChildren();
@@ -155,22 +158,19 @@ function render(data){
     addWeekRow(prospective,["データ更新待ち","—","—","—"]);
     addWeekRow(retrospective,["データ更新待ち","—","—","—"]);
   }
-  const draw=data.latest_consistent_draw;
-  const secondary=data.latest_unverified_draw;
   const conflict=data.source_status==="conflict";
-  const visible=draw||secondary;
-  const label=conflict?"不一致":draw?"照合済み":secondary?"未照合":"未登録";
+  const {draw,label,origin,prior,tone}=drawSummary(data);
   set("status-pill",label);
-  byId("status-pill").className="pill"+(conflict?" block":!draw?" warn":"");
+  byId("status-pill").className="pill"+(tone?" "+tone:"");
   set("refresh-time","データ生成 "+japaneseTime(data.generated_at_jst));
   const digits=byId("draw-number");
   digits.replaceChildren();
-  for(const digit of visible?.winning_number||"————")digits.append(create("span","",digit));
-  const origin=draw?(draw.status==="auto_verified_two_publishers"?"銀行・楽天で照合":"手入力2件が一致"):
-    "楽天公表・銀行未照合";
-  set("draw-details",visible?
-    "第"+visible.round.toLocaleString("ja-JP")+"回　"+visible.draw_date.replaceAll("-","/")+"\n"+origin:
+  for(const digit of draw?.winning_number||"————")digits.append(create("span","",digit));
+  set("draw-details",draw?
+    "第"+draw.round.toLocaleString("ja-JP")+"回　"+draw.draw_date.replaceAll("-","/")+"\n"+origin:
     "登録された結果はありません。");
+  byId("previous-verified").hidden=!prior;
+  set("previous-verified",prior?"直近の照合済みは第"+prior.round.toLocaleString("ja-JP")+"回":"");
   const issued=data.published_forecast,holder=byId("issued-numbers");holder.replaceChildren();
   const advice=data.operational_health?.issuance;
   const adviceLabels={
@@ -187,7 +187,7 @@ function render(data){
   byId("issue-empty").hidden=Boolean(issued);
   set("issue-empty",waiting?"公開確認待ち":advice?.status==="integrity_blocked"?"発行保留":"記録なし");
   set("issue-status",advice?advice.draw_date.replaceAll("-","/")+(advice.target_round?"　第"+advice.target_round+"回":"")+
-    "\n"+adviceLabels[advice.status]:"当日の発行状況は未確認です。");
+    "\n"+adviceLabels[advice.status]:issued?"":"データ生成時点で表示できる正式予測はありません。");
   byId("issued-meta").hidden=!issued;
   const mode={straight:"ストレート",box:"ボックス",set:"セット"};
   set("issued-meta",issued?"直近は第"+issued.target_round+"回（"+(mode[issued.mode]||issued.mode)+"）"+
@@ -251,7 +251,8 @@ function render(data){
       '正式な事前発行予測ではありません。');
   // Always display the *latest valid* research candidate, not the old replay
   // when a newer, checksum-verified self-evolution generation has succeeded.
-  const current=data.latest_research_forecast;
+  const {target,hold}=candidateWindow(data);
+  const current=hold?null:data.latest_research_forecast;
   const forecastSource=current?.source==='validated_research_evolution'?
       '自己進化研究モデル（最新検証世代）':
       current?.source==='validated_single_ticket_replay'?
@@ -274,8 +275,12 @@ function render(data){
       '前回公開分から予測候補に変更なし'):"予測の生成待ち");
   const forecastGrid=byId("latest-candidate-numbers");forecastGrid.replaceChildren();
   const source=data.box_strategy?.next;
-  const round=current?.target_round??source?.target_round;
-  set("research-round",round?"第"+round.toLocaleString("ja-JP")+"回":"");
+  set("research-round",target&&!hold?"第"+target.toLocaleString("ja-JP")+"回":"");
+  const shared=current&&data.box_strategy===undefined;
+  byId("candidate-source").hidden=Boolean(hold)||(!current&&!source);
+  const sharedNote=shared?(new Set(current.number).size===1?
+    "4桁が同じため、ボックスの対象外です。":"ストレートとボックスで同じ番号を使う研究です。"):"";
+  set("research-note",sharedNote+"二次履歴に基づく試算です。当せん率の向上は未確認です。");
   const methodology=[];
   if(current){
     forecastGrid.append(candidateCard("straight-pick","ストレート",current.number,"完全一致","0.01%"));
@@ -288,7 +293,15 @@ function render(data){
   renderAdditionalResearch(data,forecastGrid);
   renderAdaptive(data);
   renderRanks(data);
-  if(!forecastGrid.children.length) forecastGrid.append(create("p","subtle","最新履歴での再計算を待っています。"));
+  if(hold||!forecastGrid.children.length){
+    forecastGrid.replaceChildren(create("p","subtle",hold||"最新履歴での再計算を待っています。"));
+  }
+  byId("box-detail").hidden=data.box_strategy===undefined;
+  byId("comparisons").hidden=!byId("comparisons").querySelector("details:not([hidden])");
+  byId("rank-link").hidden=!data.straight_ranks;
+  const liveEvidence=data.auto_learning;
+  byId("witnessed-research").hidden=!(liveEvidence?.box_research||liveEvidence?.additional_research||
+    liveEvidence?.adaptive_research||liveEvidence?.rank_research);
   const f=box;
   set("simulation-scope",financeReady?
     "第"+f.first_evaluated_round+"〜"+f.last_evaluated_round+"回 / "+
@@ -505,7 +518,8 @@ function render(data){
   progress.value=automated?.eligible_prospective_draws||0;
   progress.hidden=!automated;
   const alerts=[];
-  if(data.stale)alerts.push("更新が遅れているか、生成時刻が不正です。表示はデータ生成時点の内容です。");
+  if(data.stale)alerts.push(data.ageMinutes<0?"生成時刻が未来の日付です。端末の時計とデータをご確認ください。":
+    "データ生成から"+Math.floor(data.ageMinutes/60)+"時間"+Math.floor(data.ageMinutes%60)+"分経過。表示は生成時点の内容です。");
   if(conflict)alerts.push("公開元の情報が一致していません。正式な採点は保留です。");
   if(automated?.integrity_blocker||advice?.status==="integrity_blocked")alerts.push("記録の不整合を検出しました。運用状況を確認してください。");
   byId("overview-alert").hidden=!alerts.length;

@@ -1,4 +1,5 @@
 """CI-only Chrome check. Serve repository files and generated JSON in memory."""
+from copy import deepcopy
 import json
 import mimetypes
 from pathlib import Path
@@ -8,9 +9,46 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 
+def check_week(page, status):
+    rows = status.get("recent_week", {}).get("research_replay", [])
+    buttons = page.locator("#week-days button")
+    assert buttons.count() == len(rows)
+    assert page.locator("#week-preview").is_visible() == bool(rows)
+    if not rows:
+        return
+    assert page.locator("#week-result").inner_text() == rows[0]["reference_result"]
+    chosen = rows[-1]
+    buttons.last.click()
+    assert page.locator("#week-number").inner_text() == chosen["number"]
+    assert page.locator("#week-verdict").inner_text() == ("参考一致" if chosen["straight_match"] else "不一致")
+    with page.expect_response("**/data/status.json"):
+        page.locator("#refresh").click()
+    page.wait_for_selector('#dashboard-content[aria-busy="false"]')
+    assert page.locator("#week-days [aria-pressed=true]").get_attribute("value") == str(chosen["round"])
+    assert page.locator("#week-result").inner_text() == chosen["reference_result"]
+    assert page.locator("#graded-count").text_content() == str(status["graded_issued_draws"])
+    page.locator('#week-preview a[href="#recent-week-forecast-audit"]').click()
+    page.wait_for_selector("#recent-week-forecast-audit:visible")
+    assert page.locator("#results").is_visible()
+    page.locator('.section-nav a[href="#overview"]').click()
+    page.wait_for_selector("#overview:visible")
+
+
+def shared_number_input(docs):
+    # On a newer branch, continue to cover the original, shared-number schema.
+    status = json.loads((docs / "data/status.json").read_text(encoding="utf-8"))
+    for key in ("box_strategy", "expanding_straight", "adaptive_straight", "straight_ranks"):
+        status.pop(key, None)
+    for key in ("box_research", "additional_research", "adaptive_research", "rank_research"):
+        (status.get("auto_learning") or {}).pop(key, None)
+    (status.get("operational_health") or {}).pop("issuance", None)
+    return status
+
+
 def check(status_file, screenshots=None):
     docs = Path("docs").resolve()
     data = json.loads(Path(status_file).read_text(encoding="utf-8"))
+    legacy = shared_number_input(docs)
     research = data["adaptive_straight"]
     expected = research["next"]["numbers"]
 
@@ -21,7 +59,7 @@ def check(status_file, screenshots=None):
         if url.netloc != "numbers4.test" or not path.is_relative_to(docs):
             return route.abort()
         if name == "data/status.json":
-            return route.fulfill(json=data)
+            return route.fulfill(json=served)
         if not path.is_file():
             return route.abort()
         mime = ("text/javascript" if path.suffix in {".js", ".mjs"}
@@ -31,6 +69,7 @@ def check(status_file, screenshots=None):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
         for width in (360, 1280, 320, 768):
+            served = data
             errors = []
             page = browser.new_page(viewport={"width": width, "height": 900}, locale="ja-JP", timezone_id="Asia/Tokyo")
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -48,7 +87,8 @@ def check(status_file, screenshots=None):
                     page.screenshot(path=screenshots / f"{name}-{width}.png", full_page=name=="overview")
 
             check_view("overview")
-            if data["latest_research_forecast"]:
+            check_week(page, data)
+            if data["latest_research_forecast"] and not page.locator("#candidate-source").is_hidden():
                 assert page.locator(".straight-pick strong").inner_text() == data["latest_research_forecast"]["number"]
             assert page.locator("#issue-empty").is_visible() == (data["published_forecast"] is None)
             assert "未発行" in page.locator(".research-flag").inner_text()
@@ -107,6 +147,37 @@ def check(status_file, screenshots=None):
             assert page.locator("#returns").is_visible()
             print("Verified four dashboard views, history, deep links and refresh at", width, "px")
             print("Verified 10000-way ranking filters at", width, "px")
+            # Exercise the same assets against the checked-in public file, with
+            # no ranking or issuance additions. The live ledgers are never edited.
+            served = legacy
+            page.goto("https://numbers4.test/index.html")
+            page.wait_for_selector("#overview:visible")
+            assert page.locator("#comparisons").is_hidden()
+            assert page.locator("#rank-link").is_hidden()
+            assert page.locator("#issued-numbers .ticket").count() == len((legacy.get("published_forecast") or {}).get("numbers", []))
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if screenshots and width in (360, 1280):
+                page.screenshot(path=screenshots / f"shared-number-{width}.png", full_page=True)
+            check_week(page, legacy)
+            if legacy.get("latest_research_forecast"):
+                # Simulate a reference feed arriving before candidate generation.
+                served = deepcopy(legacy)
+                served["latest_unverified_draw"] = {
+                    "round": legacy["latest_research_forecast"]["target_round"],
+                    "winning_number": "0012",
+                    "draw_date": legacy["generated_at_jst"][:10],
+                    "source": "rakuten_lottery_publication_only",
+                    "status": "publisher_only_not_officially_verified",
+                }
+                if not legacy.get("latest_consistent_draw") or (
+                        legacy["latest_consistent_draw"]["round"] < served["latest_unverified_draw"]["round"]):
+                    with page.expect_response("**/data/status.json"):
+                        page.locator("#refresh").click()
+                    page.wait_for_selector('#dashboard-content[aria-busy="false"]')
+                    assert page.locator("#latest-candidate-numbers .ticket").count() == 0
+                    assert "対象回の結果" in page.locator("#latest-candidate-numbers").inner_text()
+                    assert page.locator("#draw-number").text_content() == "0012"
+            print("Verified weekly lookup, shared-number view and refresh safety at", width, "px")
             assert not errors, errors
             print("Verified adaptive STRAIGHT comparison and issuance separation at", width, "px")
             page.close()
