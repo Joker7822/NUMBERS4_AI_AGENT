@@ -119,7 +119,10 @@ def check(status_file, screenshots=None):
             page.locator("#rank-panel summary").click()
             assert rank["next"]["number"] in page.locator("#rank-pick").inner_text()
             methods = page.locator("#rank-rows tr")
-            assert methods.count() == 9
+            assert methods.count() == 10
+            consensus = rank["consensus"]
+            assert consensus["next"]["number"] in page.locator("#consensus-number").inner_text()
+            assert str(consensus["next"]["overlap"]) in page.locator("#consensus-reason").inner_text()
             tracked = rank["tracking"]["periods"]
             assert page.locator("#rank-model").input_value() == "selector"
             assert page.locator("#rank-trend polyline").count() == 1
@@ -133,6 +136,10 @@ def check(status_file, screenshots=None):
                 assert tracked[best]["first_date"] in page.locator("#rank-best").inner_text()
                 assert page.locator("#rank-cutoffs tr").last.locator("td").first.inner_text() == (
                     f"{tracked['all']['models'][key]['hits']['100']:,}回")
+            page.locator("#rank-model").select_option("consensus")
+            expected_mean = consensus["periods"]["last100"]["mean_rank"]
+            assert f"{expected_mean:,.2f}位" in page.locator("#rank-moving").inner_text()
+            assert page.locator("#rank-trend polyline").count() == 1
             if screenshots and width in (360, 1280):
                 page.locator("#rank-panel").screenshot(path=screenshots / f"ranking-{width}.png")
             for period in ("all", "early", "late", "last100", "last250", "last500", "trained", "b2"):
@@ -143,7 +150,13 @@ def check(status_file, screenshots=None):
                 assert f"{cohort['evaluated_draws']:,}" in page.locator("#rank-range").inner_text()
                 for k in ("1", "5", "10", "50", "100"):
                     page.locator("#rank-k").select_option(k)
-                    count = cohort["models"]["challenger"]["hits"][k]
+                    result = consensus["periods"][period]
+                    count = result["hits"][k]
+                    diff = result["paired"]["selector"]["changed"]
+                    assert f"{diff:,}回" in page.locator("#consensus-paired").inner_text()
+                    assert page.locator("#rank-cutoffs tr").nth(("1", "5", "10", "50", "100").index(k)).locator("td").first.inner_text()==f"{count:,}回"
+                    old = cohort["models"]["challenger"]["hits"][k]
+                    assert methods.nth(8).locator("td").nth(1).inner_text() == f"{old:,}回"
                     cells = methods.last.locator("td")
                     assert cells.nth(1).inner_text() == f"{count:,}回"
                     assert cells.nth(2).inner_text() == f"{count*100/cohort['evaluated_draws']:.4f}%"
@@ -151,9 +164,9 @@ def check(status_file, screenshots=None):
             with page.expect_response("**/data/status.json"):
                 page.locator("#refresh").click()
             page.wait_for_selector('#dashboard-content[aria-busy="false"]')
-            assert page.locator("#rank-model").input_value() == "challenger"
+            assert page.locator("#rank-model").input_value() == "consensus"
             assert page.locator("#rank-period").input_value() == "b2"
-            print("Verified five cutoffs, moving ranks and block profiles for nine methods at", width, "px")
+            print("Verified five cutoffs, moving ranks and block profiles for ten methods at", width, "px")
             assert page.locator("#rank-k").input_value() == "100"
             assert page.locator("#rank-panel[open]").is_visible()
             assert page.locator("#issued-numbers .ticket").count() == len((data["published_forecast"] or {}).get("numbers", []))

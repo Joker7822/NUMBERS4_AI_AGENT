@@ -96,8 +96,10 @@ class TrackingTests(unittest.TestCase):
         stream = Stream()
         for i, r in enumerate(rows, 1):
             if i > 1:
-                excluded = {m.number for m in stream.predict(i).models.values()}
-                values = [f"{j:04}" for j in range(10) if f"{j:04}" not in excluded]
+                prediction = stream.predict(i)
+                excluded = {m.number for m in prediction.models.values()}
+                excluded.update(f"{n:04}" for n in rank.top_numbers(prediction.models["adaptive"]))
+                values = [f"{j:04}" for j in range(120) if f"{j:04}" not in excluded]
                 r["winning_number"] = values[0]
             stream.observe(i, r["winning_number"])
         first = replay()
@@ -105,7 +107,7 @@ class TrackingTests(unittest.TestCase):
         second = replay()
         self.assertEqual(first[:-1], second[:-1])
         for key in ("selected_model", "selected_number", "challenger_model", "challenger_number",
-                    "challenger_reason", "data_cutoff_round"):
+                    "challenger_reason", "data_cutoff_round", "consensus_number", "consensus_overlap"):
             self.assertEqual(first[-1][key], second[-1][key])
         self.assertEqual(first[-1]["challenger_reason"], "retain")
 

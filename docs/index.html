@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>ナンバーズ4｜予測と検証</title>
-  <link rel="stylesheet" href="style.css?v=20261220-track">
-  <script type="module" src="app.js?v=20261220-track"></script>
+  <link rel="stylesheet" href="style.css?v=20261220-consensus">
+  <script type="module" src="app.js?v=20261220-consensus"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -108,6 +108,10 @@
             <div class="data-row"><span>新方式の研究1口</span><strong id="rank-alternative"></strong></div>
             <p class="subtle">上位1・5・10・50・100の各条件に入るたびに1点。直前の250回ずつ両区間で従来の採用モデルと理論得点を上回り、平均順位も理論平均より良い方式だけを切替候補にします。いずれも未発行・未購入です。</p>
           </div>
+          <div id="consensus-pick" hidden>
+            <div class="data-row"><span>再順位付けの研究1口</span><strong id="consensus-number"></strong></div>
+            <p id="consensus-reason" class="subtle"></p>
+          </div>
           <p class="subtle">全10,000通りの中で、当せん番号を何位に置けたかを比較します。平均順位は小さいほど良く、一様な抽せんなら期待値は5,000.5位です。</p>
           <div class="adaptive-filter rank-filters">
             <label>期間<select id="rank-period"></select></label>
@@ -125,6 +129,7 @@
             </table>
           </div>
           <p id="rank-breakdown"></p>
+          <p id="consensus-paired" hidden></p>
           <p id="rank-test" class="subtle"></p>
           <div id="rank-analysis" hidden>
             <div class="adaptive-filter">

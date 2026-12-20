@@ -150,6 +150,9 @@ progress {display:block;width:100%;height:8px;accent-color:var(--accent);margin-
 .rank-table .rank-selector {color:#abf3de;background:#143a36;font-weight:700}
 .rank-table tbody tr.rank-challenger {color:#d9d8ff;background:#272b45;font-weight:700}
 .rank-table tbody .rank-challenger th,#rank-alternative {color:#c8c7ff}
+.rank-table tbody tr.rank-consensus {background:#3a2e1d;font-weight:700}
+.rank-table tbody .rank-consensus :is(th,td),#consensus-number {color:#ffda95}
+#consensus-paired {line-height:1.7;margin:10px 0}
 #rank-analysis {margin:18px 0 12px;border-top:1px solid var(--line)}
 #rank-analysis h3 {margin:16px 0 4px}
 #rank-analysis label {flex-wrap:wrap}
