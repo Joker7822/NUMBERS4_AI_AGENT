@@ -33,10 +33,14 @@ FIELDS = ("round", "draw_date", "actual", "data_cutoff_round", "selected_model",
           "positional_250_log_edge", "positional_1000_log_edge", "source_status")
 
 
-def uniform_numbers(round_number: int) -> list[str]:
-    """Exactly one deterministic uniform ticket, NEVER chosen using future outcomes."""
+def uniform_rng(round_number: int) -> random.Random:
+    """Shared deterministic stream. STRAIGHT always takes the first draw."""
     seed = int.from_bytes(sha256(f"{VERSION}:uniform:{round_number}".encode()).digest()[:8], "big")
-    return [f"{random.Random(seed).randrange(10000):04d}"]
+    return random.Random(seed)
+
+
+def uniform_numbers(round_number: int) -> list[str]:
+    return [f"{uniform_rng(round_number).randrange(10000):04d}"]
 
 
 def positional_probs(history: Iterable[str], alpha: int) -> list[list[float]]:

@@ -1,6 +1,30 @@
 # Official Numbers4 ingestion: HTTP 403 recovery
 
-Last investigated: 2026-11-13 (JST).
+## 復旧判定と事前予測（2026年12月19日、日本時間）
+
+[同日03時台の取得処理](https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/runs/50356349496/job/155347364767) では、銀行のHTMLに抽せん行がなく、ブラウザーがHTTP 403を受けました。銀行0件、楽天250件、照合0件です。取得を許可された環境でのみ次の手順を使います。明示的な拒否を受けたら処理を止めます。
+
+1. 公式資料で回号・抽せん日を人が確認します。確認後に限り、次の環境変数に回号、日付（YYYY-MM-DD）、根拠の公式URLを設定して記録します。登録時刻は日本時間で自動記録され、既存行と衝突する内容、週末、当日18時以降の新規登録は拒否されます。曜日から回号を補完しません。
+
+   ```bash
+   python -m numbers4_agent.cli register-reviewed-draw --target-round "$TARGET_ROUND" \
+     --draw-date "$DRAW_DATE" --source-url "$OFFICIAL_URL" --human-reviewed
+   ```
+
+2. 通常は下記の専用ランナーで取得します。許可された端末で手動復旧する場合は、事前に最新のmainを取得し、次のコマンドで直前回を指定します。既存の照合台帳や他の回の一致だけでは成功しません。指定回が新たな取得結果の両方で一致しない場合、照合台帳・取得診断・研究キャッシュの書き込み前に停止します。
+
+   ```bash
+   python -m numbers4_agent.cli fetch-official --months-back 2 --bank-browser-fallback \
+     --require-round "$((TARGET_ROUND - 1))" --save-status
+   python -m numbers4_agent.cli assess-challengers
+   python -m numbers4_agent.cli build-dashboard
+   ```
+
+3. 公式日程、照合台帳の追記部分、取得診断、研究キャッシュと公開データの差分を確認し、運用ブランチへ反映します。平日15時20分の追加取得は、専用ランナーが設定され、承認された当日分の直前回が欠けたときだけ実行します。手動実行時の `require_round` でも欠けた回号を指定できます。明示的なアクセス拒否が記録された場合、障害監視からの即時再試行は行いません。
+4. 平日16時05分から17時50分まで15分ごとに発行状況を確認します。自動発行の許可と確認条件は[自動学習の運用手順](../AUTO_LEARNING.md)に記載しています。18時05分の確認時に、承認済みの検証用候補に証拠がない場合や、有効化した自動発行が未完了の場合はエラーになります。実際の起動は遅延することがあります。
+5. GitHub上の公開証拠と抽せん後の一致が確認されるまで自動発行分は採点対象になりません。二次履歴の事後的な正式化は行いません。
+
+[同日14時38分の取得ログ](https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/runs/50449703652/job/155665138560)でも銀行側のHTTP 403が記録されました。銀行0件、楽天250件、照合0件です。実際の復旧には公開元が許可した取得経路での一致確認が必要です。
 
 ## Confirmed incident
 

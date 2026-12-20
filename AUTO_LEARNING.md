@@ -10,7 +10,7 @@
 
 ## 2. 一次照合による自動学習
 
-- GitHub Actionsのverified-autolearn.ymlを平日16:05、22:45 JSTおよび翌朝10:15 JSTに試行します。GitHubのcronは遅延し得ます。
+- 平日16時05分から17時50分まで15分ごとに監視し、18時05分に締切後の照合を行います。公式結果の照合成功後に再評価し、平日22時45分と翌朝10時15分の定期確認も続けます。いずれも日本時間です。[GitHubの定期実行には遅延や欠落があります。](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 - 学習入力は銀行＋楽天宝くじの番号・日付・回号が一致したauto_verified_draws.jsonlのみです。二次リポジトリの過去履歴は自動昇格に使いません。
 - 固定候補モデルは桁別Dirichlet（直近60回/α10、250回/α5、1000回/α20）の3つと一様モデル。各回の結果を予測に先取りしません。
 - 抽せん前の確率分布と各モデルの1口候補をshadow_forecasts.jsonlに固定し、GitHubコミットに公開します。実際の購入や発行済み予測とは異なります。
@@ -48,7 +48,8 @@ e-processの尤度比は各回の予測した分布qと結果xについてq(x)/(
 登録する1件の例（以下は入力形式の説明であり、実際の抽せん日付ではありません）：
 
     {"round": 7200, "draw_date": "2027-03-22", "human_reviewed": true,
-     "source_url": "https://www.mizuhobank.co.jp/takarakuji/products/numbers/index.html"}
+     "source_url": "https://www.mizuhobank.co.jp/takarakuji/products/numbers/index.html",
+     "reviewed_at_jst": "2027-03-19T12:00:00+09:00"}
 
 その日が本当の抽せん日であることを独立に確認してから登録してください。承認日付がない場合はシャドー予測を生成しません。
 
@@ -63,3 +64,23 @@ e-processの尤度比は各回の予測した分布qと結果xについてq(x)/(
 証拠と判定はresearch/prospective_auto_learning_status.json、モデルの現役ポインタはdata/production_champion.json、シャドー候補はdata/shadow_forecasts.jsonlにあります。issued_forecasts.jsonlや過去の発行済み記録は書き換えません。
 
 2026-11-02現在：銀行自動照合0件、正式な将来予測0件、実購入0件。自動学習・昇格の機能は準備されていますが、予測優位性および現実の本番昇格は確認できません。
+
+## 7. 正式予測の発行と監査（2026年12月19日追加）
+
+本番の自動発行は既定で無効です。GitHub Actionsのリポジトリ変数 `NUMBERS4_AUTO_ISSUE_ADVICE=true` は、事前予測を公開する許可だけを意味します。無効でも検証用候補の記録、既存予測の公開確認、結果の評価は継続します。
+
+1. 公式の回号と日付を確認し、[日程と結果を登録](docs/official_ingestion_recovery.md)します。直前回の銀行と楽天の照合が必須です。過去の二次履歴は使いません。
+2. 発行時間は抽せん当日16時以上18時未満です。学習に使った履歴、現行モデル、固定済みの番号を照合し、ストレート1口だけを追記します。既存の回号・日付と衝突した場合は停止します。手動で発行した番号は上書きしません。
+3. 自動発行の台帳行は `shadow_event_sha256` で候補に結び付けます。両方の行が最初に追加されたコミットについて、GitHubのmainでNumbers4 CIが発行時刻以降かつ18時未満に作成されたことを確認します。2つのコミットが異なる場合は個別に検証します。自動発行の証拠は `data/issued_publication_witnesses.jsonl` に追記します。
+4. 再取得したmainと予測のハッシュを照合します。コミット後に処理が中断しても、同じ番号を再発行しません。締切後は公開証拠の回収と結果の確認だけを許可します。遅れたCIや別のコミットの証拠は使えません。公開証拠は時刻の監査用で、電子署名ではありません。
+5. 結果が銀行と楽天で一致したら自動予測を採点します。同じ回の検証用候補は研究側で一度だけ評価します。自動発行の的中を昇格判定に加算しません。
+
+| 確認する内容 | コマンドまたは表示 |
+|---|---|
+| 当日の未発行・確認待ち・時間外 | `python -m numbers4_agent.cli issuance-status` |
+| 自動処理を手元で復旧する場合の追記 | `python -m numbers4_agent.cli recover-advice --ack-advice-only` |
+| mainで公開済みの記録についてGitHubの証拠を収集 | `python -m numbers4_agent.cli witness-advice` |
+| 正式な発行と公開確認の完了 | 最新mainで `publication_verified` とGitHub実行IDを確認 |
+| 公式結果との照合 | `python -m numbers4_agent.cli evaluate` |
+
+手元での追記だけでは公開は完了しません。再試行時には最新mainを取得してください。GitHubの定期実行に遅延があっても、締切後に過去の日付で予測は作りません。

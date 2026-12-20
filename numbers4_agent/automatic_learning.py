@@ -13,11 +13,14 @@ import json
 from math import exp, isfinite, log, prod
 from pathlib import Path
 
-from .online_learning import best_five, positional_probs, uniform_numbers
-from .rules import four_digits
+from . import adaptive, adaptive_replay, expanding, ranking
+from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
+from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
+from .rules import four_digits, grade_number
 from .sources import JST, automatic_verified_rows, reconcile
 from .store import append, canonical, file_hash, load
-from .draw_schedule import DEADLINE_CLOCK, entry_hash, require_target, validate_forecast_schedule
+from .draw_schedule import (DEADLINE_CLOCK, entry_hash, require_target,
+                             target_for_date, validate_forecast_schedule)
 
 VERSION = "numbers4-prospective-auto-learning-v1"
 FORECAST_PATH = Path("data/shadow_forecasts.jsonl")
@@ -95,6 +98,12 @@ def _candidate_models(rows: list[dict], round_number: int) -> dict:
     return forecasts
 
 
+def _additional_research(rows, rnd):
+    """A separate, non-promotable comparison bound to the same witnessed event."""
+    return {"set": box_forecast(rows, rnd, mode="set"),
+            "expanding_straight": expanding.forecast(rows, rnd)}
+
+
 def read_champion(root: Path) -> dict:
     path = root / CHAMPION_PATH
     if not path.is_file():
@@ -144,7 +153,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
             if last["draw_date"] != draw_date:
                 raise ValueError("duplicate forecast round has a conflicting date")
             validate_forecast_schedule(root, last)
-            return {"status": "already_frozen", "round": target_round,
+            return {"status": "already_frozen", "round": target_round, "draw_date": draw_date,
                     "forecast_sha256": last["event_sha256"]}
         if target_round != last["round"] + 1:
             raise ValueError("shadow forecast sequence has a missing round")
@@ -155,6 +164,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
             raise ValueError("promoted champion lacks current verified prospective evidence")
     spec_models = _candidate_models(verified, target_round)
     reference = uniform_numbers(target_round)[0]
+    models_record, rank_record = ranking.frozen_records(verified, target_round)
     record = append(root / FORECAST_PATH, {
         "version": VERSION, "protocol_sha256": PROTOCOL_HASH,
         "round": target_round, "draw_date": draw_date,
@@ -167,6 +177,11 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         "training_sha256": _training_hash(verified),
         "source_status": "bank_primary_rakuten_publication_match",
         "models": spec_models, "baseline_number": reference,
+        # Both BOX choices are covered by the same pre-draw event hash and
+        # GitHub witness. Neither participates in the STRAIGHT promotion rule.
+        "box_research": box_forecast(verified, target_round),
+        "additional_research": _additional_research(verified, target_round),
+        "adaptive_research": models_record, "rank_research": rank_record,
         "champion_at_issue": champion,
         "champion_number": reference if champion == "uniform"
                            else spec_models[champion]["number"],
@@ -183,6 +198,23 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
         "issued_forecasts_ledger_unchanged": True,
     }
 
+
+
+def scheduled_shadow(root: Path, now: datetime) -> dict:
+    """Return an explicit non-publication outcome for every blocked or idle run."""
+    now = now.astimezone(JST)
+    day = now.date().isoformat()
+    if now.weekday() >= 5 or now.time() >= DEADLINE_CLOCK:
+        return {"status": "outside_freeze_window", "draw_date": day}
+    item = target_for_date(root, day)
+    if item is None:
+        return {"status": "no_reviewed_schedule", "draw_date": day}
+    rnd = item["round"]
+    verified = _verified(root)
+    if not verified or verified[-1]["round"] != rnd - 1:
+        return {"status": "missing_previous_verified_draw", "draw_date": day,
+                "required_round": rnd - 1, "round": rnd}
+    return freeze_shadow(root, target_round=rnd, draw_date=day, now=now)
 
 
 def recommend_champion(root: Path, target_round: int) -> dict:
@@ -217,6 +249,25 @@ def recommend_champion(root: Path, target_round: int) -> dict:
         "actual_purchase": False,
     }
 
+
+def validate_publication_receipt(row: dict, issued: dict, version: str) -> None:
+    when = _time(row["github_run_created_at"])
+    if (row.get("version") != version or
+            row.get("forecast_event_sha256") != issued["event_sha256"] or
+            row.get("github_event") not in {"push", "workflow_dispatch"} or
+            row.get("github_repo") != "Joker7822/NUMBERS4_AI_AGENT" or
+            row.get("github_workflow") != "Numbers4 CI" or
+            type(row.get("github_run_id")) is not int or
+            row["github_run_id"] <= 0 or
+            not isinstance(row.get("github_head_sha"), str) or
+            len(row["github_head_sha"]) != 40 or
+            any(c not in "0123456789abcdef" for c in row["github_head_sha"]) or
+            row.get("github_server_verified") is not True or
+            not _time(issued["issued_at_jst"]) <= when <
+            _time(issued["freeze_deadline_jst"])):
+        raise ValueError("publication lacks pre-draw GitHub server witness")
+
+
 def _validated_witnesses(root: Path, forecasts: list[dict]) -> dict[int, dict]:
     witnesses = load(root / WITNESS_PATH)
     forecast_by_round = {r["round"]: r for r in forecasts}
@@ -230,21 +281,7 @@ def _validated_witnesses(root: Path, forecasts: list[dict]) -> dict[int, dict]:
         if type(rnd) is not int or rnd in records or rnd not in forecast_by_round:
             raise ValueError("orphan, duplicated or invalid publication witness")
         issued = forecast_by_round[rnd]
-        when = _time(row["github_run_created_at"])
-        if (row.get("version") != VERSION or
-                row.get("forecast_event_sha256") != issued["event_sha256"] or
-                row.get("github_event") not in {"push", "workflow_dispatch"} or
-                row.get("github_repo") != "Joker7822/NUMBERS4_AI_AGENT" or
-                row.get("github_workflow") != "Numbers4 CI" or
-                type(row.get("github_run_id")) is not int or
-                row["github_run_id"] <= 0 or
-                not isinstance(row.get("github_head_sha"), str) or
-                len(row["github_head_sha"]) != 40 or
-                any(c not in "0123456789abcdef" for c in row["github_head_sha"]) or
-                row.get("github_server_verified") is not True or
-                not _time(issued["issued_at_jst"]) <= when <
-                _time(issued["freeze_deadline_jst"])):
-            raise ValueError("publication lacks pre-draw GitHub server witness")
+        validate_publication_receipt(row, issued, VERSION)
         records[rnd] = row
     return records
 
@@ -260,6 +297,22 @@ def assess(root: Path) -> dict:
     shadow = load(root / FORECAST_PATH)
     witnesses = _validated_witnesses(root, shadow)
     scored = []
+    comparison = adaptive_replay.Prospective()
+    box = {
+        "version": BOX_VERSION, "evaluated_draws": 0, "warmup_draws": 0,
+        "positional_hits": 0, "reference_hits": 0,
+        "prediction_skill_confirmed": False, "production_promotion_authorized": False,
+        "actual_purchase": False,
+    }
+    additional = {
+        "evaluated_draws": 0, "expanding_hits": 0, "uniform_straight_hits": 0,
+        "mean_log_score_edge_vs_uniform": None, "mean_brier_improvement_vs_uniform": None,
+        "set_evaluated_draws": 0, "set_straight_hits": 0, "set_box_only_hits": 0,
+        "reference_set_straight_hits": 0, "reference_set_box_only_hits": 0,
+        "production_promotion_authorized": False, "actual_purchase": False,
+        "prediction_skill_confirmed": False,
+    }
+    expanding_log = expanding_brier = 0.0
     gap = None
     if shadow:
         expected_round = shadow[0]["round"]
@@ -303,6 +356,48 @@ def assess(root: Path) -> dict:
                 gap = "baseline_changed_after_publication"
                 break
             number = four_digits(draw["winning_number"])
+            # Reproduce all recorded research before crediting any part of this draw.
+            # Old events without the optional fields receive no retroactive picks.
+            if "box_research" in forecast:
+                expected_box = box_forecast(prior, forecast["round"])
+                if canonical(forecast["box_research"]) != canonical(expected_box):
+                    gap = "box_forecast_changed_after_publication"
+                    break
+            if "additional_research" in forecast:
+                expected = _additional_research(prior, forecast["round"])
+                if ("box_research" not in forecast or
+                        canonical(forecast["additional_research"]) != canonical(expected)):
+                    gap = "additional_research_changed_after_publication"
+                    break
+            if "rank_research" in forecast and "adaptive_research" not in forecast:
+                gap = "rank_research_missing_adaptive_record"
+                break
+            if "adaptive_research" in forecast and not comparison.reproduce(prior, forecast, number):
+                gap = comparison.integrity_blocker
+                break
+            if "additional_research" in forecast:
+                additional["evaluated_draws"] += 1
+                full = expected["expanding_straight"]
+                log_edge, brier = grade_prob(full["q"], number)
+                expanding_log += log_edge
+                expanding_brier += brier
+                additional["expanding_hits"] += int(full["numbers"][0] == number)
+                additional["uniform_straight_hits"] += int(forecast["baseline_number"] == number)
+                ordered = expected["set"]
+                if ordered["model"] != "uniform_distinct":
+                    additional["set_evaluated_draws"] += 1
+                    for prefix, key in (("", "numbers"), ("reference_", "reference_numbers")):
+                        tier = grade_number(ordered[key][0], number, "set")
+                        additional[prefix + "set_straight_hits"] += int(tier == "set_straight")
+                        additional[prefix + "set_box_only_hits"] += int(tier == "set_box")
+            if "box_research" in forecast:
+                if expected_box["model"] == "uniform_distinct":
+                    box["warmup_draws"] += 1
+                else:
+                    box["evaluated_draws"] += 1
+                    for field, key in (("positional_hits", "numbers"),
+                                       ("reference_hits", "reference_numbers")):
+                        box[field] += int(grade_number(expected_box[key][0], number, "box") == "box")
             scored.append({
                 "round": forecast["round"],
                 "baseline_hit": int(number == forecast["baseline_number"]),
@@ -313,6 +408,10 @@ def assess(root: Path) -> dict:
             })
         if rows and rows[-1]["round"] > shadow[-1]["round"]:
             gap = gap or "missing_future_shadow_forecast"
+    n = additional["evaluated_draws"]
+    if n:
+        additional["mean_log_score_edge_vs_uniform"] = round(expanding_log / n, 9)
+        additional["mean_brier_improvement_vs_uniform"] = round(expanding_brier / n, 12)
     evidence = {}
     for name in SPECS:
         log_e = sum(row["log_e"][name] for row in scored)
@@ -350,6 +449,14 @@ def assess(root: Path) -> dict:
         "eligible_prospective_draws": len(scored),
         "required_prospective_draws": MIN_PROSPECTIVE_DRAWS,
         "model_assessments": evidence,
+        "box_research": box,
+        "additional_research": additional,
+        "adaptive_research": {"scope": "witnessed_verified_straight_only",
+                              "protocol_sha256": adaptive.PROTOCOL_HASH,
+                              **comparison.results.summary()},
+        "rank_research": {"scope": "witnessed_verified_ranks_only",
+                          "protocol_sha256": ranking.PROTOCOL_HASH, **ranking.SAFETY,
+                          **comparison.rank_results.summary()},
         "eligible_champion": selection,
         "current_champion": read_champion(root)["champion"],
         "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",

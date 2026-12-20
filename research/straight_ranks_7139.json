@@ -1,0 +1,2137 @@
+{
+  "version": "numbers4-straight-rank-v1",
+  "protocol": {
+    "version": "numbers4-straight-rank-v1",
+    "adaptive_sha256": "5481530203341df7cf7739d672da888389db4a583cf4a5b7a78974beb05ad747",
+    "methods": [
+      "uniform",
+      "expanding",
+      "adjacent",
+      "gap",
+      "lag",
+      "adaptive",
+      "guarded",
+      "selector"
+    ],
+    "ranking": "frozen_pick_first_then_descending_integer_product_then_ascending_number",
+    "scale": 10000000000000,
+    "uniform": "uniform_rng_full_sample_without_replacement",
+    "selection": "minimize_worse_then_total_rank_sum_both_below_uniform_mean_then_protocol_order",
+    "fallback": "uniform",
+    "window": 250,
+    "windows": 2,
+    "cutoffs": [
+      1,
+      5,
+      10,
+      50,
+      100
+    ],
+    "split_round": 5000,
+    "block_size": 500
+  },
+  "protocol_sha256": "43bdeb6813d715e7317d324f54f2009dd4b64eac7de0e8eced3fc2fd74305e3e",
+  "production_promotion_authorized": false,
+  "prediction_skill_confirmed": false,
+  "actual_purchase": false,
+  "tickets_per_model": 1,
+  "archive_git_blob_sha1": "44e8ea45dab95161ebdd97406d83e8c78c15adb5",
+  "last_draw_date": "2026-12-18",
+  "scope": "secondary_replay_only_not_issued",
+  "last_round": 7139,
+  "independent_holdout": false,
+  "officially_verified": false,
+  "uniform_expected_rank": 5000.5,
+  "hit_test_family_size": 105,
+  "historical_selector_matches": [
+    {
+      "round": 82,
+      "draw_date": "1995-09-01",
+      "number": "1770",
+      "selected_model": "uniform",
+      "reason": "warmup"
+    },
+    {
+      "round": 2891,
+      "draw_date": "2010-07-05",
+      "number": "6989",
+      "selected_model": "expanding",
+      "reason": "two_windows"
+    }
+  ],
+  "all": {
+    "evaluated_draws": 7138,
+    "first_round": 2,
+    "last_round": 7139,
+    "choices": {
+      "uniform": 1105,
+      "expanding": 735,
+      "adjacent": 2000,
+      "gap": 865,
+      "lag": 772,
+      "adaptive": 1075,
+      "guarded": 586
+    },
+    "choice_hits": {
+      "uniform": 1,
+      "expanding": 1,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0,
+      "adaptive": 0,
+      "guarded": 0
+    },
+    "models": {
+      "uniform": {
+        "mean_rank": 5017.98529,
+        "hits": {
+          "1": 1,
+          "5": 2,
+          "10": 7,
+          "50": 38,
+          "100": 85
+        }
+      },
+      "expanding": {
+        "mean_rank": 4945.493556,
+        "hits": {
+          "1": 1,
+          "5": 4,
+          "10": 9,
+          "50": 47,
+          "100": 90
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "adjacent": {
+        "mean_rank": 4852.609975,
+        "hits": {
+          "1": 0,
+          "5": 4,
+          "10": 6,
+          "50": 34,
+          "100": 71
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "gap": {
+        "mean_rank": 4970.827403,
+        "hits": {
+          "1": 0,
+          "5": 2,
+          "10": 6,
+          "50": 36,
+          "100": 77
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "lag": {
+        "mean_rank": 4980.852199,
+        "hits": {
+          "1": 0,
+          "5": 5,
+          "10": 10,
+          "50": 39,
+          "100": 71
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "adaptive": {
+        "mean_rank": 4869.093444,
+        "hits": {
+          "1": 1,
+          "5": 5,
+          "10": 10,
+          "50": 40,
+          "100": 78
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "guarded": {
+        "mean_rank": 4976.021855,
+        "hits": {
+          "1": 1,
+          "5": 6,
+          "10": 10,
+          "50": 35,
+          "100": 78
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "selector": {
+        "mean_rank": 4970.328663,
+        "hits": {
+          "1": 2,
+          "5": 5,
+          "10": 11,
+          "50": 41,
+          "100": 75
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      }
+    }
+  },
+  "early": {
+    "evaluated_draws": 4999,
+    "first_round": 2,
+    "last_round": 5000,
+    "choices": {
+      "uniform": 650,
+      "expanding": 533,
+      "adjacent": 1583,
+      "gap": 550,
+      "lag": 342,
+      "adaptive": 771,
+      "guarded": 570
+    },
+    "choice_hits": {
+      "uniform": 1,
+      "expanding": 1,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0,
+      "adaptive": 0,
+      "guarded": 0
+    },
+    "models": {
+      "uniform": {
+        "mean_rank": 4980.342068,
+        "hits": {
+          "1": 1,
+          "5": 1,
+          "10": 3,
+          "50": 28,
+          "100": 63
+        }
+      },
+      "expanding": {
+        "mean_rank": 4941.585717,
+        "hits": {
+          "1": 1,
+          "5": 2,
+          "10": 4,
+          "50": 30,
+          "100": 60
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "adjacent": {
+        "mean_rank": 4820.309462,
+        "hits": {
+          "1": 0,
+          "5": 1,
+          "10": 3,
+          "50": 18,
+          "100": 49
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "gap": {
+        "mean_rank": 4978.930386,
+        "hits": {
+          "1": 0,
+          "5": 1,
+          "10": 2,
+          "50": 25,
+          "100": 49
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "lag": {
+        "mean_rank": 4999.09842,
+        "hits": {
+          "1": 0,
+          "5": 1,
+          "10": 3,
+          "50": 24,
+          "100": 43
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "adaptive": {
+        "mean_rank": 4857.287257,
+        "hits": {
+          "1": 0,
+          "5": 1,
+          "10": 4,
+          "50": 27,
+          "100": 54
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "guarded": {
+        "mean_rank": 4955.695139,
+        "hits": {
+          "1": 1,
+          "5": 1,
+          "10": 3,
+          "50": 23,
+          "100": 56
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "selector": {
+        "mean_rank": 4983.912583,
+        "hits": {
+          "1": 2,
+          "5": 2,
+          "10": 4,
+          "50": 24,
+          "100": 48
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      }
+    }
+  },
+  "late": {
+    "evaluated_draws": 2139,
+    "first_round": 5001,
+    "last_round": 7139,
+    "choices": {
+      "uniform": 455,
+      "expanding": 202,
+      "adjacent": 417,
+      "gap": 315,
+      "lag": 430,
+      "adaptive": 304,
+      "guarded": 16
+    },
+    "choice_hits": {
+      "uniform": 0,
+      "expanding": 0,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0,
+      "adaptive": 0,
+      "guarded": 0
+    },
+    "models": {
+      "uniform": {
+        "mean_rank": 5105.960262,
+        "hits": {
+          "1": 0,
+          "5": 1,
+          "10": 4,
+          "50": 10,
+          "100": 22
+        }
+      },
+      "expanding": {
+        "mean_rank": 4954.626461,
+        "hits": {
+          "1": 0,
+          "5": 2,
+          "10": 5,
+          "50": 17,
+          "100": 30
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "adjacent": {
+        "mean_rank": 4928.098644,
+        "hits": {
+          "1": 0,
+          "5": 3,
+          "10": 3,
+          "50": 16,
+          "100": 22
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "gap": {
+        "mean_rank": 4951.890136,
+        "hits": {
+          "1": 0,
+          "5": 1,
+          "10": 4,
+          "50": 11,
+          "100": 28
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "lag": {
+        "mean_rank": 4938.209444,
+        "hits": {
+          "1": 0,
+          "5": 4,
+          "10": 7,
+          "50": 15,
+          "100": 28
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 0.6742774510135767,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "adaptive": {
+        "mean_rank": 4896.685367,
+        "hits": {
+          "1": 1,
+          "5": 4,
+          "10": 6,
+          "50": 13,
+          "100": 24
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 1.0,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "guarded": {
+        "mean_rank": 5023.526882,
+        "hits": {
+          "1": 0,
+          "5": 5,
+          "10": 7,
+          "50": 12,
+          "100": 22
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 0.5068133003164201,
+          "10": 0.6742774510135767,
+          "50": 1.0,
+          "100": 1.0
+        }
+      },
+      "selector": {
+        "mean_rank": 4938.582048,
+        "hits": {
+          "1": 0,
+          "5": 3,
+          "10": 7,
+          "50": 17,
+          "100": 27
+        },
+        "bonferroni_p": {
+          "1": 1.0,
+          "5": 1.0,
+          "10": 0.6742774510135767,
+          "50": 1.0,
+          "100": 1.0
+        }
+      }
+    }
+  },
+  "blocks": [
+    {
+      "evaluated_draws": 500,
+      "first_round": 2,
+      "last_round": 501,
+      "choices": {
+        "uniform": 500,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "choice_hits": {
+        "uniform": 1,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5180.344,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "50": 1,
+            "100": 4
+          }
+        },
+        "expanding": {
+          "mean_rank": 4950.228,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 7
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4711.24,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 4,
+            "100": 6
+          }
+        },
+        "gap": {
+          "mean_rank": 5237.022,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 5
+          }
+        },
+        "lag": {
+          "mean_rank": 4947.066,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 4,
+            "100": 5
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4873.382,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 6
+          }
+        },
+        "guarded": {
+          "mean_rank": 5180.344,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "50": 1,
+            "100": 4
+          }
+        },
+        "selector": {
+          "mean_rank": 5180.344,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "50": 1,
+            "100": 4
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 502,
+      "last_round": 1001,
+      "choices": {
+        "uniform": 3,
+        "expanding": 11,
+        "adjacent": 205,
+        "gap": 104,
+        "lag": 7,
+        "adaptive": 150,
+        "guarded": 20
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 4827.472,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 2,
+            "50": 5,
+            "100": 10
+          }
+        },
+        "expanding": {
+          "mean_rank": 5105.934,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 3
+          }
+        },
+        "adjacent": {
+          "mean_rank": 5110.122,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 1,
+            "100": 2
+          }
+        },
+        "gap": {
+          "mean_rank": 4879.016,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 4
+          }
+        },
+        "lag": {
+          "mean_rank": 4983.828,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 3
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4980.388,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 4,
+            "100": 5
+          }
+        },
+        "guarded": {
+          "mean_rank": 4848.784,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "selector": {
+          "mean_rank": 5088.508,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 1002,
+      "last_round": 1501,
+      "choices": {
+        "uniform": 76,
+        "expanding": 0,
+        "adjacent": 51,
+        "gap": 46,
+        "lag": 114,
+        "adaptive": 59,
+        "guarded": 154
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5076.65,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 5
+          }
+        },
+        "expanding": {
+          "mean_rank": 4987.576,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 4,
+            "100": 5
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4830.878,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 3
+          }
+        },
+        "gap": {
+          "mean_rank": 4841.034,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 5
+          }
+        },
+        "lag": {
+          "mean_rank": 5065.224,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 5
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4828.806,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "guarded": {
+          "mean_rank": 5186.81,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 3
+          }
+        },
+        "selector": {
+          "mean_rank": 5137.856,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 1502,
+      "last_round": 2001,
+      "choices": {
+        "uniform": 15,
+        "expanding": 1,
+        "adjacent": 252,
+        "gap": 81,
+        "lag": 0,
+        "adaptive": 139,
+        "guarded": 12
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 4964.204,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 7
+          }
+        },
+        "expanding": {
+          "mean_rank": 4988.596,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 4,
+            "100": 6
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4868.378,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 7
+          }
+        },
+        "gap": {
+          "mean_rank": 5006.368,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 3
+          }
+        },
+        "lag": {
+          "mean_rank": 5069.362,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 3
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4987.392,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 2,
+            "50": 2,
+            "100": 3
+          }
+        },
+        "guarded": {
+          "mean_rank": 4971.518,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 6
+          }
+        },
+        "selector": {
+          "mean_rank": 5043.424,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 3,
+            "100": 4
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 2002,
+      "last_round": 2501,
+      "choices": {
+        "uniform": 52,
+        "expanding": 19,
+        "adjacent": 78,
+        "gap": 274,
+        "lag": 59,
+        "adaptive": 17,
+        "guarded": 1
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 4825.212,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 4,
+            "100": 8
+          }
+        },
+        "expanding": {
+          "mean_rank": 5071.58,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4891.778,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 7
+          }
+        },
+        "gap": {
+          "mean_rank": 4853.1,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 4,
+            "100": 10
+          }
+        },
+        "lag": {
+          "mean_rank": 4853.394,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 5
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4932.148,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 5,
+            "100": 8
+          }
+        },
+        "guarded": {
+          "mean_rank": 5005.706,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 5,
+            "100": 10
+          }
+        },
+        "selector": {
+          "mean_rank": 4940.702,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 5,
+            "100": 8
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 2502,
+      "last_round": 3001,
+      "choices": {
+        "uniform": 2,
+        "expanding": 37,
+        "adjacent": 172,
+        "gap": 0,
+        "lag": 136,
+        "adaptive": 3,
+        "guarded": 150
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 1,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5021.086,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 3
+          }
+        },
+        "expanding": {
+          "mean_rank": 4921.098,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "50": 1,
+            "100": 8
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4945.05,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 1,
+            "100": 5
+          }
+        },
+        "gap": {
+          "mean_rank": 5119.566,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 3,
+            "100": 3
+          }
+        },
+        "lag": {
+          "mean_rank": 5003.89,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 4
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4994.924,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 5
+          }
+        },
+        "guarded": {
+          "mean_rank": 4936.566,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 5
+          }
+        },
+        "selector": {
+          "mean_rank": 5068.658,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "50": 2,
+            "100": 5
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 3002,
+      "last_round": 3501,
+      "choices": {
+        "uniform": 2,
+        "expanding": 2,
+        "adjacent": 252,
+        "gap": 9,
+        "lag": 0,
+        "adaptive": 36,
+        "guarded": 199
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 4828.486,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 9
+          }
+        },
+        "expanding": {
+          "mean_rank": 4950.138,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 5,
+            "100": 9
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4661.802,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "gap": {
+          "mean_rank": 4843.534,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 4
+          }
+        },
+        "lag": {
+          "mean_rank": 5075.0,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 3
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4737.5,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 7
+          }
+        },
+        "guarded": {
+          "mean_rank": 4923.184,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 4,
+            "100": 7
+          }
+        },
+        "selector": {
+          "mean_rank": 4870.06,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 3502,
+      "last_round": 4001,
+      "choices": {
+        "uniform": 0,
+        "expanding": 115,
+        "adjacent": 273,
+        "gap": 3,
+        "lag": 0,
+        "adaptive": 109,
+        "guarded": 0
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 4867.204,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "expanding": {
+          "mean_rank": 4767.496,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4787.422,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 4
+          }
+        },
+        "gap": {
+          "mean_rank": 5144.946,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 7
+          }
+        },
+        "lag": {
+          "mean_rank": 5159.348,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 3,
+            "100": 3
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4835.882,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "guarded": {
+          "mean_rank": 4911.796,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "selector": {
+          "mean_rank": 4787.168,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 3,
+            "100": 6
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 4002,
+      "last_round": 4501,
+      "choices": {
+        "uniform": 0,
+        "expanding": 244,
+        "adjacent": 179,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 43,
+        "guarded": 34
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5016.136,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "expanding": {
+          "mean_rank": 4864.234,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 4
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4617.506,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 7
+          }
+        },
+        "gap": {
+          "mean_rank": 4934.24,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 6,
+            "100": 7
+          }
+        },
+        "lag": {
+          "mean_rank": 5032.696,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 3
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4612.96,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "guarded": {
+          "mean_rank": 4737.202,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 5
+          }
+        },
+        "selector": {
+          "mean_rank": 4806.314,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 6
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 4502,
+      "last_round": 5001,
+      "choices": {
+        "uniform": 0,
+        "expanding": 104,
+        "adjacent": 122,
+        "gap": 33,
+        "lag": 26,
+        "adaptive": 215,
+        "guarded": 0
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5204.518,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "expanding": {
+          "mean_rank": 4801.594,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 4,
+            "100": 7
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4778.138,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "gap": {
+          "mean_rank": 4924.546,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 1
+          }
+        },
+        "lag": {
+          "mean_rank": 4802.82,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 4,
+            "100": 9
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4784.564,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "guarded": {
+          "mean_rank": 4852.08,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "selector": {
+          "mean_rank": 4914.984,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 3
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 5002,
+      "last_round": 5501,
+      "choices": {
+        "uniform": 0,
+        "expanding": 139,
+        "adjacent": 59,
+        "gap": 0,
+        "lag": 236,
+        "adaptive": 66,
+        "guarded": 0
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 4910.444,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 5
+          }
+        },
+        "expanding": {
+          "mean_rank": 4876.996,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4758.976,
+          "hits": {
+            "1": 0,
+            "5": 3,
+            "10": 3,
+            "50": 6,
+            "100": 8
+          }
+        },
+        "gap": {
+          "mean_rank": 4915.19,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 7
+          }
+        },
+        "lag": {
+          "mean_rank": 4825.598,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 2,
+            "50": 4,
+            "100": 7
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4718.628,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 3,
+            "50": 6,
+            "100": 7
+          }
+        },
+        "guarded": {
+          "mean_rank": 4924.71,
+          "hits": {
+            "1": 0,
+            "5": 3,
+            "10": 3,
+            "50": 4,
+            "100": 5
+          }
+        },
+        "selector": {
+          "mean_rank": 4814.0,
+          "hits": {
+            "1": 0,
+            "5": 2,
+            "10": 3,
+            "50": 6,
+            "100": 9
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 5502,
+      "last_round": 6001,
+      "choices": {
+        "uniform": 76,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 268,
+        "lag": 53,
+        "adaptive": 98,
+        "guarded": 5
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5137.316,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 2,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "expanding": {
+          "mean_rank": 5052.926,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 2,
+            "50": 5,
+            "100": 9
+          }
+        },
+        "adjacent": {
+          "mean_rank": 5094.334,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 2
+          }
+        },
+        "gap": {
+          "mean_rank": 4887.524,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 8
+          }
+        },
+        "lag": {
+          "mean_rank": 5029.322,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 6
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4957.62,
+          "hits": {
+            "1": 1,
+            "5": 1,
+            "10": 1,
+            "50": 2,
+            "100": 6
+          }
+        },
+        "guarded": {
+          "mean_rank": 5031.536,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 6
+          }
+        },
+        "selector": {
+          "mean_rank": 4936.6,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 7
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 6002,
+      "last_round": 6501,
+      "choices": {
+        "uniform": 263,
+        "expanding": 16,
+        "adjacent": 115,
+        "gap": 0,
+        "lag": 54,
+        "adaptive": 52,
+        "guarded": 0
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5227.524,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "expanding": {
+          "mean_rank": 4995.17,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 6,
+            "100": 9
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4988.326,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 2
+          }
+        },
+        "gap": {
+          "mean_rank": 4968.226,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "lag": {
+          "mean_rank": 4856.708,
+          "hits": {
+            "1": 0,
+            "5": 3,
+            "10": 5,
+            "50": 5,
+            "100": 8
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4980.148,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 5
+          }
+        },
+        "guarded": {
+          "mean_rank": 5001.964,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 2,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "selector": {
+          "mean_rank": 5072.444,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 3,
+            "50": 5,
+            "100": 6
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 500,
+      "first_round": 6502,
+      "last_round": 7001,
+      "choices": {
+        "uniform": 114,
+        "expanding": 0,
+        "adjacent": 181,
+        "gap": 47,
+        "lag": 87,
+        "adaptive": 60,
+        "guarded": 11
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5154.604,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "expanding": {
+          "mean_rank": 5039.226,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4909.984,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          }
+        },
+        "gap": {
+          "mean_rank": 4990.124,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 4,
+            "100": 8
+          }
+        },
+        "lag": {
+          "mean_rank": 5055.176,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4942.634,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 3,
+            "100": 4
+          }
+        },
+        "guarded": {
+          "mean_rank": 5192.872,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 3,
+            "100": 5
+          }
+        },
+        "selector": {
+          "mean_rank": 5065.362,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 2
+          }
+        }
+      }
+    },
+    {
+      "evaluated_draws": 138,
+      "first_round": 7002,
+      "last_round": 7139,
+      "choices": {
+        "uniform": 2,
+        "expanding": 47,
+        "adjacent": 61,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 28,
+        "guarded": 0
+      },
+      "choice_hits": {
+        "uniform": 0,
+        "expanding": 0,
+        "adjacent": 0,
+        "gap": 0,
+        "lag": 0,
+        "adaptive": 0,
+        "guarded": 0
+      },
+      "models": {
+        "uniform": {
+          "mean_rank": 5056.369565,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 1
+          }
+        },
+        "expanding": {
+          "mean_rank": 4453.166667,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 1,
+            "100": 2
+          }
+        },
+        "adjacent": {
+          "mean_rank": 4789.586957,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 5,
+            "100": 6
+          }
+        },
+        "gap": {
+          "mean_rank": 5141.652174,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 0
+          }
+        },
+        "lag": {
+          "mean_rank": 4881.210145,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 2
+          }
+        },
+        "adaptive": {
+          "mean_rank": 4870.297101,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 2,
+            "100": 2
+          }
+        },
+        "guarded": {
+          "mean_rank": 4828.318841,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 1
+          }
+        },
+        "selector": {
+          "mean_rank": 4456.478261,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 3
+          }
+        }
+      }
+    }
+  ],
+  "next": {
+    "version": "numbers4-straight-rank-v1",
+    "protocol_sha256": "43bdeb6813d715e7317d324f54f2009dd4b64eac7de0e8eced3fc2fd74305e3e",
+    "production_promotion_authorized": false,
+    "prediction_skill_confirmed": false,
+    "actual_purchase": false,
+    "tickets_per_model": 1,
+    "target_round": 7140,
+    "data_cutoff_round": 7139,
+    "selected_model": "adjacent",
+    "number": "3709",
+    "reason": "two_windows",
+    "window_sizes": [
+      250,
+      250
+    ],
+    "recent_then_older_rank_sums": [
+      {
+        "expanding": 1156055,
+        "adjacent": 1215638,
+        "gap": 1226975,
+        "lag": 1253439,
+        "adaptive": 1206030,
+        "guarded": 1267520
+      },
+      {
+        "expanding": 1254648,
+        "adjacent": 1235060,
+        "gap": 1283903,
+        "lag": 1261991,
+        "adaptive": 1258735,
+        "guarded": 1293401
+      }
+    ],
+    "adaptive_record_sha256": "991d3eb5b252b6a5098d136b4cc189710cc092c03b09c65d96aa164091692a71"
+  }
+}

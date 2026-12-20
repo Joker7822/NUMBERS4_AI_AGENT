@@ -21,7 +21,13 @@ on:
     # Numbers4 results typically publish after 18:45 JST. Allow publisher lag.
     - cron: '15 13 * * 1-5'  # 22:15 JST, Monday-Friday
     - cron: '30 0 * * 2-6'   # 09:30 JST, Tuesday-Saturday retry
+    - cron: '20 6 * * 1-5'   # 15:20 JST, reviewed draws missing the preceding result only
   workflow_dispatch:
+    inputs:
+      require_round:
+        description: 'Optional positive round number requiring a fresh bank + Rakuten match'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -32,6 +38,44 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  plan-fetch:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      fetch: ${{ steps.plan.outputs.fetch }}
+      required: ${{ steps.plan.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: plan
+        env:
+          PREFLIGHT: ${{ github.event.schedule == '20 6 * * 1-5' }}
+          DEDICATED: ${{ vars.NUMBERS4_OFFICIAL_RUNNER != '' }}
+          REQUESTED: ${{ inputs.require_round }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          required="$REQUESTED"
+          if [ "$PREFLIGHT" = true ]; then
+            required="$(python -c 'from pathlib import Path; from numbers4_agent.official_fetch import missing_predecessor; print(missing_predecessor(Path(".")) or "")')"
+            if [ -z "$required" ] || [ "$DEDICATED" != true ]; then
+              echo "Pre-draw fetch skipped. Requires a missing reviewed predecessor and a configured official runner." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          if [[ -n "$required" && ! "$required" =~ ^[1-9][0-9]{0,8}$ ]]; then
+            echo "::error::Invalid required round"; exit 1
+          fi
+          echo "required=$required" >> "$GITHUB_OUTPUT"
+          echo "fetch=true" >> "$GITHUB_OUTPUT"
+
   pull-request-validation:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -64,7 +108,8 @@ jobs:
           git diff --exit-code -- data/issued_forecasts.jsonl data/source_observations.jsonl
 
   fetch-and-verify:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: plan-fetch
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.plan-fetch.outputs.fetch == 'true'
     permissions:
       contents: write
       issues: write
@@ -90,7 +135,11 @@ jobs:
           python -m compileall -q numbers4_agent tests
           python -m unittest discover -s tests -v
       - name: Fetch newest main and publish only verified results / exploratory report
+        id: fetch
         if: github.event_name != 'pull_request'
+        env:
+          REQUIRED_ROUND: ${{ needs.plan-fetch.outputs.required }}
+          PREFLIGHT: ${{ github.event.schedule == '20 6 * * 1-5' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -99,15 +148,31 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python -m numbers4_agent.cli --root . fetch-official --months-back 12 --bank-browser-fallback > /tmp/numbers4-fetch.json
-            python -m numbers4_agent.operational_health < /tmp/numbers4-fetch.json > research/official_ingestion_status.json
-            python -m numbers4_agent.cli --root . prove --output research/historical_backtest.json > /tmp/numbers4-research.json
-            python -m numbers4_agent.cli --root . build-dashboard --output docs/data/status.json > /tmp/numbers4-dashboard.json
+            options=(--months-back 12 --bank-browser-fallback)
+            if [ "$PREFLIGHT" = true ]; then
+              needed="$(python -c 'from pathlib import Path; from numbers4_agent.official_fetch import missing_predecessor; print(missing_predecessor(Path(".")) or "")')"
+              if [ "$needed" != "$REQUIRED_ROUND" ]; then
+                echo "::error::Pre-draw recovery target changed, refusing a stale fetch"; exit 1
+              fi
+              options=(--months-back 2 --bank-browser-fallback)
+            fi
+            if [ -n "$REQUIRED_ROUND" ]; then options+=(--require-round "$REQUIRED_ROUND"); fi
+            python -m numbers4_agent.cli --root . fetch-official "${options[@]}" > "$RUNNER_TEMP/numbers4-fetch.json" || {
+              code=$?
+              if [ "$code" -eq 3 ]; then echo 'refused=true' >> "$GITHUB_OUTPUT"; fi
+              exit "$code"
+            }
+            denied="$(python -c 'import json,sys; print(int(bool(json.load(sys.stdin)["publisher_access_denials"])))' < "$RUNNER_TEMP/numbers4-fetch.json")"
+            if [ "$denied" = 1 ]; then echo 'refused=true' >> "$GITHUB_OUTPUT"; fi
+            python -m numbers4_agent.operational_health < "$RUNNER_TEMP/numbers4-fetch.json" > research/official_ingestion_status.json
+            python -m numbers4_agent.cli --root . prove --output research/historical_backtest.json > "$RUNNER_TEMP/numbers4-research.json"
+            python -m numbers4_agent.cli --root . build-dashboard --output docs/data/status.json > "$RUNNER_TEMP/numbers4-dashboard.json"
             python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          report=json.loads(Path('/tmp/numbers4-fetch.json').read_text())
-          proof=json.loads(Path('/tmp/numbers4-research.json').read_text())
+          report=json.loads((Path(os.environ['RUNNER_TEMP']) / 'numbers4-fetch.json').read_text())
+          proof=json.loads((Path(os.environ['RUNNER_TEMP']) / 'numbers4-research.json').read_text())
           assert report['verified_claim_only_on_matching_records'] is True
           assert report['automatic_model_promotion'] is False
           assert proof['prospective_skill_confirmed'] is False
@@ -130,14 +195,18 @@ jobs:
             if git diff --cached --quiet; then echo 'No change to publish'; exit 0; fi
             git commit -m 'data: publish independently matched Numbers4 results and exploratory diagnostics'
             if git push origin HEAD:main; then echo 'Publisher evidence and research report committed'; exit 0; fi
+            if [ "$denied" = 1 ]; then echo '::error::No repeat fetch after explicit refusal'; exit 1; fi
             if [ "$attempt" -eq 3 ]; then echo '::error::Could not commit data safely'; exit 1; fi
           done
+      - name: Publisher refusal recorded
+        if: always() && steps.fetch.outputs.refused == 'true'
+        run: echo 'Publisher declined access. Suppressing immediate workflow retry.' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload source diagnostics (even when no verified records are found)
         if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: numbers4-official-source-diagnostics
-          path: /tmp/numbers4-fetch.json
+          path: ${{ runner.temp }}/numbers4-fetch.json
           if-no-files-found: warn
           retention-days: 30
       - name: Report persistent zero-source ingestion as an incident
@@ -147,16 +216,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ ! -s /tmp/numbers4-fetch.json ]; then exit 0; fi
+          if [ ! -s "$RUNNER_TEMP/numbers4-fetch.json" ]; then exit 0; fi
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          r=json.loads(Path('/tmp/numbers4-fetch.json').read_text())
-          Path('/tmp/numbers4-source-blocked').write_text(
+          r=json.loads((Path(os.environ['RUNNER_TEMP']) / 'numbers4-fetch.json').read_text())
+          (Path(os.environ['RUNNER_TEMP']) / 'numbers4-source-blocked').write_text(
               '1' if r['publisher_matched_rows']==0 else '0')
           reasons='\n'.join(f"- {x['publisher']} {x['month']}: {x['reason']}"
                             for x in r['errors'][:15])
-          Path('/tmp/numbers4-source-incident.md').write_text(
+          (Path(os.environ['RUNNER_TEMP']) / 'numbers4-source-incident.md').write_text(
               'Automated source ingestion has **zero** independently corroborated draws.\n'
               'The scheduled job ran, but this is NOT a successful training-data update.\n\n'
               f"- Bank rows: {r['bank_rows']}\n"
@@ -167,10 +237,10 @@ jobs:
               'Do not substitute an unverified third-party result or lower the promotion gate.\n',
               encoding='utf-8')
           PY
-          if [ "$(cat /tmp/numbers4-source-blocked)" = "1" ]; then
+          if [ "$(cat "$RUNNER_TEMP/numbers4-source-blocked")" = "1" ]; then
             title="Numbers4 ingestion blocked: zero bank/Rakuten corroborated draws"
             if ! gh issue list --state open --limit 100 --json title --jq '.[].title' | grep -Fxq -- "$title"; then
-              gh issue create --title "$title" --body-file /tmp/numbers4-source-incident.md
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/numbers4-source-incident.md"
             else
               echo "Existing source-ingestion issue remains open"
             fi
@@ -181,15 +251,17 @@ jobs:
         run: |
           {
             echo '## Numbers4 read-only publisher check'
-            if [ -f /tmp/numbers4-fetch.json ]; then
+            if [ -s "$RUNNER_TEMP/numbers4-fetch.json" ]; then
               python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          r=json.loads(Path('/tmp/numbers4-fetch.json').read_text())
+          r=json.loads((Path(os.environ['RUNNER_TEMP']) / 'numbers4-fetch.json').read_text())
           print('- Status: '+r['status'])
           print('- Mizuho bank observations: '+str(r['bank_rows']))
           print('- Rakuten observations: '+str(r['rakuten_rows']))
           print('- Bank+secondary matched: '+str(r['publisher_matched_rows']))
+          print('- Latest observed / jointly matched round:', r['latest_observed_round'], '/', r['latest_matched_round'])
           print('- Newly appended verified: '+str(r['new_verified_rows']))
           print('- Errors: '+str(len(r['errors'])))
           PY
@@ -204,14 +276,32 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          report = json.loads(Path('/tmp/numbers4-fetch.json').read_text(encoding='utf-8'))
+          report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'numbers4-fetch.json').read_text(encoding='utf-8'))
           if report['publisher_matched_rows'] == 0:
               print('::error::Official Numbers4 ingestion BLOCKED: zero independent bank/Rakuten matches. '
                     'See source diagnostics artifact and the persistent source-ingestion issue.')
               raise SystemExit(1)
+          if report['latest_matched_round'] != report['latest_observed_round']:
+              print('::error::Only earlier draws matched. Latest observed round still lacks two publishers.')
+              raise SystemExit(1)
           print('Officially corroborated published draws:', report['publisher_matched_rows'])
           PY
+
+  assess-verified-results:
+    needs: fetch-and-verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.fetch-and-verify.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Refresh witnessed learning after the latest result matches both publishers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run verified-autolearn.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   deploy-current-dashboard:
     needs: fetch-and-verify

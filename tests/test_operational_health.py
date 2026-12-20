@@ -69,6 +69,16 @@ class OperationalHealthTests(unittest.TestCase):
         self.assertEqual(r["prospective"]["state"], "minimum_count_met_not_proof")
         self.assertFalse(r["actual_purchase"])
 
+    def test_old_matches_do_not_mean_latest_draw_recovered(self):
+        self.report.update(status="verified",bank_rows=1,publisher_matched_rows=1,
+                           publisher_access_denials={},latest_matched_round=7102,
+                           latest_observed_round=7104)
+        self.write()
+        self.assertEqual(ingestion_health(self.root,self.now)["state"],"latest_unmatched")
+        self.report["latest_matched_round"]=7105
+        with self.assertRaises(ValueError):
+            compact_ingestion(self.report)
+
     def test_unsafe_counts_and_invalid_schedule(self):
         self.report["publisher_matched_rows"] = 3
         with self.assertRaises(ValueError):
