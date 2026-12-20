@@ -94,7 +94,11 @@ def check(status_file, screenshots=None):
             panel.locator("summary").click()
             assert page.locator("#checks-feed").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            if "mizuhobank" in health["official_ingestion"]["denied_publishers"] and health["official_ingestion"]["state"] == "access_denied":
+            feed = health["official_ingestion"]
+            if feed["matched_rows"] is not None:
+                counts = "／".join(str(feed[k]) for k in ("bank_rows", "rakuten_rows", "matched_rows"))
+                assert page.locator("#checks-counts").inner_text() == counts + "件"
+            if "mizuhobank" in feed["denied_publishers"] and feed["state"] == "access_denied":
                 assert "みずほ銀行" in page.locator("#checks-feed").inner_text()
             if preflight["required_round"] is None:
                 assert page.locator("#checks-previous").inner_text() == "対象回未確定"

@@ -118,9 +118,9 @@ function renderChecks(data,labels){
   set("checks-outcome",outcomes[c?.outcome]??"未確認");
   const windows={before:"開始前",weekend:"土日・時間外",open:"時間内",closed:"締切後"};
   set("checks-window",windows[c?.window]??"未確認");
-  set("checks-time","判定　"+japaneseTime(data.generated_at_jst)+"　／　公式取得　"+
-    (feed.checked_at_jst?japaneseTime(feed.checked_at_jst):"未確認")+
-    (feed.matched_rows!=null?"（一致 "+feed.matched_rows.toLocaleString("ja-JP")+"件）":""));
+  set("checks-counts",feed.matched_rows==null?"未確認":[feed.bank_rows,feed.rakuten_rows,feed.matched_rows].join("／")+"件");
+  set("checks-time","判定日時　"+japaneseTime(data.generated_at_jst));
+  set("checks-feed-time","取得確認　"+(feed.checked_at_jst?japaneseTime(feed.checked_at_jst):"未確認"));
 }
 
 function render(data){
