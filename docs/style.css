@@ -76,6 +76,17 @@ h1 span {color:var(--sub);font-weight:500;font-size:.76em;letter-spacing:.07em}
 #issued-numbers strong,.grade b,.hit-number {color:var(--accent);font-size:26px;letter-spacing:.1em}
 .headline .panel-foot {white-space:pre-line;font-size:14px;line-height:1.65}
 #issue-status {margin-top:auto}
+#issuance-checks {grid-column:1/-1;scroll-margin-top:72px}
+#issuance-checks>summary {min-height:50px;font-size:15px}
+#issuance-checks[open]>summary {margin-bottom:0}
+#checks-summary {margin-left:auto;font-size:13px;color:var(--sub);text-align:right}
+#checks-summary.attention {color:var(--warn)}
+.check-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));column-gap:32px;margin-bottom:14px}
+.check-grid .data-row {flex-direction:row;padding:10px 0;gap:8px}
+.check-grid span {flex-shrink:0}
+.check-grid .data-row strong {text-align:right}
+.check-times {display:flex;gap:2px 24px;flex-wrap:wrap}
+.check-links {display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
 #issued-meta:not([hidden])+#issue-status {margin-top:8px}
 #research-round {display:inline-block;color:var(--sub);font-size:.8em;font-weight:500;margin-left:6px}
 .research-flag {background:#263751;color:#c9dafa}
@@ -220,6 +231,11 @@ footer {font-size:13px;color:var(--sub);padding:24px 0 36px;border-top:1px solid
   .headlines,.overview-grid,.stats {gap:10px}
   .panel,.stat,.overview-metric {border-radius:13px}
   .headlines>.headline {padding:13px 12px}
+  #issuance-checks>summary {font-size:14px}
+  #checks-summary {font-size:12px}
+  .check-grid .data-row,.check-links .text-link {font-size:13px}
+  .check-links .text-link {min-height:40px}
+  #issuance-checks .subtle {font-size:13px}
   .card-label {gap:6px}
   .headline h2 {font-size:14px}
   .headline .panel-foot {font-size:12px}

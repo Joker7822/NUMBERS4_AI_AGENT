@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>ナンバーズ4｜予測と検証</title>
-  <link rel="stylesheet" href="style.css?v=20261220-consensus">
-  <script type="module" src="app.js?v=20261220-consensus"></script>
+  <link rel="stylesheet" href="style.css?v=20261221-readiness">
+  <script type="module" src="app.js?v=20261221-readiness"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -64,6 +64,25 @@
             <p id="issued-meta" class="panel-foot" hidden></p>
             <p id="issue-status" class="panel-foot"></p>
           </section>
+          <details class="panel folded" id="issuance-checks" hidden>
+            <summary>発行前の確認<span id="checks-summary"></span></summary>
+            <div class="check-grid">
+              <div class="data-row"><span>抽せん日程</span><strong id="checks-schedule"></strong></div>
+              <div class="data-row"><span>公式結果の取得</span><strong id="checks-feed"></strong></div>
+              <div class="data-row"><span>未照合を含む最新回</span><strong id="checks-observed"></strong></div>
+              <div class="data-row"><span>照合済みの最新回</span><strong id="checks-verified"></strong></div>
+              <div class="data-row"><span>直前回の照合</span><strong id="checks-previous"></strong></div>
+              <div class="data-row"><span>銀行／楽天／一致</span><strong id="checks-counts"></strong></div>
+              <div class="data-row"><span>対象回以降の結果</span><strong id="checks-outcome"></strong></div>
+              <div class="data-row"><span>自動発行の時間帯</span><strong id="checks-window"></strong></div>
+            </div>
+            <p class="subtle check-times"><span id="checks-time"></span><span id="checks-feed-time"></span></p>
+            <p class="subtle">自動発行は平日16時から18時の締切前まで。未照合の結果は学習や正式採点に使いません。</p>
+            <div class="check-links">
+              <a class="text-link" href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/docs/official_ingestion_recovery.md" rel="noopener noreferrer">日程登録と照合の復旧手順</a>
+              <a class="text-link" href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/daily-audit.yml" rel="noopener noreferrer">日次監査の結果</a>
+            </div>
+          </details>
         </div>
         <section class="panel picks" id="latest-research-forecast">
           <div class="card-label">

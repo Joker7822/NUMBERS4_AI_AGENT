@@ -622,3 +622,35 @@ test('skipped monitoring and schedule mismatches cannot claim success',()=>{
   h.issuance.target_round=7301;
   assert.throws(()=>normalizeStatus(s),/自動発行/);
 });
+
+test('preflight never infers a predecessor and distinguishes a check from permission to issue',()=>{
+  const s=source(),h=s.operational_health;
+  const jst=new Date(Date.parse(s.generated_at_jst)+9*3600000),hour=jst.getUTCHours();
+  const window=[0,6].includes(jst.getUTCDay())?"weekend":hour<16?"before":hour>=18?"closed":"open";
+  const latest=Math.max(s.latest_unverified_draw?.round??0,s.historical_archive?.last_round??0,
+    h.official_ingestion.latest_observed_round??0,s.latest_consistent_draw?.round??0);
+  const c={window,required_round:null,previous:"no_target",outcome:"no_target",
+    latest_verified_round:null,latest_observed_round:latest};
+  h.schedule={state:"no_reviewed_target",reviewed_entries_today_or_later:0,target_round:null};
+  h.issuance={draw_date:jst.toISOString().slice(0,10),target_round:null,status:"no_reviewed_schedule",
+    actual_purchase:false,publication_verified:false,preflight:c};
+  h.training={state:"no_verified_draws",verified_draws:0};
+  s.auto_learning.officially_verified_training_rounds=0;
+  assert.equal(normalizeStatus(s).operational_health.issuance.preflight.previous,"no_target");
+  for(const change of [{previous:"verified"},{required_round:latest},{latest_verified_round:latest},
+      {window:window==="open"?"closed":"open"},{latest_observed_round:latest-1}]){
+    const copy=structuredClone(s);
+    Object.assign(copy.operational_health.issuance.preflight,change);
+    assert.throws(()=>normalizeStatus(copy),/発行前/);
+  }
+  h.schedule={state:"reviewed_target",reviewed_entries_today_or_later:1,target_round:latest+1};
+  Object.assign(h.issuance,{status:"missing_previous_verified_draw",target_round:latest+1,required_round:latest});
+  Object.assign(c,{required_round:latest,previous:"missing",outcome:"not_seen"});
+  assert.equal(normalizeStatus(s).operational_health.issuance.preflight.previous,"missing");
+  h.issuance.status="ready_to_issue";
+  assert.throws(()=>normalizeStatus(s),/発行前/);
+  h.issuance.status="outcome_already_observed";
+  assert.throws(()=>normalizeStatus(s),/発行前/);
+  Object.assign(c,{outcome:"observed",latest_observed_round:latest+1});
+  assert.equal(normalizeStatus(s).operational_health.issuance.preflight.outcome,"observed");
+});

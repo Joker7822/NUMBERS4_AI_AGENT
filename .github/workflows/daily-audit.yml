@@ -19,20 +19,28 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -q
       - name: Advisory report, no automatic data ingestion
+        env:
+          AUTO_ADVICE: ${{ vars.NUMBERS4_AUTO_ISSUE_ADVICE }}
+          DEDICATED: ${{ vars.NUMBERS4_OFFICIAL_RUNNER != '' }}
         run: |
           python -m numbers4_agent.cli --root . audit > /tmp/numbers4-advisory.json
           python - <<'PY'
           import json
+          import os
+          from numbers4_agent.preflight import audit_lines
           from pathlib import Path
           report=json.loads(Path('/tmp/numbers4-advisory.json').read_text())
-          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'],'a') as f:
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write('## Numbers4 read-only evidence audit\n')
               f.write(f"- Consistent manual source records: {report['consistent_rounds']}\n")
               f.write(f"- Future prediction skill confirmed: {report['prediction_skill_confirmed']}\n")
               health=report['operational_health']
-              for k in ('official_ingestion','schedule','training','publication','prospective'):
-                  f.write(f"- {k}: {health[k]['state']}\\n")
+              lines=audit_lines(health, advice_enabled=os.environ.get("AUTO_ADVICE")=="true",
+                                dedicated=os.environ.get("DEDICATED")=="true")
+              f.write("\n"+"\n".join(lines)+"\n")
+              for k in ('training','publication','prospective'):
+                  f.write(f"- {k}: {health[k]['state']}\n")
               for w in report['warnings']:
                   f.write(f'- WATCH: {w}\n')
           PY
-          git diff --exit-code -- data/ numbers4_agent/
+          test -z "$(git status --porcelain -- data/ research/ numbers4_agent/ docs/data/)"

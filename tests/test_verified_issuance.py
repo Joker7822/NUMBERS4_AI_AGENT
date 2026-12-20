@@ -1,6 +1,7 @@
 """Exercise genuine Git history and synthetic GitHub API events, without network."""
 from datetime import datetime, timezone
 from pathlib import Path
+import json
 import subprocess
 import tempfile
 import unittest
@@ -17,7 +18,9 @@ from numbers4_agent.ledger import issue, read_issued
 from numbers4_agent.official_fetch import missing_predecessor
 from numbers4_agent.publication_witness import verify_and_record
 from numbers4_agent.sources import JST, record_observation
-from numbers4_agent.store import append, load
+from numbers4_agent.store import append, file_hash, load
+from numbers4_agent.preflight import audit_lines
+from numbers4_agent.operational_health import INGESTION_PATH, compact_ingestion
 from numbers4_agent.verified_cycle import prepare, readback
 
 DAY = "2026-11-02"
@@ -70,6 +73,109 @@ class IssuanceTests(unittest.TestCase):
     def manual(self, day=DAY):
         issue(self.root, target_round=7105, draw_date=day, mode="box", numbers=["0123"],
               deadline_jst=day + "T18:30:00+09:00", model_version="manual", now=T)
+
+    def cache(self, rnd):
+        path = self.root / "research/historical_unverified.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps({
+            "version": "numbers4-research-source-v1", "verified_official": False,
+            "publisher": "rakuten_lottery_publication_only", "rows_count": 1,
+            "rows": [{"round": rnd, "draw_date": DAY if rnd == 7105 else "2026-10-30",
+                      "winning_number": "0007"}],
+        }), encoding="utf-8")
+        return path
+
+    def test_preflight_does_not_guess_a_target_or_train_on_publisher_cache(self):
+        noon = T.replace(hour=12, minute=25)
+        self.cache(7104)
+        check = issuance_status(self.root, noon.astimezone(timezone.utc))["preflight"]
+        self.assertEqual(check, {"window": "before", "previous": "no_target",
+                                 "required_round": None, "latest_observed_round": 7104,
+                                 "latest_verified_round": None, "outcome": "no_target"})
+        self.approve()
+        self.official(7103, "2026-10-29")
+        status = issuance_status(self.root, noon)
+        self.assertEqual(status["status"], "outside_window")
+        self.assertEqual(status["preflight"]["required_round"], 7104)
+        self.assertEqual(status["preflight"]["previous"], "missing")
+        self.assertEqual(issuance_status(self.root, T)["status"], "missing_previous_verified_draw")
+        self.assertEqual(assess(self.root)["verified_official_draws_available"], 1)
+        self.official()
+        before = self.git("status", "--porcelain", "--untracked-files=all")
+        for stamp, phase in [(noon, "before"), (T.replace(hour=16, minute=0), "open"),
+                             (CUT, "closed"), (CUT.replace(day=7), "weekend")]:
+            self.assertEqual(issuance_status(self.root, stamp)["preflight"]["window"], phase)
+        self.assertEqual(issuance_status(self.root, noon)["preflight"]["previous"], "verified")
+        self.assertEqual(issuance_status(self.root, T)["status"], "ready_to_issue")
+        self.assertEqual(before, self.git("status", "--porcelain", "--untracked-files=all"))
+        self.assertFalse((self.root / LEDGER).exists())
+        self.assertFalse((self.root / FORECAST_PATH).exists())
+
+    def test_result_cache_stops_shadow_manual_and_automatic_publication(self):
+        self.ready()
+        self.cache(7105)
+        self.assertEqual(scheduled_shadow(self.root, T)["status"], "outcome_already_observed")
+        for at in (T.replace(hour=13), T):
+            result = prepare(self.root, monitor=True, enabled=True, now=at)
+            self.assertEqual(result["advice"]["preflight"]["outcome"], "observed")
+            self.assertFalse(result["dispatch_ci"])
+        self.assertEqual(recover_advice(self.root, now=T)["status"], "outcome_already_observed")
+        with self.assertRaisesRegex(ValueError, "after latest observed"):
+            self.manual()
+        self.assertFalse((self.root / LEDGER).exists())
+        self.assertFalse((self.root / FORECAST_PATH).exists())
+
+    def test_future_round_in_archive_is_a_veto_only(self):
+        self.ready()
+        with patch("numbers4_agent.preflight.load_archive", return_value=([{"round": 7106}], {})):
+            check = issuance_status(self.root, T)["preflight"]
+            self.assertEqual(check["latest_verified_round"], 7104)
+            self.assertEqual(check["latest_observed_round"], 7106)
+            self.assertEqual(scheduled_shadow(self.root, T)["status"], "outcome_already_observed")
+            self.assertEqual(recover_advice(self.root, now=T)["status"], "outcome_already_observed")
+        self.assertFalse((self.root / FORECAST_PATH).exists())
+
+    def test_result_appearing_after_freeze_protects_existing_record(self):
+        self.ready()
+        frozen = scheduled_shadow(self.root, T)
+        original = (self.root / FORECAST_PATH).read_bytes()
+        self.cache(7105)
+        self.assertEqual(scheduled_shadow(self.root, T)["forecast_sha256"], frozen["forecast_sha256"])
+        self.assertEqual(recover_advice(self.root, now=T)["status"], "outcome_already_observed")
+        self.assertEqual((self.root / FORECAST_PATH).read_bytes(), original)
+        self.assertFalse((self.root / LEDGER).exists())
+
+    def test_invalid_observation_cannot_authorize_a_new_publication(self):
+        self.ready()
+        self.cache(True)
+        state = recover_advice(self.root, now=T)
+        self.assertEqual(state["status"], "integrity_blocked")
+        self.assertEqual(state["preflight"]["outcome"], "invalid_evidence")
+        with self.assertRaisesRegex(ValueError, "invalid publisher round"):
+            scheduled_shadow(self.root, T)
+        self.assertFalse((self.root / LEDGER).exists())
+        self.assertFalse((self.root / FORECAST_PATH).exists())
+
+    def test_last_ingestion_veto_and_daily_audit_are_read_only(self):
+        self.ready()
+        report = {"version": "numbers4-official-fetch-v1", "checked_at_jst": T.isoformat(),
+                  "status": "blocked_no_bank_verified_results", "bank_rows": 0, "rakuten_rows": 1,
+                  "publisher_matched_rows": 0, "new_verified_rows": 0,
+                  "publisher_access_denials": {"mizuhobank": "raw error must remain private"},
+                  "requests_skipped_after_access_denial": 11, "latest_observed_round": 7105,
+                  "latest_matched_round": None, "automatic_model_promotion": False,
+                  "verified_claim_only_on_matching_records": True,
+                  "ledger_sha256": file_hash(self.root / "data/auto_verified_draws.jsonl")}
+        (self.root / INGESTION_PATH).write_text(json.dumps(compact_ingestion(report)), encoding="utf-8")
+        self.assertEqual(recover_advice(self.root, now=T)["status"], "outcome_already_observed")
+        health = snapshot(self.root, T)["operational_health"]
+        lines = "\n".join(audit_lines(health, advice_enabled=False, dedicated=False))
+        for expected in ("取得拒否　みずほ銀行", "第7,104回　照合済み", "自動発行設定　無効",
+                         "追加取得用ランナー　未設定", "公開証拠　未確認"):
+            self.assertIn(expected, lines)
+        self.assertNotIn("raw error", lines)
+        self.assertFalse((self.root / LEDGER).exists())
+        self.assertFalse((self.root / FORECAST_PATH).exists())
 
     def test_no_guess_from_weekday_and_no_backfill_at_cutoff(self):
         self.assertEqual(recover_advice(self.root, now=T)["status"], "no_reviewed_schedule")

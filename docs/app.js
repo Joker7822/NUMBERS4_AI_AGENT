@@ -1,6 +1,6 @@
 import {drawSummary,candidateWindow,mountWeekPreview} from "./overview.mjs?v=20261220-week";
 import {mountViews,labelRows} from "./views.mjs?v=20261220-week";
-import {normalizeStatus} from "./dashboard.mjs?v=20261220-consensus";
+import {normalizeStatus} from "./dashboard.mjs?v=20261221-readiness";
 import {renderAdaptive} from "./adaptive.mjs?v=20261220-rank";
 import {renderRanks} from "./ranking.mjs?v=20261220-consensus";
 import {normalizeIntegratedResearch} from "./integrated-research.mjs?v=20261126";
@@ -90,6 +90,39 @@ function renderAdditionalResearch(data,grid){
   set("set-prospective",block||a.set_evaluated_draws+"回中、完全一致 "+a.set_straight_hits+
     "回・順不同のみ "+a.set_box_only_hits+"回（一様 "+a.reference_set_straight_hits+"回・"+a.reference_set_box_only_hits+"回）");
 }
+function renderChecks(data,labels){
+  const health=data.operational_health, a=health?.issuance, c=a?.preflight;
+  const panel=byId("issuance-checks");
+  panel.hidden=!health;
+  if(!health)return;
+  const feed=health.official_ingestion, schedule=health.schedule;
+  const round=x=>x?"第"+x.toLocaleString("ja-JP")+"回":"なし";
+  const denied=feed.denied_publishers.map(x=>x==="mizuhobank"?"みずほ銀行":"楽天").join("・");
+  const source=feed.state==="access_denied"&&denied?denied+"が取得を拒否":labels[feed.state];
+  const pending=[];
+  if(["no_reviewed_target","review_not_yet_effective","invalid_schedule"].includes(schedule.state))pending.push("日程");
+  if(feed.state!=="matched")pending.push("公式取得");
+  if(["missing","unavailable"].includes(c?.previous))pending.push("直前回");
+  if(c?.outcome==="invalid_evidence"||health.training.state==="integrity_blocked")pending.push("記録");
+  const summary=a?.publication_verified?"公開確認済み":c?.outcome==="observed"?"対象回以降の結果あり":
+    pending.length?"要確認　"+pending.join("・"):c?"確認時点の内訳":"詳細未取得";
+  set("checks-summary",summary);
+  byId("checks-summary").classList.toggle("attention",!a?.publication_verified&&pending.length>0);
+  set("checks-schedule",schedule.target_round?round(schedule.target_round)+"　"+labels[schedule.state]:labels[schedule.state]);
+  set("checks-feed",source);
+  const previous={no_target:"対象回未確定",missing:"未照合",unavailable:"日時の確認が必要",verified:"照合済み"};
+  set("checks-previous",c?(c.required_round?round(c.required_round)+"　":"")+previous[c.previous]:"未確認");
+  set("checks-verified",c?round(c.latest_verified_round):"未確認");
+  set("checks-observed",c&&c.outcome!=="invalid_evidence"?round(c.latest_observed_round):"未確認");
+  const outcomes={no_target:"対象回未確定",invalid_evidence:"記録に不整合",observed:"結果あり・新規発行停止",not_seen:"記録なし"};
+  set("checks-outcome",outcomes[c?.outcome]??"未確認");
+  const windows={before:"開始前",weekend:"土日・時間外",open:"時間内",closed:"締切後"};
+  set("checks-window",windows[c?.window]??"未確認");
+  set("checks-counts",feed.matched_rows==null?"未確認":[feed.bank_rows,feed.rakuten_rows,feed.matched_rows].join("／")+"件");
+  set("checks-time","判定日時　"+japaneseTime(data.generated_at_jst));
+  set("checks-feed-time","取得確認　"+(feed.checked_at_jst?japaneseTime(feed.checked_at_jst):"未確認"));
+}
+
 function render(data){
   set("draw-count",data.consistent_rounds);set("issue-count",data.issued_draws);set("graded-count",data.graded_issued_draws);
   const week=data.recent_week;
@@ -177,7 +210,7 @@ function render(data){
     outside_window:"自動発行の時間外です。",no_reviewed_schedule:"承認済みの抽せん日程がありません。",
     review_not_yet_effective:"日程の承認時刻前です。",missing_previous_verified_draw:"直前回の銀行・楽天の照合待ちです。",
     outcome_already_observed:"対象回以降の結果があるため発行を停止しました。",integrity_blocked:"記録に不整合があるため発行を停止しました。",
-    ready_to_issue:"発行条件を満たしています。台帳には未登録です。",existing_manual_advice:"手動で発行した記録があります。",
+    ready_to_issue:"事前確認済みです。自動発行設定と台帳登録を確認してください。",existing_manual_advice:"手動で発行した記録があります。",
     awaiting_publication_witness:"台帳に登録済みです。締切前の公開を確認しています。",
     missed_deadline:"未発行のまま自動発行の締切を過ぎました。",
     unconfirmed_at_cutoff:"締切前の公開を確認できず、採点を保留しています。",
@@ -508,6 +541,7 @@ function render(data){
     publisher_disagreement:"公開元不一致",access_denied:"公開元アクセス拒否",no_matches:"照合0件",latest_unmatched:"最新回の照合待ち",matched:"一致あり（予測力とは別）",
     no_reviewed_target:"当日の承認済み日程なし",review_not_yet_effective:"承認時刻前",freeze_window_closed:"固定期限経過",reviewed_target:"当日の日程承認済み",invalid_schedule:"日程不正・保留",
     integrity_blocked:"証拠不整合",no_verified_draws:"公式学習データなし",verified_history_available:"公式履歴あり",no_forecasts:"事前予測なし",witnesses_pending:"公開証跡不足",witnesses_recorded:"公開証跡あり",insufficient_draws:"将来検証不足",minimum_count_met_not_proof:"最低件数到達・予測力未証明"};
+  renderChecks(data,labels);
   const h=health?.official_ingestion;
   set("health-ingestion",labels[h?.state]??"未確認");
   set("overview-ingestion",labels[h?.state]??"取得診断未確認");

@@ -1,7 +1,7 @@
 """Pre-draw one-number advice. A local ledger entry alone is never a release."""
 from __future__ import annotations
 
-from datetime import datetime, time
+from datetime import datetime
 from pathlib import Path
 
 from .automatic_learning import (
@@ -12,13 +12,13 @@ from .automatic_learning import (
 from .draw_schedule import DEADLINE_CLOCK, target_for_date
 from .ledger import AUTO_PREFIX, ISSUED_FILE, issue, read_issued
 from .publication_witness import _find_introduction_commit, publication_receipt
-from .sources import JST, aware_time, reconcile
+from .preflight import OPEN, checks
+from .sources import JST, aware_time
 from .store import append, load
 
 RECEIPTS = Path("data/issued_publication_witnesses.jsonl")
 LEDGER = Path("data") / ISSUED_FILE
 RECEIPT_VERSION = "numbers4-issued-publication-v1"
-OPEN = time(16)
 
 
 def _clock(now: datetime | None) -> datetime:
@@ -104,6 +104,9 @@ def issuance_status(root: Path, now: datetime | None = None) -> dict:
     rows, _, receipts = _evidence(root)
     result = {"draw_date": day, "target_round": target["round"] if target else None,
               "publication_verified": False, "actual_purchase": False}
+    prior = _verified(root)
+    check = checks(root, now, result["target_round"], prior)
+    result["preflight"] = check
     if target is None:
         return {**result, "status": "outside_window" if now.weekday() >= 5 else "no_reviewed_schedule"}
     rnd = target["round"]
@@ -128,12 +131,13 @@ def issuance_status(root: Path, now: datetime | None = None) -> dict:
         return {**result, "status": "outside_window"}
     if aware_time(target["reviewed_at_jst"]) > now:
         return {**result, "status": "review_not_yet_effective"}
-    if any(r >= rnd for r in reconcile(root)):
+    if check["outcome"] == "invalid_evidence":
+        return {**result, "status": "integrity_blocked", "reason": "invalid_observation_evidence"}
+    if check["outcome"] == "observed":
         return {**result, "status": "outcome_already_observed"}
-    prior = _verified(root)
-    if not prior or prior[-1]["round"] != rnd - 1:
+    if check["previous"] == "missing":
         return {**result, "status": "missing_previous_verified_draw", "required_round": rnd - 1}
-    if any(r["draw_date"] >= day or aware_time(r["verified_at_jst"]) > now for r in prior):
+    if check["previous"] != "verified":
         raise ValueError("training evidence unavailable at issuance")
     blocker = assess(root)["integrity_blocker"]
     if blocker:
@@ -149,6 +153,8 @@ def recover_advice(root: Path, *, now: datetime | None = None) -> dict:
         return state
     rnd = state["target_round"]
     frozen = scheduled_shadow(root, stamp)
+    if "forecast_sha256" not in frozen:
+        raise ValueError("shadow forecast could not be frozen")
     shadow = load(root / FORECAST_PATH)[-1]
     prior = _verified(root)
     recommendation = recommend_champion(root, rnd)
