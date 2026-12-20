@@ -17,6 +17,7 @@ from . import adaptive, adaptive_replay, consensus, expanding, ranking, rank_tra
 from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
 from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
 from .rules import four_digits, grade_number
+from .preflight import latest_observed_round
 from .sources import JST, automatic_verified_rows, reconcile
 from .store import append, canonical, digest, file_hash, load
 from .draw_schedule import (DEADLINE_CLOCK, entry_hash, require_target,
@@ -157,6 +158,8 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
                     "forecast_sha256": last["event_sha256"]}
         if target_round != last["round"] + 1:
             raise ValueError("shadow forecast sequence has a missing round")
+    if (latest_observed_round(root, stamp) or 0) >= target_round:
+        return {"status": "outcome_already_observed", "draw_date": draw_date, "round": target_round}
     champion = read_champion(root)["champion"]
     if champion != "uniform":
         review = assess(root)

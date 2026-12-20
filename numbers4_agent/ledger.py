@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 
 from .rules import validate_play, PlayType
-from .sources import JST, iso_date, aware_time, corroborated_draws
+from .sources import JST, iso_date, aware_time
+from .preflight import latest_observed_round
 from .store import append, load, file_hash
 
 ISSUED_FILE = "issued_forecasts.jsonl"
@@ -91,9 +92,8 @@ def issue(root: Path, *, target_round: int, draw_date: str,
     existing = read_issued(root)
     if any(r["target_round"] == target_round for r in existing):
         raise ValueError("forecast already published for target round")
-    draws = corroborated_draws(root)
-    if draws and target_round <= max(r["round"] for r in draws):
-        raise ValueError("target must be after latest corroborated draw")
+    if target_round <= (latest_observed_round(root, now) or 0):
+        raise ValueError("target must be after latest observed draw")
     _check_binding(model_version, shadow_event_sha256)
     return append(root / "data" / ISSUED_FILE, {
         "target_round": target_round, "draw_date": draw_date,

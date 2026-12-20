@@ -5,6 +5,34 @@ import {validateRanks} from "./ranking.mjs?v=20261220-consensus";
 export const VERSION="numbers4-dashboard-v1";
 const safeDigits=n=>typeof n==="string"&&/^[0-9]{4}$/.test(n);
 const safeTime=t=>typeof t==="string"&&!Number.isNaN(Date.parse(t))&&/[+-]\d\d:\d\d$/.test(t);
+
+function validatePreflight(s,a){
+  const c=a.preflight;
+  if(c===undefined)return; // Older snapshots do not assert these checks.
+  const h=s.operational_health, target=a.target_round, last=c?.latest_verified_round;
+  const jst=new Date(Date.parse(s.generated_at_jst)+9*3600000);
+  const hour=jst.getUTCHours();
+  const window=[0,6].includes(jst.getUTCDay())?"weekend":hour<16?"before":hour>=18?"closed":"open";
+  const round=x=>x===null||Number.isSafeInteger(x)&&x>0;
+  const seen=c?.latest_observed_round;
+  const known=Math.max(last??0,h.official_ingestion?.latest_observed_round??0,
+    s.latest_consistent_draw?.round??0,s.latest_unverified_draw?.round??0,s.historical_archive?.last_round??0);
+  const prior=target===null?null:target-1;
+  const outcome=target===null?"no_target":seen>=target?"observed":"not_seen";
+  if(!c||c.window!==window||c.required_round!==prior||!round(last)||!round(seen)||
+      (last===null)!==(h.training?.verified_draws===0)||
+      (c.outcome==="invalid_evidence"?seen!==null:c.outcome!==outcome||(seen??0)<known)||
+      (prior===null?c.previous!=="no_target":
+        !["missing","verified","unavailable"].includes(c.previous)||
+        (last<prior&&c.previous!=="missing")||(last===prior&&c.previous==="missing"))||
+      (a.status==="ready_to_issue"&&(window!=="open"||c.previous!=="verified"||
+        c.outcome!=="not_seen"||last!==prior||h.schedule?.state!=="reviewed_target"||
+        h.training?.state!=="verified_history_available"))||
+      (a.status==="outcome_already_observed"&&c.outcome!=="observed")||
+      (a.status==="missing_previous_verified_draw"&&(c.previous!=="missing"||a.required_round!==prior))){
+    throw new Error("発行前の確認と対象回・照合記録が一致しません");
+  }
+}
 export function normalizeStatus(s){
   if(!s||s.version!==VERSION||s.product!=="Numbers4"||
       s.official_auto_fetch_enabled!==true||s.prediction_skill_confirmed!==false||
@@ -518,6 +546,7 @@ export function normalizeStatus(s){
           (pending&&s.published_forecast?.target_round===a.target_round)){
         throw new Error("自動発行の状態と台帳・公開証拠が一致しません");
       }
+      validatePreflight(s,a);
     }
     if(h?.version!=="numbers4-operational-health-v1"||h.actual_purchase!==false||h.promotion_authorized_by_monitor!==false||h.max_ingestion_age_hours!==96||
        !state(i,["not_checked","invalid_evidence","stale","publisher_disagreement","access_denied","no_matches","matched","latest_unmatched"])||

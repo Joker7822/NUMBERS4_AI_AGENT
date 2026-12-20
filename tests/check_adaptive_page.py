@@ -87,6 +87,22 @@ def check(status_file, screenshots=None):
                     page.screenshot(path=screenshots / f"{name}-{width}.png", full_page=name=="overview")
 
             check_view("overview")
+            health = data["operational_health"]
+            preflight = health["issuance"]["preflight"]
+            panel = page.locator("#issuance-checks")
+            assert panel.is_visible() and not panel.evaluate("el=>el.open")
+            panel.locator("summary").click()
+            assert page.locator("#checks-feed").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if "mizuhobank" in health["official_ingestion"]["denied_publishers"] and health["official_ingestion"]["state"] == "access_denied":
+                assert "みずほ銀行" in page.locator("#checks-feed").inner_text()
+            if preflight["required_round"] is None:
+                assert page.locator("#checks-previous").inner_text() == "対象回未確定"
+            else:
+                assert f"{preflight['required_round']:,}" in page.locator("#checks-previous").inner_text()
+            if screenshots and width in (360, 1280):
+                panel.screenshot(path=screenshots / f"issuance-{width}.png")
+            panel.locator("summary").click()
             check_week(page, data)
             if data["latest_research_forecast"] and not page.locator("#candidate-source").is_hidden():
                 assert page.locator(".straight-pick strong").inner_text() == data["latest_research_forecast"]["number"]
