@@ -5,6 +5,7 @@ from bisect import bisect_left
 from collections import deque
 import csv
 from pathlib import Path
+from typing import NamedTuple
 
 from .adaptive import MODELS, PROTOCOL_HASH as ADAPTIVE_HASH, Stream, WINDOW
 from .online_learning import uniform_rng
@@ -33,6 +34,27 @@ SAFETY = {"production_promotion_authorized": False, "prediction_skill_confirmed"
           "actual_purchase": False, "tickets_per_model": 1}
 
 
+# Version this experiment separately: v1 scores and the historical prefix are immutable.
+TRACKED = (*METHODS, "challenger")
+TOP_PROTOCOL = {
+    "version": "numbers4-straight-top-v1", "base_sha256": PROTOCOL_HASH,
+    "cutoffs": CUTOFFS, "window": WINDOW, "windows": 2,
+    "points": "one_per_satisfied_cutoff",
+    "eligible": "rank_mean_below_null_and_points_above_null_and_incumbent_in_each_window",
+    "tie_break": "max_min_points_then_total_points_then_min_worst_rank_sum_then_total_then_model_order",
+    "fallback": "selector",
+}
+TOP_HASH = digest(canonical(TOP_PROTOCOL))
+
+
+def _tables(model):
+    tables = []
+    for layer in model.layers:
+        rows = [[round(x * SCALE) for x in row] for row in layer]
+        tables.append(rows * 10 if len(rows) == 1 else rows)
+    return tables
+
+
 def _mass(layers, n):
     a, b, c, d = n // 1000, (n // 100) % 10, (n // 10) % 10, n % 10
     first, second, third, fourth = layers
@@ -50,10 +72,7 @@ def rank_number(model, actual):
     pick = int(four_digits(model.number))
     if pick == outcome:
         return 1
-    tables = []
-    for layer in model.layers:
-        rows = [[round(x * SCALE) for x in row] for row in layer]
-        tables.append(rows * 10 if len(rows) == 1 else rows)
+    tables = _tables(model)
     target = _mass(tables, outcome)
     first, second, third, fourth = tables
     prefix, suffix = divmod(outcome, 100)
@@ -87,24 +106,76 @@ def winning_ranks(forecast, actual):
     return ranks
 
 
+def full_orders(forecast, selector):
+    """Materialize the exact ordering for one target, without its outcome."""
+    target = forecast.target_round
+    reference = forecast.models["uniform"]
+    orders = {"uniform": uniform_rng(target).sample(range(OUTCOMES), OUTCOMES)}
+    if orders["uniform"][0] != int(reference.number):
+        raise ValueError("inconsistent uniform reference")
+    for name in MODELS[1:]:
+        model = forecast.models[name]
+        if model is reference:
+            orders[name] = orders["uniform"]
+            continue
+        tables = _tables(model)
+        # Python's stable sort preserves increasing numeric order on tied masses.
+        order = sorted(range(OUTCOMES), key=lambda n: _mass(tables, n), reverse=True)
+        first = int(four_digits(model.number))
+        order.remove(first)
+        orders[name] = [first, *order]
+    orders["selector"] = orders[selector.choice()[0]]
+    orders["challenger"] = orders[selector.top_choice()[0]]
+    return orders
+
+
+def write_order(rows, target, output):
+    """Include 0000 and leading zeros. Never read an outcome at or after target."""
+    if type(target) is not int or not 2 <= target <= len(rows) + 1:
+        raise ValueError("target must follow an available historical prefix")
+    prior = rows[:target-1]
+    if any(row["round"] != i for i, row in enumerate(prior, 1)):
+        raise ValueError("historical order needs every preceding result from draw 1")
+    stream = Stream()
+    selector = advance(stream, Selector(), prior)
+    orders = full_orders(stream.predict(target), selector)
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(["target_round", "data_cutoff_round", "rank", *TRACKED, "scope"])
+    for i in range(OUTCOMES):
+        writer.writerow([target, target-1, i+1, *(f"{orders[k][i]:04}" for k in TRACKED),
+                         "secondary_replay_only_not_issued"])
+
+
+def points(rank):
+    # Nested thresholds: a first place earns 5 points, not five winning tickets.
+    return len(CUTOFFS) - bisect_left(CUTOFFS, rank)
+
+
 class Selector:
     """Only results through the last observed round can influence the next pick."""
 
     def __init__(self):
         self.windows = [deque(), deque()]
         self.totals = [dict.fromkeys(MODELS[1:], 0) for _ in self.windows]
+        self.top_points = [dict.fromkeys(MODELS, 0) for _ in self.windows]
 
     def update(self, ranks):
-        row = {name: ranks[name] for name in MODELS[1:]}
-        for window, sums in zip(self.windows, self.totals):
+        row = {name: ranks[name] for name in MODELS}
+        if any(type(r) is not int or not 1 <= r <= OUTCOMES for r in row.values()):
+            raise ValueError("rank outside the 10000 outcomes")
+        for window, sums, scores in zip(self.windows, self.totals, self.top_points):
             for name, rank in row.items():
-                sums[name] += rank
+                scores[name] += points(rank)
+                if name != "uniform":
+                    sums[name] += rank
             window.append(row)
             if len(window) <= WINDOW:
                 return
             row = window.popleft()
             for name, rank in row.items():
-                sums[name] -= rank
+                scores[name] -= points(rank)
+                if name != "uniform":
+                    sums[name] -= rank
 
     def choice(self):
         if len(self.windows[1]) < WINDOW:
@@ -118,10 +189,25 @@ class Selector:
             return "uniform", "no_eligible_model"
         return min(candidates)[-1], "two_windows"
 
-    def record(self, adaptive_record):
+    def top_choice(self):
+        """Only switch away from v1 if both completed windows independently pass."""
+        incumbent, why = self.choice()
+        if why == "warmup":
+            return incumbent, "warmup"
+        candidates = []
+        for i, name in enumerate(MODELS[1:]):
+            sums = [s[name] for s in self.totals]
+            scores = [s[name] for s in self.top_points]
+            if (max(sums) < EXPECTED * WINDOW and
+                    min(scores) * OUTCOMES > sum(CUTOFFS) * WINDOW and
+                    all(s[name] > s[incumbent] for s in self.top_points)):
+                candidates.append((-min(scores), -sum(scores), max(sums), sum(sums), i, name))
+        return (min(candidates)[-1], "top_in_both") if candidates else (incumbent, "retain")
+
+    def record(self, adaptive_record, *, legacy=False):
         name, reason = self.choice()
         target = adaptive_record["target_round"]
-        return {
+        record = {
             "version": VERSION, "protocol_sha256": PROTOCOL_HASH, **SAFETY,
             "target_round": target, "data_cutoff_round": target-1,
             "selected_model": name, "number": adaptive_record["numbers"][name], "reason": reason,
@@ -129,6 +215,14 @@ class Selector:
             "recent_then_older_rank_sums": [s.copy() for s in self.totals],
             "adaptive_record_sha256": digest(canonical(adaptive_record)),
         }
+        if not legacy:
+            challenger, decision = self.top_choice()
+            record["top_choice"] = {
+                "protocol_sha256": TOP_HASH, **SAFETY, "selected_model": challenger,
+                "number": adaptive_record["numbers"][challenger], "reason": decision,
+                "recent_then_older_points": [p.copy() for p in self.top_points],
+            }
+        return record
 
 
 def advance(stream, selector, prior):
@@ -210,6 +304,16 @@ def historical_prefix(root: Path, rows):
     return list(csv.DictReader(data.decode("ascii").splitlines()))
 
 
+class RankRow(NamedTuple):
+    rnd: int
+    day: str
+    actual: str
+    baseline: str
+    challenger: str
+    changed_ticket: bool
+    positions: dict[str, int]
+
+
 class Replay:
     """Share the adaptive replay's forecast objects without changing its state."""
 
@@ -219,11 +323,18 @@ class Replay:
         self.all, self.early, self.late = Metrics(), Metrics(), Metrics()
         self.blocks = []
         self.matches = []
+        self.history = []
+        self.cumulative = dict.fromkeys(TRACKED, 0)
+        self.rolling = dict.fromkeys(TRACKED, 0)
         self.writer = csv.writer(csv_file, lineterminator="\n") if csv_file is not None else None
         if self.writer:
             self.writer.writerow(["round", "draw_date", "data_cutoff_round", "actual",
                                   "selected_model", "selected_number", "reason",
-                                  *(name+"_rank" for name in METHODS), "scope"])
+                                  *(name+"_rank" for name in METHODS), "scope",
+                                  "challenger_model", "challenger_number", "challenger_reason",
+                                  "challenger_rank", "changed_ticket",
+                                  *(k+"_mean_to_date" for k in TRACKED),
+                                  *(k+"_mean_last100" for k in TRACKED)])
 
     def score(self, forecast, day, actual):
         rnd = forecast.target_round
@@ -231,6 +342,8 @@ class Replay:
             raise ValueError("rank replay must start at draw 2 and be consecutive")
         choice, reason = self.selector.choice()
         selected = forecast.models[choice].number
+        other, decision = self.selector.top_choice()
+        ticket = forecast.models[other].number
         if self.all.n < len(self.prefix):
             row = self.prefix[self.all.n]
             if (int(row["round"]), row["actual"], row["selected_model"], row["selected_number"]) != (
@@ -248,10 +361,20 @@ class Replay:
                                  "selected_model": choice, "reason": reason})
         for part in (self.all, self.early if rnd <= SPLIT else self.late, self.blocks[-1]):
             part.add(rnd, choice, ranks)
+        positions = {**ranks, "selector": ranks[choice], "challenger": ranks[other]}
+        self.history.append(RankRow(rnd, day, actual, choice, other, selected != ticket, positions))
         if self.writer:
+            for name, position in positions.items():
+                self.cumulative[name] += position
+                self.rolling[name] += position
+                if self.all.n > 100:
+                    self.rolling[name] -= self.history[-101].positions[name]
             self.writer.writerow([rnd, day, rnd-1, actual, choice, selected, reason,
                                   *(ranks[name] for name in MODELS), ranks[choice],
-                                  "secondary_replay_only_not_issued"])
+                                  "secondary_replay_only_not_issued", other, ticket, decision,
+                                  ranks[other], int(selected != ticket),
+                                  *(round(self.cumulative[k]/self.all.n, 6) for k in TRACKED),
+                                  *(self.rolling[k]/100 if self.all.n >= 100 else "" for k in TRACKED)])
         self.selector.update(ranks)
 
     def report(self, adaptive_record, archive_hash, day):

@@ -16,7 +16,8 @@ from .official_fetch import PublisherAccessDenied, sync
 from .draw_schedule import register_review
 from .operational_health import compact_ingestion, INGESTION_PATH
 from .proof import run as research_proof, save_report
-from .historical_archive import archive_summary
+from .historical_archive import archive_summary, load_archive
+from .ranking import write_order
 from .online_learning import write_replay
 from .box_strategy import audit as audit_box
 from .return_audit import audit as audit_returns
@@ -97,6 +98,8 @@ def parser() -> argparse.ArgumentParser:
     adaptive.add_argument("--csv", action="store_true", help="emit one research row per draw to stdout")
     ranks = sub.add_parser("benchmark-ranks", help="audit ranks over 0000-9999 and a past-only selector")
     ranks.add_argument("--csv", action="store_true", help="emit one row of ranks per historical draw")
+    order = sub.add_parser("rank-order", help="write all 10000 research numbers by rank as CSV")
+    order.add_argument("--target-round", type=int, help="historical draw or next draw (default)")
     challenger = sub.add_parser("benchmark-straight",
                                help="research-only rolling STRAIGHT models against a uniform reference")
     challenger.add_argument("--split-round", type=int, default=5000,
@@ -210,6 +213,11 @@ def main(argv: list[str] | None = None) -> int:
             result = run(root, csv_file=sys.stdout if args.csv else None)
             if args.csv:
                 return 0
+        elif args.command == "rank-order":
+            rows, _ = load_archive(root)
+            target = len(rows)+1 if args.target_round is None else args.target_round
+            write_order(rows, target, sys.stdout)
+            return 0
         elif args.command == "benchmark-straight":
             result = write_straight_benchmark(root, output=args.output,
                                               split_round=args.split_round)

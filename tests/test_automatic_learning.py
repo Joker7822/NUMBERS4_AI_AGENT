@@ -280,6 +280,34 @@ class AutomaticLearningTests(unittest.TestCase):
                 self.assertTrue(report["integrity_blocker"].startswith("rank_research_"))
         self.assertFalse((self.root/"data/issued_forecasts.jsonl").exists())
 
+    def test_top_choice_must_be_frozen_witnessed_and_identical_without_backfill(self):
+        self.prepare()
+        scheduled_shadow(self.root, self.now)
+        frozen = load(self.root/FORECAST_PATH)[0]
+        rank = frozen["rank_research"]
+        official(self.root, rank["number"], 7105, DAY)
+        self.assertIsNone(assess(self.root)["rank_research"]["top_comparison"]["period"])
+        witness(self.root, frozen)
+        period = assess(self.root)["rank_research"]["top_comparison"]["period"]
+        self.assertEqual(period["models"]["challenger"]["hits"]["1"], 1)
+        for change in ("number", "recent_then_older_points", "legacy"):
+            for path in (FORECAST_PATH, WITNESS_PATH):
+                (self.root/path).unlink()
+            row = json.loads(json.dumps(frozen))
+            del row["previous_sha256"], row["event_sha256"]
+            r = row["rank_research"]
+            if change == "legacy":
+                del r["top_choice"]
+            elif change == "number":
+                r["top_choice"]["number"] = f"{(int(rank['number'])+1)%10000:04}"
+            else:
+                r["top_choice"][change][0]["gap"] += 1
+            witness(self.root, append(self.root/FORECAST_PATH, row))
+            result = assess(self.root)
+            self.assertEqual(result["rank_research"]["evaluated_draws"], int(change == "legacy"))
+            self.assertIsNone(result["rank_research"]["top_comparison"]["period"])
+            self.assertEqual(result["integrity_blocker"] is None, change == "legacy")
+
     def test_multi_day_adaptive_replay_uses_each_verified_prefix_once(self):
         from numbers4_agent.draw_schedule import register_review
         self.prepare()
