@@ -297,7 +297,7 @@ class AutomaticLearningTests(unittest.TestCase):
             del row["previous_sha256"], row["event_sha256"]
             r = row["rank_research"]
             if change == "legacy":
-                del r["top_choice"]
+                del r["top_choice"], r["consensus"]
             elif change == "number":
                 r["top_choice"]["number"] = f"{(int(rank['number'])+1)%10000:04}"
             else:
@@ -307,6 +307,38 @@ class AutomaticLearningTests(unittest.TestCase):
             self.assertEqual(result["rank_research"]["evaluated_draws"], int(change == "legacy"))
             self.assertIsNone(result["rank_research"]["top_comparison"]["period"])
             self.assertEqual(result["integrity_blocker"] is None, change == "legacy")
+
+    def test_consensus_uses_witnessed_same_draw_pairs_and_rejects_modified_heads(self):
+        self.prepare()
+        scheduled_shadow(self.root, self.now)
+        frozen = load(self.root/FORECAST_PATH)[0]
+        selection = frozen["rank_research"]["consensus"]
+        self.assertEqual(selection["data_cutoff_round"], 7104)
+        official(self.root, selection["number"], 7105, DAY)
+        def period():
+            return assess(self.root)["rank_research"]["consensus"]["period"]
+        self.assertIsNone(period())
+        witness(self.root, frozen)
+        self.assertEqual(period()["hits"]["1"], 1)
+        self.assertEqual(period()["evaluated_draws"], 1)
+        for mode in ("adaptive", "number", "legacy"):
+            for path in (FORECAST_PATH, WITNESS_PATH):
+                (self.root/path).unlink()
+            row = json.loads(json.dumps(frozen))
+            del row["previous_sha256"], row["event_sha256"]
+            choice = row["rank_research"]["consensus"]
+            if mode == "legacy":
+                del row["rank_research"]["consensus"]
+            elif mode == "adaptive":
+                choice["adaptive"][-1] = choice["adaptive"][0]
+            else:
+                choice["number"] = f"{(int(selection['number'])+1)%10000:04}"
+            witness(self.root, append(self.root/FORECAST_PATH, row))
+            self.assertIsNone(period())
+            result = assess(self.root)
+            self.assertEqual(result["integrity_blocker"] is None, mode == "legacy")
+            self.assertEqual(result["rank_research"]["evaluated_draws"], int(mode=="legacy"))
+        self.assertFalse((self.root/"data/issued_forecasts.jsonl").exists())
 
     def test_multi_day_adaptive_replay_uses_each_verified_prefix_once(self):
         from numbers4_agent.draw_schedule import register_review

@@ -4,9 +4,11 @@ from __future__ import annotations
 from bisect import bisect_left
 from collections import deque
 import csv
+from heapq import heapify, heappop, heappush
 from pathlib import Path
 from typing import NamedTuple
 
+from . import consensus
 from .adaptive import MODELS, PROTOCOL_HASH as ADAPTIVE_HASH, Stream, WINDOW
 from .online_learning import uniform_rng
 from .rules import four_digits, OUTCOMES
@@ -106,6 +108,35 @@ def winning_ranks(forecast, actual):
     return ranks
 
 
+def top_numbers(model):
+    """Exact v1 top 100 via a heap of 100 prefix-specific sorted suffix lists."""
+    first, second, third, fourth = _tables(model)
+    tails = [sorted((-p*q, 10*c+d) for c, p in enumerate(row)
+                    for d, q in enumerate(fourth[c])) for row in third]
+    weights = [p*q for a, p in enumerate(first[0]) for q in second[a]]
+
+    def item(prefix, offset):
+        mass, suffix = tails[prefix % 10][offset]
+        return weights[prefix]*mass, 100*prefix + suffix, offset
+
+    queue = [item(prefix, 0) for prefix in range(100)]
+    heapify(queue)
+    first_pick = int(four_digits(model.number))
+    head = [first_pick]
+    while len(head) < consensus.SIZE:
+        _, number, offset = heappop(queue)
+        if number != first_pick:
+            head.append(number)
+        if offset+1 < 100:
+            heappush(queue, item(number//100, offset+1))
+    return head
+
+
+def consensus_head(forecast):
+    return consensus.rerank(top_numbers(forecast.models["adaptive"]),
+                            top_numbers(forecast.models["adjacent"]))
+
+
 def full_orders(forecast, selector):
     """Materialize the exact ordering for one target, without its outcome."""
     target = forecast.target_round
@@ -126,6 +157,9 @@ def full_orders(forecast, selector):
         orders[name] = [first, *order]
     orders["selector"] = orders[selector.choice()[0]]
     orders["challenger"] = orders[selector.top_choice()[0]]
+    size = consensus.SIZE
+    top = consensus.rerank(orders["adaptive"][:size], orders["adjacent"][:size])
+    orders["consensus"] = [*top.ordered, *orders["adaptive"][size:]]
     return orders
 
 
@@ -140,9 +174,10 @@ def write_order(rows, target, output):
     selector = advance(stream, Selector(), prior)
     orders = full_orders(stream.predict(target), selector)
     writer = csv.writer(output, lineterminator="\n")
-    writer.writerow(["target_round", "data_cutoff_round", "rank", *TRACKED, "scope"])
+    columns = (*TRACKED, "consensus")
+    writer.writerow(["target_round", "data_cutoff_round", "rank", *columns, "scope"])
     for i in range(OUTCOMES):
-        writer.writerow([target, target-1, i+1, *(f"{orders[k][i]:04}" for k in TRACKED),
+        writer.writerow([target, target-1, i+1, *(f"{orders[k][i]:04}" for k in columns),
                          "secondary_replay_only_not_issued"])
 
 
@@ -240,11 +275,15 @@ def advance(stream, selector, prior):
     return selector
 
 
-def frozen_records(prior, target):
+def frozen_records(prior, target, *, with_consensus=False):
     stream = Stream()
     selector = advance(stream, Selector(), prior)
-    adaptive_record = stream.predict(target).record()
-    return adaptive_record, selector.record(adaptive_record)
+    prediction = stream.predict(target)
+    adaptive_record = prediction.record()
+    record = selector.record(adaptive_record)
+    if with_consensus:
+        record["consensus"] = consensus_head(prediction).record(target, PROTOCOL_HASH)
+    return adaptive_record, record
 
 
 class Metrics:
@@ -324,6 +363,8 @@ class Replay:
         self.blocks = []
         self.matches = []
         self.history = []
+        self.consensus_scores = []
+        self.consensus_total = 0
         self.cumulative = dict.fromkeys(TRACKED, 0)
         self.rolling = dict.fromkeys(TRACKED, 0)
         self.writer = csv.writer(csv_file, lineterminator="\n") if csv_file is not None else None
@@ -334,7 +375,10 @@ class Replay:
                                   "challenger_model", "challenger_number", "challenger_reason",
                                   "challenger_rank", "changed_ticket",
                                   *(k+"_mean_to_date" for k in TRACKED),
-                                  *(k+"_mean_last100" for k in TRACKED)])
+                                  *(k+"_mean_last100" for k in TRACKED),
+                                  "consensus_number", "consensus_rank", "consensus_overlap",
+                                  "consensus_adaptive_rank", "consensus_adjacent_top100_rank",
+                                  "consensus_mean_to_date", "consensus_mean_last100"])
 
     def score(self, forecast, day, actual):
         rnd = forecast.target_round
@@ -344,6 +388,7 @@ class Replay:
         selected = forecast.models[choice].number
         other, decision = self.selector.top_choice()
         ticket = forecast.models[other].number
+        head = consensus_head(forecast)
         if self.all.n < len(self.prefix):
             row = self.prefix[self.all.n]
             if (int(row["round"]), row["actual"], row["selected_model"], row["selected_number"]) != (
@@ -362,6 +407,8 @@ class Replay:
         for part in (self.all, self.early if rnd <= SPLIT else self.late, self.blocks[-1]):
             part.add(rnd, choice, ranks)
         positions = {**ranks, "selector": ranks[choice], "challenger": ranks[other]}
+        entry = consensus.score(head, forecast, actual, positions, selected, ticket)
+        self.consensus_scores.append(entry)
         self.history.append(RankRow(rnd, day, actual, choice, other, selected != ticket, positions))
         if self.writer:
             for name, position in positions.items():
@@ -369,12 +416,18 @@ class Replay:
                 self.rolling[name] += position
                 if self.all.n > 100:
                     self.rolling[name] -= self.history[-101].positions[name]
+            self.consensus_total += entry.rank
+            last100 = self.consensus_scores[-100:]
             self.writer.writerow([rnd, day, rnd-1, actual, choice, selected, reason,
                                   *(ranks[name] for name in MODELS), ranks[choice],
                                   "secondary_replay_only_not_issued", other, ticket, decision,
                                   ranks[other], int(selected != ticket),
                                   *(round(self.cumulative[k]/self.all.n, 6) for k in TRACKED),
-                                  *(self.rolling[k]/100 if self.all.n >= 100 else "" for k in TRACKED)])
+                                  *(self.rolling[k]/100 if self.all.n >= 100 else "" for k in TRACKED),
+                                  head.number, entry.rank, entry.overlap, head.adaptive.index(head.ordered[0])+1,
+                                  head.adjacent.index(head.ordered[0])+1 if entry.overlap else "",
+                                  round(self.consensus_total/self.all.n, 6),
+                                  sum(r.rank for r in last100)/100 if len(last100) == 100 else ""])
         self.selector.update(ranks)
 
     def report(self, adaptive_record, archive_hash, day):

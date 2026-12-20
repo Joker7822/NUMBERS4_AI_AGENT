@@ -5,6 +5,7 @@ import {adaptiveNames} from "./adaptive.mjs?v=20261220-rank";
 const protocol="448759009f06fe01eefbacb6aca25079bcff540074234bf8b4dd7ca40b782c2c";
 const base=Object.keys(adaptiveNames);
 export const names={...adaptiveNames,selector:"従来の1口",challenger:"新方式の1口"};
+const title=key=>key==="consensus"?"再順位付け":names[key];
 const methods=Object.keys(names), cutoffs=[1,5,10,50,100];
 const check=v=>{if(!v)throw new Error("順位推移または1口比較の整合性を確認できません");};
 const count=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
@@ -184,7 +185,7 @@ function drawTrend(rows,key) {
     if(content!==undefined)n.textContent=content;
     graph.append(n);
   };
-  graph.setAttribute("aria-label",names[key]+"の100回移動平均。第"+points[0].round+"回の"+
+  graph.setAttribute("aria-label",title(key)+"の100回移動平均。第"+points[0].round+"回の"+
     fmt(points[0].mean,2)+"位から第"+last.round+"回の"+fmt(points.at(-1).mean,2)+"位まで。上ほど高順位。");
   for(const v of [low,high,ref]){
     add("line",{x1:46,x2:311,y1:y(v),y2:y(v),class:v===ref?"trend-ref":"trend-axis"});
@@ -199,7 +200,7 @@ function drawTrend(rows,key) {
 
 export function renderTracking(t,period,key) {
   const profile=t.profiles[key], score=period.models[key];
-  label("rank-model-period",names[key]+"　"+period.first_date+"〜"+period.last_date);
+  label("rank-model-period",title(key)+"　"+period.first_date+"〜"+period.last_date);
   const rows=el("rank-cutoffs");
   rows.replaceChildren();
   for(const k of cutoffs){

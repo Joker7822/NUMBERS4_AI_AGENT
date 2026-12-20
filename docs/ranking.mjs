@@ -1,4 +1,5 @@
-import {names as tracked, validateTracking, verifyLive, renderTracking} from "./rank-tracking.mjs?v=20261220-track";
+import {extendTracking,validateConsensus,validateProspective} from "./consensus.mjs?v=20261220-consensus";
+import {names as tracked, validateTracking, verifyLive, renderTracking} from "./rank-tracking.mjs?v=20261220-consensus";
 import {candidateWindow} from "./overview.mjs?v=20261220-week";
 import {adaptiveNames} from "./adaptive.mjs?v=20261220-rank";
 
@@ -77,6 +78,7 @@ export function validateRanks(s) {
     for(const key of models)check(live.models[key].hits[1]<=base.models[key].straight_hits);
   }
   verifyLive(live);
+  validateProspective(live);
   const r=s.straight_ranks;
   if(r==null)return;
   const a=s.adaptive_straight, last=r.last_round;
@@ -103,6 +105,7 @@ export function validateRanks(s) {
   validateTotal(r.all,r.late?[r.early,r.late]:[r.early]);
   validateChoice(r.next,a,last);
   validateTracking(r,a);
+  validateConsensus(r,a);
 }
 
 export function renderRanks(data) {
@@ -117,6 +120,10 @@ export function renderRanks(data) {
   if(!data.auto_learning?.integrity_blocker&&paired)
     text("rank-live",el("rank-live").textContent+"。新旧とも事前記録のある"+fmt(paired.evaluated_draws)+
       "回の完全一致は従来 "+paired.models.selector.hits[1]+"回、新方式 "+paired.models.challenger.hits[1]+"回");
+  const witnessed=live?.consensus?.period;
+  if(!data.auto_learning?.integrity_blocker&&witnessed)
+    text("rank-live",el("rank-live").textContent+"。再順位付けは事前照合済み"+fmt(witnessed.evaluated_draws)+
+      "回中 "+fmt(witnessed.hits[1])+"回的中");
   const period=el("rank-period"), cutoff=el("rank-k"), body=el("rank-rows"),model=el("rank-model");
   const previous=period.value;
   period.onchange=cutoff.onchange=model.onchange=null;
@@ -124,7 +131,8 @@ export function renderRanks(data) {
   body.replaceChildren();
   el("rank-panel").hidden=!r;
   if(!r)return;
-  const next=r.next, t=r.tracking, active=t?tracked:labels;
+  const next=r.next, t=extendTracking(r), c=r.consensus;
+  const active=c?{...tracked,consensus:"再順位付け"}:t?tracked:labels;
   const observed=candidateWindow({...data,latest_research_forecast:next}).hold;
   text("rank-label",observed?"対象回を確認中":"第"+fmt(next.target_round)+"回・従来の研究1口");
   text("rank-pick",observed?"表示保留":labels[next.selected_model]+"　"+next.number);
@@ -133,13 +141,27 @@ export function renderRanks(data) {
     "直近250回とその前250回で、理論平均より良い方式のうち、悪い方の区間の平均順位が最も良い方式を選択しました。"));
   el("rank-challenger").hidden=!t||Boolean(observed);
   el("rank-analysis").hidden=!t;
+  el("consensus-pick").hidden=!c||Boolean(observed);
+  el("consensus-paired").hidden=!c;
+  if(c&&!observed){
+    const pick=c.next;
+    text("consensus-number",pick.number+"（未発行）");
+    text("consensus-reason",pick.overlap?
+      "動的合成と隣接桁の上位100件に共通する"+fmt(pick.overlap)+"件から、両方式のうち低い方の順位が最も良い番号を選択。動的合成で"+
+      fmt(pick.adaptive.indexOf(pick.number)+1)+"位、隣接桁で"+fmt(pick.adjacent.indexOf(pick.number)+1)+"位です。":
+      "共通する上位100件がないため、動的合成の1位を維持します。");
+  }else{
+    text("consensus-number","");text("consensus-reason","");
+  }
   if(t){
     const other=next.top_choice;
     const why=other.reason==="top_in_both"?"両区間で上位の得点が高い方式に変更":
       other.reason==="warmup"?"準備中のため従来と同じ":"切替条件を満たさず従来を維持";
     text("rank-alternative",observed?"表示保留":labels[other.selected_model]+"　"+other.number+"（"+why+"）");
-    if(!model.options.length)for(const [key,name] of Object.entries(tracked))model.add(new Option(name,key));
-    if(!model.dataset.initialized){model.value="selector";model.dataset.initialized="1";}
+    const prev=model.value;
+    model.replaceChildren();
+    for(const [key,name] of Object.entries(active))model.add(new Option(name,key));
+    model.value=Object.hasOwn(active,prev)?prev:"selector";
   }
   const choices=new Map();
   const option=(id,title,p)=>{
@@ -162,7 +184,7 @@ export function renderRanks(data) {
     for(const [name,title] of Object.entries(active)){
       const row=document.createElement("tr"), h=document.createElement("th"), m=p.models[name];
       h.scope="row";h.textContent=title;row.append(h);
-      if(name==="selector"||name==="challenger")row.className="rank-"+name;
+      if(name==="selector"||name==="challenger"||name==="consensus")row.className="rank-"+name;
       for(const value of [fmt(m.mean_rank,2),fmt(m.hits[k])+"回",fmt(100*m.hits[k]/n,4)+"%"]){
         const cell=document.createElement("td");cell.textContent=value;row.append(cell);
       }
@@ -176,10 +198,16 @@ export function renderRanks(data) {
     }else{
       text("rank-breakdown","一様基準を直接採用 "+fmt(p.choices.uniform)+"回、そのうち完全一致 "+fmt(p.choice_hits.uniform)+"回。");
     }
+    if(c){
+      const diff=p.models.consensus.paired.selector;
+      text("consensus-paired","従来の1口と再順位付けで番号が異なったのは"+fmt(diff.changed)+
+        "回。完全一致は再順位付けのみ "+fmt(diff.gained)+"回、従来のみ "+fmt(diff.lost)+
+        "回です。再順位付けは動的合成の上位100件の順序だけを変えます。");
+    }
     const tail=p.models.selector.bonferroni_p?.[k], alt=p.models.challenger?.bonferroni_p?.[k];
     text("rank-test",tail===undefined?"区間別の数字は時期による変動を見るための集計です。":
       "一様・独立な抽せんと比較した補正後のp値　従来 "+tail.toPrecision(3)+
-      (t?" ／ 新方式 "+alt.toPrecision(3):"")+"（"+(t?120:105)+"比較、過去データでの参考値）。");
+      (t?" ／ 新方式 "+alt.toPrecision(3):"")+"（"+(t?120:105)+"比較、再順位付けを除く過去の参考値）。");
   };
   period.onchange=cutoff.onchange=update;
   model.onchange=()=>renderTracking(t,choices.get(period.value),model.value);

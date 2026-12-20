@@ -13,12 +13,12 @@ import json
 from math import exp, isfinite, log, prod
 from pathlib import Path
 
-from . import adaptive, adaptive_replay, expanding, ranking, rank_tracking
+from . import adaptive, adaptive_replay, consensus, expanding, ranking, rank_tracking
 from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
 from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
 from .rules import four_digits, grade_number
 from .sources import JST, automatic_verified_rows, reconcile
-from .store import append, canonical, file_hash, load
+from .store import append, canonical, digest, file_hash, load
 from .draw_schedule import (DEADLINE_CLOCK, entry_hash, require_target,
                              target_for_date, validate_forecast_schedule)
 
@@ -164,7 +164,7 @@ def freeze_shadow(root: Path, *, target_round: int, draw_date: str,
             raise ValueError("promoted champion lacks current verified prospective evidence")
     spec_models = _candidate_models(verified, target_round)
     reference = uniform_numbers(target_round)[0]
-    models_record, rank_record = ranking.frozen_records(verified, target_round)
+    models_record, rank_record = ranking.frozen_records(verified, target_round, with_consensus=True)
     record = append(root / FORECAST_PATH, {
         "version": VERSION, "protocol_sha256": PROTOCOL_HASH,
         "round": target_round, "draw_date": draw_date,
@@ -457,6 +457,9 @@ def assess(root: Path) -> dict:
         "rank_research": {"scope": "witnessed_verified_ranks_only",
                           "protocol_sha256": ranking.PROTOCOL_HASH, **ranking.SAFETY,
                           **comparison.rank_results.summary(),
+                          "consensus": {**ranking.SAFETY, "scope": "witnessed_verified_ranks_only",
+                                        "protocol_sha256": digest(canonical(consensus.spec(ranking.PROTOCOL_HASH))),
+                                        "period": consensus.summarize(comparison.consensus_scores)},
                           "top_comparison": {"protocol_sha256": ranking.TOP_HASH, **ranking.SAFETY,
                                              "scope": "witnessed_verified_ranks_only",
                                              "period": rank_tracking.summarize(comparison.top_rows)}},

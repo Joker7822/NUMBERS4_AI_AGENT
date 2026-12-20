@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .adaptive import BASES, EXPERTS, MODELS, PROTOCOL, PROTOCOL_HASH, VERSION, Stream
 from .historical_archive import load_archive
-from . import ranking, rank_tracking
+from . import consensus, ranking, rank_tracking
 from .statistics import binomial_right_tail
 from .store import canonical
 
@@ -134,6 +134,9 @@ def evaluate(rows, *, csv_file=None, ranks=None):
                              *(round(prediction.weights[k][name], 12)
                                for k in ("adaptive", "guarded") for name in BASES),
                              "secondary_replay_only_not_issued"])
+    upcoming = stream.predict(len(rows)+1)
+    if ranks is not None:
+        ranks.consensus_next = ranking.consensus_head(upcoming).record(upcoming.target_round, ranking.PROTOCOL_HASH)
     return {
         "version": VERSION, "protocol": PROTOCOL, "protocol_sha256": PROTOCOL_HASH,
         "scope": "secondary_replay_only_not_issued",
@@ -141,7 +144,7 @@ def evaluate(rows, *, csv_file=None, ranks=None):
         "last_round": len(rows), "split_round": SPLIT, "tickets_per_model": 1,
         "all": all_draws.summary(historical=True), "early": early.summary(historical=True),
         "late": late.summary(historical=True) if len(rows) > SPLIT else None,
-        "next": stream.predict(len(rows)+1).record(), "hit_test_family_size": COMPARISONS,
+        "next": upcoming.record(), "hit_test_family_size": COMPARISONS,
         "historical_matches": matches,
         "stability": stability(all_draws, rows),
         "independent_holdout": False, "officially_verified": False,
@@ -169,6 +172,8 @@ def ranked_reports(rows, archive_hash, *, csv_file=None, prefix=()):
             if report[key]["models"][name]["hits"]["1"] != baseline[key]["models"][name]["straight_hits"]:
                 raise ValueError("rank-one results differ from frozen tickets")
     report["tracking"] = rank_tracking.describe(ranks.history)
+    report["consensus"] = consensus.report(ranks.consensus_scores, report["tracking"], ranks.consensus_next,
+                                            ranking.PROTOCOL_HASH)
     return baseline, report
 
 
@@ -187,6 +192,7 @@ class Prospective:
         self.rank_selector = ranking.Selector()
         self.rank_results = ranking.Metrics()
         self.top_rows = []
+        self.consensus_scores = []
         self.integrity_blocker = None
         self.previous = None
 
@@ -205,6 +211,10 @@ class Prospective:
             # Legacy events never receive a synthetic second prediction or grade.
             legacy = isinstance(stored, dict) and "top_choice" not in stored
             choice = self.rank_selector.record(record, legacy=legacy)
+            head = None
+            if not legacy and isinstance(stored, dict) and "consensus" in stored:
+                head = ranking.consensus_head(prediction)
+                choice["consensus"] = head.record(rnd, ranking.PROTOCOL_HASH)
             if canonical(choice) != canonical(forecast["rank_research"]):
                 self.integrity_blocker = "rank_research_changed_after_publication"
                 return False
@@ -218,6 +228,9 @@ class Prospective:
                 self.top_rows.append(ranking.RankRow(rnd, forecast["draw_date"], actual,
                                                      baseline, model, choice["number"] != other["number"],
                                                      positions))
+                if head is not None:
+                    self.consensus_scores.append(consensus.score(
+                        head, prediction, actual, positions, choice["number"], other["number"]))
         previous = self.previous if self.results.last == rnd - 1 else None
         self.results.add(prediction, prediction.grade(actual), previous)
         self.previous = prediction.states
