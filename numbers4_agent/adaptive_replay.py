@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .adaptive import BASES, EXPERTS, MODELS, PROTOCOL, PROTOCOL_HASH, VERSION, Stream
 from .historical_archive import load_archive
-from . import ranking
+from . import ranking, rank_tracking
 from .statistics import binomial_right_tail
 from .store import canonical
 
@@ -168,6 +168,7 @@ def ranked_reports(rows, archive_hash, *, csv_file=None, prefix=()):
         for name in MODELS:
             if report[key]["models"][name]["hits"]["1"] != baseline[key]["models"][name]["straight_hits"]:
                 raise ValueError("rank-one results differ from frozen tickets")
+    report["tracking"] = rank_tracking.describe(ranks.history)
     return baseline, report
 
 
@@ -185,6 +186,7 @@ class Prospective:
         self.results = Results()
         self.rank_selector = ranking.Selector()
         self.rank_results = ranking.Metrics()
+        self.top_rows = []
         self.integrity_blocker = None
         self.previous = None
 
@@ -199,11 +201,23 @@ class Prospective:
             self.integrity_blocker = "adaptive_research_changed_after_publication"
             return False
         if "rank_research" in forecast:
-            choice = self.rank_selector.record(record)
+            stored = forecast["rank_research"]
+            # Legacy events never receive a synthetic second prediction or grade.
+            legacy = isinstance(stored, dict) and "top_choice" not in stored
+            choice = self.rank_selector.record(record, legacy=legacy)
             if canonical(choice) != canonical(forecast["rank_research"]):
                 self.integrity_blocker = "rank_research_changed_after_publication"
                 return False
-            self.rank_results.add(rnd, choice["selected_model"], ranking.winning_ranks(prediction, actual))
+            ranks = ranking.winning_ranks(prediction, actual)
+            baseline = choice["selected_model"]
+            self.rank_results.add(rnd, baseline, ranks)
+            if not legacy:
+                other = choice["top_choice"]
+                model = other["selected_model"]
+                positions = {**ranks, "selector": ranks[baseline], "challenger": ranks[model]}
+                self.top_rows.append(ranking.RankRow(rnd, forecast["draw_date"], actual,
+                                                     baseline, model, choice["number"] != other["number"],
+                                                     positions))
         previous = self.previous if self.results.last == rnd - 1 else None
         self.results.add(prediction, prediction.grade(actual), previous)
         self.previous = prediction.states

@@ -147,7 +147,25 @@ progress {display:block;width:100%;height:8px;accent-color:var(--accent);margin-
 .research-table tbody tr+tr {border-top:1px solid var(--line)}
 .research-table tbody tr:nth-child(even) {background:#162234}
 .rank-table td,.adaptive-table td,.box-comparison-table td,.research-table:not(.stack-table) th:not(:first-child) {text-align:right;white-space:nowrap}
-.rank-table tbody tr:last-child {color:#abf3de;background:#143a36;font-weight:700}
+.rank-table .rank-selector {color:#abf3de;background:#143a36;font-weight:700}
+.rank-table tbody tr.rank-challenger {color:#d9d8ff;background:#272b45;font-weight:700}
+.rank-table tbody .rank-challenger th,#rank-alternative {color:#c8c7ff}
+#rank-analysis {margin:18px 0 12px;border-top:1px solid var(--line)}
+#rank-analysis h3 {margin:16px 0 4px}
+#rank-analysis label {flex-wrap:wrap}
+#rank-model-period {margin-top:8px}
+#rank-moving {color:var(--accent);font-size:17px;font-weight:650}
+#rank-trend {display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:100%;max-width:600px;margin:12px auto}
+#rank-trend text {fill:var(--sub);font-size:10px}
+#rank-trend polyline {fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+#rank-trend circle {fill:var(--accent)}
+#rank-trend .trend-ref {stroke:var(--warn);stroke-dasharray:4 3}
+#rank-trend .trend-axis {stroke:var(--line)}
+#rank-panel .data-row strong {max-width:100%}
+@media(max-width:440px) {
+  #rank-panel .rank-table :is(td,th) {padding:10px 3px;font-size:12px;font-variant-numeric:tabular-nums}
+  #rank-panel .rank-table th:first-child {white-space:normal;max-width:5.2em}
+}
 .historical-hits {display:grid;gap:10px;margin:14px 0;max-height:600px;overflow-y:auto}
 .historical-hit {display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 15px;background:#101927;border:1px solid var(--line);border-radius:10px}
 .hit-round {grid-column:1/-1;font-size:14px;color:var(--sub)}

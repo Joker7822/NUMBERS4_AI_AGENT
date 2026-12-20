@@ -1,3 +1,5 @@
+import {names as tracked, validateTracking, verifyLive, renderTracking} from "./rank-tracking.mjs?v=20261220-track";
+import {candidateWindow} from "./overview.mjs?v=20261220-week";
 import {adaptiveNames} from "./adaptive.mjs?v=20261220-rank";
 
 const labels={...adaptiveNames,selector:"1口選択"};
@@ -74,6 +76,7 @@ export function validateRanks(s) {
       live.first_round===null&&live.last_round===null);
     for(const key of models)check(live.models[key].hits[1]<=base.models[key].straight_hits);
   }
+  verifyLive(live);
   const r=s.straight_ranks;
   if(r==null)return;
   const a=s.adaptive_straight, last=r.last_round;
@@ -99,6 +102,7 @@ export function validateRanks(s) {
   validateTotal(r.all,r.blocks);
   validateTotal(r.all,r.late?[r.early,r.late]:[r.early]);
   validateChoice(r.next,a,last);
+  validateTracking(r,a);
 }
 
 export function renderRanks(data) {
@@ -109,27 +113,45 @@ export function renderRanks(data) {
   text("rank-live",data.auto_learning?.integrity_blocker?"照合保留":live?.evaluated_draws?
     fmt(live.evaluated_draws)+"回中 "+fmt(live.models.selector.hits[1])+"回的中、平均"+fmt(live.models.selector.mean_rank,2)+"位":
     "照合済みの成績なし");
-  const period=el("rank-period"), cutoff=el("rank-k"), body=el("rank-rows");
+  const paired=live?.top_comparison?.period;
+  if(!data.auto_learning?.integrity_blocker&&paired)
+    text("rank-live",el("rank-live").textContent+"。新旧とも事前記録のある"+fmt(paired.evaluated_draws)+
+      "回の完全一致は従来 "+paired.models.selector.hits[1]+"回、新方式 "+paired.models.challenger.hits[1]+"回");
+  const period=el("rank-period"), cutoff=el("rank-k"), body=el("rank-rows"),model=el("rank-model");
   const previous=period.value;
-  period.onchange=cutoff.onchange=null;
+  period.onchange=cutoff.onchange=model.onchange=null;
   period.replaceChildren();
   body.replaceChildren();
   el("rank-panel").hidden=!r;
   if(!r)return;
-  const next=r.next;
-  text("rank-label","第"+fmt(next.target_round)+"回の未発行候補");
-  text("rank-pick",labels[next.selected_model]+"　"+next.number);
-  text("rank-reason",next.reason==="warmup"?"500回分の採点がそろうまで一様基準を使います。":
+  const next=r.next, t=r.tracking, active=t?tracked:labels;
+  const observed=candidateWindow({...data,latest_research_forecast:next}).hold;
+  text("rank-label",observed?"対象回を確認中":"第"+fmt(next.target_round)+"回・従来の研究1口");
+  text("rank-pick",observed?"表示保留":labels[next.selected_model]+"　"+next.number);
+  text("rank-reason",observed||(next.reason==="warmup"?"500回の準備期間は一様基準を使います。":
     next.reason==="no_eligible_model"?"両区間で条件を満たす方式がないため一様基準を使います。":
-    "直近250回とその前250回の両方で平均順位が5,000.5位より良い方式のうち、成績の悪い方の区間でも最も上位だった方式を選びました。");
+    "直近250回とその前250回で、理論平均より良い方式のうち、悪い方の区間の平均順位が最も良い方式を選択しました。"));
+  el("rank-challenger").hidden=!t||Boolean(observed);
+  el("rank-analysis").hidden=!t;
+  if(t){
+    const other=next.top_choice;
+    const why=other.reason==="top_in_both"?"両区間で上位の得点が高い方式に変更":
+      other.reason==="warmup"?"準備中のため従来と同じ":"切替条件を満たさず従来を維持";
+    text("rank-alternative",observed?"表示保留":labels[other.selected_model]+"　"+other.number+"（"+why+"）");
+    if(!model.options.length)for(const [key,name] of Object.entries(tracked))model.add(new Option(name,key));
+    if(!model.dataset.initialized){model.value="selector";model.dataset.initialized="1";}
+  }
   const choices=new Map();
   const option=(id,title,p)=>{
-    choices.set(id,p);
-    const o=document.createElement("option");o.value=id;o.textContent=title;period.append(o);
+    if(!p)return;
+    choices.set(id,t?t.periods[id]:p);
+    period.add(new Option(title,id));
   };
   option("all","全評価期間",r.all);
+  for(const n of [100,250,500])option("last"+n,"直近"+n+"回",t?.periods["last"+n]);
+  option("trained","準備後（第502回以降）",t?.periods.trained);
   option("early","第5,000回まで",r.early);
-  if(r.late)option("late","第5,001回以降",r.late);
+  option("late","第5,001回以降",r.late);
   r.blocks.forEach(p=>option("b"+p.first_round,"第"+fmt(p.first_round)+"〜"+fmt(p.last_round)+"回",p));
   if(choices.has(previous))period.value=previous;
   const update=()=>{
@@ -137,22 +159,29 @@ export function renderRanks(data) {
     text("rank-range","第"+fmt(p.first_round)+"〜"+fmt(p.last_round)+"回の"+fmt(n)+"回分　理論該当率 "+fmt(k/100,2)+"%");
     text("rank-count",k===1?"1位":k+"位以内");
     body.replaceChildren();
-    for(const name of methods){
+    for(const [name,title] of Object.entries(active)){
       const row=document.createElement("tr"), h=document.createElement("th"), m=p.models[name];
-      h.scope="row";h.textContent=labels[name];row.append(h);
-      for(const value of [fmt(m.mean_rank,2),fmt(m.hits[k])+"回",fmt(100*m.hits[k]/n,3)+"%"]){
+      h.scope="row";h.textContent=title;row.append(h);
+      if(name==="selector"||name==="challenger")row.className="rank-"+name;
+      for(const value of [fmt(m.mean_rank,2),fmt(m.hits[k])+"回",fmt(100*m.hits[k]/n,4)+"%"]){
         const cell=document.createElement("td");cell.textContent=value;row.append(cell);
       }
       body.append(row);
     }
-    const f=p.choices.uniform, fh=p.choice_hits.uniform;
-    text("rank-breakdown","1口選択の完全一致　一様基準を直接選んだ"+fmt(f)+"回中"+fmt(fh)+
-      "回、ほかの方式を選んだ"+fmt(n-f)+"回中"+fmt(p.models.selector.hits[1]-fh)+"回。");
-    const tail=p.models.selector.bonferroni_p?.[k];
+    if(t){
+      text("rank-breakdown","モデルの切替 "+fmt(p.changed_model)+"回、実際に番号が変わったのは"+
+        fmt(p.changed_ticket)+"回。"+(k===1?"完全一致":k+"位以内")+"は新方式だけ "+
+        fmt(p.gained[k])+"回、従来だけ "+fmt(p.lost[k])+"回。");
+      renderTracking(t,p,model.value);
+    }else{
+      text("rank-breakdown","一様基準を直接採用 "+fmt(p.choices.uniform)+"回、そのうち完全一致 "+fmt(p.choice_hits.uniform)+"回。");
+    }
+    const tail=p.models.selector.bonferroni_p?.[k], alt=p.models.challenger?.bonferroni_p?.[k];
     text("rank-test",tail===undefined?"区間別の数字は時期による変動を見るための集計です。":
-      "1口選択の該当回数を独立・一様な抽せんと比較した補正後のp値は"+tail.toPrecision(3)+
-      "です。7方式、5つの集計範囲、3期間の計105比較を補正しています。");
+      "一様・独立な抽せんと比較した補正後のp値　従来 "+tail.toPrecision(3)+
+      (t?" ／ 新方式 "+alt.toPrecision(3):"")+"（"+(t?120:105)+"比較、過去データでの参考値）。");
   };
   period.onchange=cutoff.onchange=update;
+  model.onchange=()=>renderTracking(t,choices.get(period.value),model.value);
   update();
 }

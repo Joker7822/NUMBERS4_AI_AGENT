@@ -13,7 +13,7 @@ import json
 from math import exp, isfinite, log, prod
 from pathlib import Path
 
-from . import adaptive, adaptive_replay, expanding, ranking
+from . import adaptive, adaptive_replay, expanding, ranking, rank_tracking
 from .online_learning import best_five, grade_prob, positional_probs, uniform_numbers
 from .box_strategy import VERSION as BOX_VERSION, forecast as box_forecast
 from .rules import four_digits, grade_number
@@ -456,7 +456,10 @@ def assess(root: Path) -> dict:
                               **comparison.results.summary()},
         "rank_research": {"scope": "witnessed_verified_ranks_only",
                           "protocol_sha256": ranking.PROTOCOL_HASH, **ranking.SAFETY,
-                          **comparison.rank_results.summary()},
+                          **comparison.rank_results.summary(),
+                          "top_comparison": {"protocol_sha256": ranking.TOP_HASH, **ranking.SAFETY,
+                                             "scope": "witnessed_verified_ranks_only",
+                                             "period": rank_tracking.summarize(comparison.top_rows)}},
         "eligible_champion": selection,
         "current_champion": read_champion(root)["champion"],
         "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",

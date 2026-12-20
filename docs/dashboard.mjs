@@ -1,6 +1,6 @@
 import {validateBoxStrategy,validateAdditionalResearch} from "./box-strategy.mjs?v=20261219-set";
 import {validateAdaptive} from "./adaptive.mjs?v=20261220-rank";
-import {validateRanks} from "./ranking.mjs?v=20261220-rank";
+import {validateRanks} from "./ranking.mjs?v=20261220-track";
 // Pure validator. Distinguish bank/Rakuten matching records from manual claims.
 export const VERSION="numbers4-dashboard-v1";
 const safeDigits=n=>typeof n==="string"&&/^[0-9]{4}$/.test(n);

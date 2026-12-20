@@ -7,8 +7,8 @@
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>ナンバーズ4｜予測と検証</title>
-  <link rel="stylesheet" href="style.css?v=20261220-week">
-  <script type="module" src="app.js?v=20261220-week"></script>
+  <link rel="stylesheet" href="style.css?v=20261220-track">
+  <script type="module" src="app.js?v=20261220-track"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
@@ -104,6 +104,10 @@
           <summary>当せん番号の順位と1口選択</summary>
           <div class="data-row"><span id="rank-label">未発行の研究候補</span><strong id="rank-pick">—</strong></div>
           <p id="rank-reason" class="subtle"></p>
+          <div id="rank-challenger" hidden>
+            <div class="data-row"><span>新方式の研究1口</span><strong id="rank-alternative"></strong></div>
+            <p class="subtle">上位1・5・10・50・100の各条件に入るたびに1点。直前の250回ずつ両区間で従来の採用モデルと理論得点を上回り、平均順位も理論平均より良い方式だけを切替候補にします。いずれも未発行・未購入です。</p>
+          </div>
           <p class="subtle">全10,000通りの中で、当せん番号を何位に置けたかを比較します。平均順位は小さいほど良く、一様な抽せんなら期待値は5,000.5位です。</p>
           <div class="adaptive-filter rank-filters">
             <label>期間<select id="rank-period"></select></label>
@@ -122,6 +126,28 @@
           </div>
           <p id="rank-breakdown"></p>
           <p id="rank-test" class="subtle"></p>
+          <div id="rank-analysis" hidden>
+            <div class="adaptive-filter">
+              <label>方式を詳しく見る<select id="rank-model"></select></label>
+            </div>
+            <p id="rank-model-period" class="subtle"></p>
+            <div class="research-table-wrap">
+              <table class="research-table rank-table" aria-label="選んだ方式の順位範囲別の成績">
+                <thead><tr><th scope="col">順位</th><th scope="col">該当回数</th><th scope="col">該当率</th><th scope="col">理論率</th></tr></thead>
+                <tbody id="rank-cutoffs"></tbody>
+              </table>
+            </div>
+            <h3>最新の平均順位の推移</h3>
+            <p id="rank-latest" class="subtle"></p>
+            <p id="rank-moving"></p>
+            <svg id="rank-trend" role="img" viewBox="0 0 320 138"></svg>
+            <p class="subtle">各時点の直近100回平均を最新30回分表示します。上ほど高順位。破線は理論平均5,000.5位です。</p>
+            <h3>500回ごとの比較</h3>
+            <div class="data-row"><span>最も良い区間</span><strong id="rank-best"></strong></div>
+            <div class="data-row"><span>最も悪い区間</span><strong id="rank-worst"></strong></div>
+            <p id="rank-blocks" class="subtle"></p>
+            <p class="subtle">推移と500回区間は上の期間選択にかかわらず全履歴が対象です。平均順位の良さは完全一致率の高さを意味しません。</p>
+          </div>
           <p class="subtle">上位に入った回数は順位の評価です。1口での的中は1位のみです。すべて過去の二次履歴からの再計算で、将来の当せん率向上は未確認です。</p>
         </details>
         <details class="candidate-detail" id="adaptive-panel" hidden>

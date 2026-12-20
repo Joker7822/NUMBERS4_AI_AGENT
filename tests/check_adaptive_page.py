@@ -119,24 +119,41 @@ def check(status_file, screenshots=None):
             page.locator("#rank-panel summary").click()
             assert rank["next"]["number"] in page.locator("#rank-pick").inner_text()
             methods = page.locator("#rank-rows tr")
-            assert methods.count() == 8
-            for period in ("all", "early", "late", "b2"):
-                cohort = rank["blocks"][0] if period == "b2" else rank[period]
+            assert methods.count() == 9
+            tracked = rank["tracking"]["periods"]
+            assert page.locator("#rank-model").input_value() == "selector"
+            assert page.locator("#rank-trend polyline").count() == 1
+            assert page.locator("#rank-trend").is_visible()
+            assert page.locator("#rank-cutoffs tr").count() == 5
+            for key in tracked["all"]["models"]:
+                page.locator("#rank-model").select_option(key)
+                expected_mean = tracked["last100"]["models"][key]["mean_rank"]
+                assert f"{expected_mean:,.2f}位" in page.locator("#rank-moving").inner_text()
+                best = rank["tracking"]["profiles"][key]["best"]
+                assert tracked[best]["first_date"] in page.locator("#rank-best").inner_text()
+                assert page.locator("#rank-cutoffs tr").last.locator("td").first.inner_text() == (
+                    f"{tracked['all']['models'][key]['hits']['100']:,}回")
+            if screenshots and width in (360, 1280):
+                page.locator("#rank-panel").screenshot(path=screenshots / f"ranking-{width}.png")
+            for period in ("all", "early", "late", "last100", "last250", "last500", "trained", "b2"):
+                cohort = tracked[period]
                 if cohort is None:
                     continue
                 page.locator("#rank-period").select_option(period)
                 assert f"{cohort['evaluated_draws']:,}" in page.locator("#rank-range").inner_text()
                 for k in ("1", "5", "10", "50", "100"):
                     page.locator("#rank-k").select_option(k)
-                    count = cohort["models"]["selector"]["hits"][k]
+                    count = cohort["models"]["challenger"]["hits"][k]
                     cells = methods.last.locator("td")
                     assert cells.nth(1).inner_text() == f"{count:,}回"
-                    assert cells.nth(2).inner_text() == f"{count*100/cohort['evaluated_draws']:.3f}%"
+                    assert cells.nth(2).inner_text() == f"{count*100/cohort['evaluated_draws']:.4f}%"
             assert page.locator("#rank-panel").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
             with page.expect_response("**/data/status.json"):
                 page.locator("#refresh").click()
             page.wait_for_selector('#dashboard-content[aria-busy="false"]')
+            assert page.locator("#rank-model").input_value() == "challenger"
             assert page.locator("#rank-period").input_value() == "b2"
+            print("Verified five cutoffs, moving ranks and block profiles for nine methods at", width, "px")
             assert page.locator("#rank-k").input_value() == "100"
             assert page.locator("#rank-panel[open]").is_visible()
             assert page.locator("#issued-numbers .ticket").count() == len((data["published_forecast"] or {}).get("numbers", []))
