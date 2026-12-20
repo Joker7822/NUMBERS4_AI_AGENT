@@ -211,12 +211,102 @@ jobs:
           JS
           git diff --exit-code
           test -z "$(git status --porcelain --untracked-files=normal)"
+      - name: Recheck past-only adaptive STRAIGHT forecasts and export per-draw results
+        run: |
+          python -m numbers4_agent.cli benchmark-adaptive --csv > /tmp/numbers4-adaptive.csv
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          status=json.loads(Path('/tmp/numbers4-chart-status.json').read_text())
+          report=status['adaptive_straight']
+          with Path('/tmp/numbers4-adaptive.csv').open() as source:
+              rows=list(csv.DictReader(source))
+          assert report['prediction_skill_confirmed'] is report['production_promotion_authorized'] is False
+          assert len(rows)==report['last_round']-1==report['all']['evaluated_draws']
+          assert all(int(r['round'])==i and int(r['data_cutoff_round'])==i-1
+                     and r['scope']=='secondary_replay_only_not_issued' for i,r in enumerate(rows,2))
+          for name,model in report['all']['models'].items():
+              assert sum(r[name+'_number']==r['actual'] for r in rows)==model['straight_hits']
+              print(name,model['straight_hits'],model['mean_log_edge'],model['mean_brier_edge'])
+          Path('/tmp/numbers4-adaptive.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+          PY
+      - name: Recompute all STRAIGHT ranks and check every cached draw and selection
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          from numbers4_agent.adaptive_replay import audit_ranks
+          from numbers4_agent.ranking import TRACKED, write_order
+          from numbers4_agent.historical_archive import load_archive
+          target = Path('/tmp/numbers4-ranks.csv')
+          with target.open('w', newline='') as f:
+              report = audit_ranks(Path('.'), csv_file=f)
+          status = json.loads(Path('/tmp/numbers4-chart-status.json').read_text())
+          assert json.loads(json.dumps(report)) == status['straight_ranks']
+          with target.open() as f:
+              rows = list(csv.DictReader(f))
+          with Path('research/straight_ranks_7139.csv').open() as f:
+              fixed = list(csv.DictReader(f))
+          assert len(rows) == report['last_round'] - 1 >= len(fixed) == 7138
+          for i, row in enumerate(rows, 2):
+              assert int(row['round']) == i and int(row['data_cutoff_round']) == i - 1
+              assert row['selector_rank'] == row[row['selected_model'] + '_rank']
+              assert (row['selected_number'] == row['actual']) == (row['selector_rank'] == '1')
+              assert all(1 <= int(row[k+'_rank']) <= 10000 for k in TRACKED)
+              assert row['challenger_rank'] == row[row['challenger_model'] + '_rank']
+              assert (row['challenger_number'] == row['actual']) == (row['challenger_rank'] == '1')
+              assert int(row['changed_ticket']) == (row['selected_number'] != row['challenger_number'])
+              if i <= 7139:
+                  assert all(row[key] == value for key, value in fixed[i-2].items())
+          if report['last_round'] == 7139:
+              legacy = json.loads(json.dumps(report))
+              audit = {key: legacy[key] for key in ('last_round','last_draw_date','archive_git_blob_sha1')}
+              audit.update(tracking=legacy.pop('tracking'), top_choice=legacy['next'].pop('top_choice'))
+              assert legacy == json.loads(Path('research/straight_ranks_7139.json').read_text())
+              assert audit == json.loads(Path('research/straight_tracking_7139.json').read_text())
+          history, _ = load_archive(Path('.'))
+          order_path = Path('/tmp/numbers4-order.csv')
+          with order_path.open('w', newline='') as f:
+              write_order(history, len(history)+1, f)
+          with order_path.open() as f:
+              order = list(csv.DictReader(f))
+          assert len(order) == 10000
+          expected = {f'{n:04}' for n in range(10000)}
+          for name in TRACKED:
+              assert {r[name] for r in order} == expected
+              assert float(rows[-1][name+'_mean_last100']) == report['tracking']['periods']['last100']['models'][name]['mean_rank']
+          assert order[0]['selector'] == report['next']['number']
+          assert order[0]['challenger'] == report['next']['top_choice']['number']
+          print("Verified every 0000-9999 permutation for the next draw")
+          Path('/tmp/numbers4-ranks.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+          print('Verified rank replay and selection for', len(rows), 'draws')
+          PY
+      - name: Check the dashboard in Chrome at mobile and desktop widths
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          if ! fc-list :lang=ja | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fi
+          python tests/check_adaptive_page.py /tmp/numbers4-chart-status.json /tmp/numbers4-dashboard
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-previews
+          path: /tmp/numbers4-dashboard/*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: integrated-research-audit
           path: |
             /tmp/numbers4-integrated.json
             /tmp/numbers4-stability.json
+            /tmp/numbers4-adaptive.json
+            /tmp/numbers4-adaptive.csv
+            /tmp/numbers4-ranks.json
+            /tmp/numbers4-ranks.csv
+            /tmp/numbers4-order.csv
           retention-days: 30
   frontend:
     runs-on: ubuntu-latest
@@ -228,5 +318,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check docs/app.js && node --check docs/dashboard.mjs && node --check docs/integrated-research.mjs && node --check docs/dashboard-refresh.mjs && node --check docs/cashflow-chart.mjs
+      - run: node --check docs/app.js && node --check docs/dashboard.mjs && node --check docs/views.mjs && node --check docs/integrated-research.mjs && node --check docs/dashboard-refresh.mjs && node --check docs/cashflow-chart.mjs
       - run: node --test tests/*.test.mjs

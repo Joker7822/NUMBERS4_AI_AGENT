@@ -25,6 +25,27 @@ def recovery_shell() -> str:
 
 
 class RecoveryWatchdogTests(unittest.TestCase):
+    def test_explicit_publisher_denial_suppresses_the_immediate_retry_only(self):
+        workflow = WORKFLOW.read_text()
+        step = workflow.split("      - name: Retry failed jobs once", 1)[1].split(
+            "      - name: Open deduplicated incident", 1)[0].split("        run: |\n", 1)[1]
+        official = (WORKFLOW.parent / "official-results.yml").read_text()
+        self.assertIn("name: Publisher refusal recorded", official)
+        self.assertIn("steps.fetch.outputs.refused == 'true'", official)
+        shell = """gh() {
+            if [[ "$*" == *"rerun-failed-jobs"* ]]; then echo POST
+            elif [[ "$*" == *"Publisher refusal recorded"* ]]; then echo "$REFUSED"
+            else return 1
+            fi
+        }
+        """
+        for refused in ("0", "1"):
+            env = dict(os.environ, FAILED_NAME="Numbers4 Official-Primary Results and Historical Evidence",
+                       GITHUB_REPOSITORY="test/repo", RUN_ID="42", REFUSED=refused)
+            result = subprocess.run(["bash", "-c", shell + textwrap.dedent(step)],
+                                    env=env, text=True, capture_output=True, check=True)
+            self.assertEqual("POST" in result.stdout, refused == "0")
+
     def run_recovery(self, *, existing: str = "", list_exit: int = 0):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

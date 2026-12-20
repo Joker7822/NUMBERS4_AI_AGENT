@@ -13,13 +13,14 @@ import json
 from math import isfinite, sqrt
 from pathlib import Path
 
+from . import expanding
 from .historical_archive import load_archive
 from .online_learning import best_five, grade_prob, uniform_numbers
 from .rules import four_digits
 from .statistics import binomial_right_tail
 
 JST = timezone(timedelta(hours=9))
-VERSION = "numbers4-straight-retrospective-challenger-one-ticket-v2"
+VERSION = "numbers4-straight-retrospective-challenger-one-ticket-v3"
 SPECS = (
     ("positional_60_alpha10", 60, 10),
     ("positional_250_alpha20", 250, 20),
@@ -130,6 +131,26 @@ def _summary(events: list[dict], baseline_events: list[dict]) -> dict:
     }
 
 
+def expanding_report(rows, archive_sha, *, split_round=5000):
+    """Separate historical comparison, independent of rolling selection and promotion."""
+    trials, refs, next_pick = expanding.events(rows)
+
+    def section(start, stop):
+        metrics = _summary(trials[start:stop], refs[start:stop])
+        metrics["uniform_reference_hits"] = sum(e["hit"] for e in refs[start:stop])
+        return metrics
+
+    return {
+        "version": expanding.VERSION, "scope": "secondary_history_research_only",
+        "archive_git_blob_sha1": archive_sha, "last_round": len(rows),
+        "split_round": split_round, "all": section(0, len(trials)),
+        "late": section(split_round - 1, len(trials)) if len(rows) > split_round else None,
+        "next": next_pick, "officially_verified": False, "prediction_skill_confirmed": False,
+        "actual_purchase": False, "production_promotion_authorized": False,
+        "purchase_decision": "SKIP",
+    }
+
+
 def evaluate(rows: list[dict], *, split_round: int = 5000) -> dict:
     """Reconstruct each draw from earlier digits; report all challengers.
 
@@ -180,6 +201,9 @@ def evaluate(rows: list[dict], *, split_round: int = 5000) -> dict:
         for expert in experts.values():
             expert.append(actual)
 
+    # Score independently so the additional expert cannot change the old gate.
+    events[expanding.MODEL], _, expanding_next = expanding.events(rows, reference=events[BASELINE])
+
     def section(low: int, high: int) -> dict:
         start = low - 2   # event[0] corresponds to draw 2
         stop = high - 1
@@ -207,7 +231,10 @@ def evaluate(rows: list[dict], *, split_round: int = 5000) -> dict:
         "development_end_round": split_round,
         "retrospective_holdout_start_round": split_round + 1,
         "model_specs": [{"name": name, "window": window, "dirichlet_alpha": alpha}
-                        for name, window, alpha in SPECS],
+                        for name, window, alpha in (*SPECS, (expanding.MODEL, None, expanding.ALPHA))],
+        "expanding_next": expanding_next,
+        "expanding_in_gated_selection": False,
+        "all": section(2, rows[-1]["round"]),
         "gating": {"lookback_rounds": GUARD_LOOKBACK, "z_heuristic": GUARD_Z,
                    "repeated_testing_is_valid_inferential_proof": False},
         "development": section(2, split_round),

@@ -9,16 +9,22 @@ import sys
 from .dashboard import snapshot, write_dashboard
 from .evaluation import graded_predictions, walk_forward
 from .ledger import issue
+from .issuance import issuance_status, recover_advice, witness_issues
 from .models import ranked_candidates
 from .sources import corroborated_draws, record_observation, reconcile
-from .official_fetch import sync
+from .official_fetch import PublisherAccessDenied, sync
+from .draw_schedule import register_review
+from .operational_health import compact_ingestion, INGESTION_PATH
 from .proof import run as research_proof, save_report
-from .historical_archive import archive_summary
+from .historical_archive import archive_summary, load_archive
+from .ranking import write_order
 from .online_learning import write_replay
+from .box_strategy import audit as audit_box
 from .return_audit import audit as audit_returns
 from .payout_research import audit as audit_payouts
 from .integrated_audit import audit as audit_integrated
 from .straight_challenger import write_report as write_straight_benchmark
+from .adaptive_replay import audit as audit_adaptive, audit_ranks
 from .open_web import inspect_urls as inspect_public_web
 from .research_discovery import (
     DEFAULT_TOPICS, write_research_cycle as write_predictive_research_cycle,
@@ -47,7 +53,8 @@ def parser() -> argparse.ArgumentParser:
     recommend = sub.add_parser("recommend", help="produce non-issued research candidates")
     recommend.add_argument("--target-round", type=int, required=True)
     recommend.add_argument("--mode", choices=["straight", "box", "set"], default="straight")
-    recommend.add_argument("--method", choices=["champion", "uniform", "positional"], default="champion")
+    recommend.add_argument("--method", choices=["champion", "uniform", "positional", "expanding"],
+                           help="BOX/SET default to positional, STRAIGHT to champion. Expanding is STRAIGHT research.")
     recommend.add_argument("--count", type=int, default=1)
     publish = sub.add_parser("issue", help="append one explicit advice-only, pre-deadline forecast")
     publish.add_argument("--target-round", type=int, required=True)
@@ -62,10 +69,19 @@ def parser() -> argparse.ArgumentParser:
     frozen.add_argument("--target-round", type=int, required=True)
     frozen.add_argument("--draw-date", required=True)
     sub.add_parser("witness-shadow", help="verify public GitHub push-run predraw publication receipts")
+    sub.add_parser("issuance-status", help="check today's reviewed target and published advice")
+    recovery = sub.add_parser("recover-advice", help="prepare one missing pre-draw forecast for publication")
+    recovery.add_argument("--ack-advice-only", action="store_true", required=True)
+    sub.add_parser("witness-advice", help="verify committed shadow and advice against GitHub server times")
     sub.add_parser("assess-challengers", help="audit true prospective official-only candidate metrics")
     sub.add_parser("auto-promote", help="advance or rollback champion ONLY if rigorous gates pass")
     sub.add_parser("audit", help="print snapshot and source conflicts")
-    sub.add_parser("evaluate", help="grade existing pre-issued tickets against two entered sources")
+    review = sub.add_parser("register-reviewed-draw", help="append a human-reviewed official draw schedule entry")
+    review.add_argument("--target-round", type=int, required=True)
+    review.add_argument("--draw-date", required=True)
+    review.add_argument("--source-url", required=True, help="official page documenting this exact round/date")
+    review.add_argument("--human-reviewed", action="store_true", required=True)
+    sub.add_parser("evaluate", help="grade published advice against matching approved sources")
     sub.add_parser("backtest", help="historical walk-forward, never prospective confirmation")
     returns = sub.add_parser("audit-returns", help="read-only historical random-ticket return audit")
     returns.add_argument("--simulations", type=int, default=10000)
@@ -76,6 +92,14 @@ def parser() -> argparse.ArgumentParser:
     integrated.add_argument("--seed", type=int, default=20261126)
     sub.add_parser("audit-history", help="validate full secondary archive from round 1 (not officially verified)")
     sub.add_parser("replay-history", help="research-only predict each draw starting from round 2")
+    sub.add_parser("benchmark-box", help="compare distinct BOX models on matched historical dates and costs")
+    sub.add_parser("benchmark-set", help="compare exact and unordered SET hits on the same dates as BOX")
+    adaptive = sub.add_parser("benchmark-adaptive", help="compare past-only conditional STRAIGHT models")
+    adaptive.add_argument("--csv", action="store_true", help="emit one research row per draw to stdout")
+    ranks = sub.add_parser("benchmark-ranks", help="audit ranks over 0000-9999 and a past-only selector")
+    ranks.add_argument("--csv", action="store_true", help="emit one row of ranks per historical draw")
+    order = sub.add_parser("rank-order", help="write all 10000 research numbers by rank as CSV")
+    order.add_argument("--target-round", type=int, help="historical draw or next draw (default)")
     challenger = sub.add_parser("benchmark-straight",
                                help="research-only rolling STRAIGHT models against a uniform reference")
     challenger.add_argument("--split-round", type=int, default=5000,
@@ -113,6 +137,9 @@ def parser() -> argparse.ArgumentParser:
                               help="pages to process this run; next_start_index continues the remaining list")
     fetch = sub.add_parser("fetch-official", help="retrieve bank/Rakuten and verify identical published draw rows")
     fetch.add_argument("--months-back", type=int, default=12)
+    fetch.add_argument("--require-round", type=int,
+                       help="require a fresh two-source match for this round before writing any rows")
+    fetch.add_argument("--save-status", action="store_true", help="save the compact ingestion status for authorized local recovery")
     fetch.add_argument("--bank-browser-fallback", action="store_true",
                        help="render the approved Mizuho result page with Chromium if raw HTML is empty")
     proof = sub.add_parser("prove", help="run preregistration-limited exploratory historical test")
@@ -130,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
             result = record_observation(root, round_number=args.round, draw_date=args.draw_date,
                                         number=args.number, source=args.source, url=args.url)
         elif args.command == "recommend":
+            if args.method is None:
+                args.method = "champion" if args.mode == "straight" else "positional"
             if args.method == "champion":
                 if args.count != 1 or args.mode != "straight":
                     raise ValueError("automatic champion is a one-ticket STRAIGHT-only model")
@@ -137,11 +166,22 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 result = ranked_candidates(corroborated_draws(root), args.target_round,
                                            mode=args.mode, count=args.count, method=args.method)
+        elif args.command == "register-reviewed-draw":
+            result = register_review(root, target_round=args.target_round, draw_date=args.draw_date,
+                                     source_url=args.source_url, human_reviewed=args.human_reviewed)
         elif args.command == "freeze-shadow":
             result = freeze_shadow(root, target_round=args.target_round,
                                    draw_date=args.draw_date)
         elif args.command == "witness-shadow":
             result = verify_shadow_publication(root)
+        elif args.command == "issuance-status":
+            result = issuance_status(root)
+        elif args.command == "recover-advice":
+            result = recover_advice(root)
+        elif args.command == "witness-advice":
+            shadow = verify_shadow_publication(root)
+            result = {"shadow": shadow, "new_advice_receipts": witness_issues(root),
+                      "today": issuance_status(root)}
         elif args.command == "assess-challengers":
             result = assess_prospective(root)
         elif args.command == "auto-promote":
@@ -151,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
                            mode=args.mode, numbers=args.numbers,
                            deadline_jst=args.deadline_jst, model_version=args.model_version)
         elif args.command == "evaluate":
-            result = {"status": "two_source_manual_entry_only", "graded": graded_predictions(root)}
+            result = {"status": "matched_sources_only", "graded": graded_predictions(root)}
         elif args.command == "backtest":
             result = walk_forward(root)
         elif args.command == "audit-returns":
@@ -164,6 +204,20 @@ def main(argv: list[str] | None = None) -> int:
             result = archive_summary(root)
         elif args.command == "replay-history":
             result = write_replay(root)
+        elif args.command == "benchmark-box":
+            result = audit_box(root)
+        elif args.command == "benchmark-set":
+            result = audit_box(root)["set_strategy"]
+        elif args.command in ("benchmark-adaptive", "benchmark-ranks"):
+            run = audit_adaptive if args.command == "benchmark-adaptive" else audit_ranks
+            result = run(root, csv_file=sys.stdout if args.csv else None)
+            if args.csv:
+                return 0
+        elif args.command == "rank-order":
+            rows, _ = load_archive(root)
+            target = len(rows)+1 if args.target_round is None else args.target_round
+            write_order(rows, target, sys.stdout)
+            return 0
         elif args.command == "benchmark-straight":
             result = write_straight_benchmark(root, output=args.output,
                                               split_round=args.split_round)
@@ -200,7 +254,12 @@ def main(argv: list[str] | None = None) -> int:
                                         batch_size=args.batch_size)
         elif args.command == "fetch-official":
             result = sync(root, months_back=args.months_back,
-                          bank_browser_fallback=args.bank_browser_fallback)
+                          bank_browser_fallback=args.bank_browser_fallback, require_round=args.require_round)
+            if args.save_status:
+                path = root / INGESTION_PATH
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(compact_ingestion(result), ensure_ascii=False,
+                                           indent=2) + "\n", encoding="utf-8")
         elif args.command == "prove":
             result = save_report(root, root / args.output)
         elif args.command == "build-dashboard":
@@ -210,6 +269,9 @@ def main(argv: list[str] | None = None) -> int:
             result["source_rounds"] = reconcile(root)
         print_json(result)
         return 0
+    except PublisherAccessDenied as exc:
+        print(f"公開元が取得を拒否しました: {exc}", file=sys.stderr)
+        return 3
     except (ValueError, TypeError, KeyError, OSError) as exc:
         print(f"検証エラー: {exc}", file=sys.stderr)
         return 2

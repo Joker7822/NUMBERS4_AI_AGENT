@@ -16,7 +16,8 @@ import urllib.request
 from urllib.parse import urlparse
 
 from .rules import four_digits
-from .sources import JST, iso_date
+from .draw_schedule import target_for_date, DEADLINE_CLOCK
+from .sources import JST, aware_time, iso_date, automatic_verified_rows
 from .store import append, file_hash, load
 
 BANK = "https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html"
@@ -25,6 +26,23 @@ AUTO_LEDGER = "auto_verified_draws.jsonl"
 RAW_RESEARCH = "historical_unverified.json"
 MAX_BYTES = 2_000_000
 MIN_PUBLISH_HOUR = 18
+
+
+def missing_predecessor(root: Path, *, now: datetime | None = None) -> int | None:
+    """Plan a targeted recovery only for an active, explicitly reviewed draw."""
+    stamp = now or datetime.now(JST)
+    if stamp.utcoffset() is None:
+        raise ValueError("an aware timestamp is required")
+    stamp = stamp.astimezone(JST)
+    if stamp.time() >= DEADLINE_CLOCK:
+        return None
+    target = target_for_date(root, stamp.date().isoformat())
+    if not target or aware_time(target["reviewed_at_jst"]) > stamp:
+        return None
+    required = target["round"] - 1
+    if any(r["round"] >= required for r in automatic_verified_rows(root)):
+        return None
+    return required
 
 
 class ResultFetchError(ValueError):
@@ -269,13 +287,15 @@ def publisher_month(url: str, host: str, parser, *, opener=None,
 
 def sync(root: Path, *, now: datetime | None = None, months_back: int = 12,
          opener=None, record_unverified: bool = True,
-         bank_browser_fallback: bool = False) -> dict:
+         bank_browser_fallback: bool = False, require_round: int | None = None) -> dict:
     """Fetch every month independently; commit only dual-publisher matching rows.
 
     Neither a single source nor two copies from the same publisher counts as
     verified. Missing bank data are *explicitly* reported, never invented.
     """
     now = (now or datetime.now(JST)).astimezone(JST)
+    if require_round is not None and (type(require_round) is not int or require_round < 1):
+        raise ValueError("invalid required draw round")
     bank: dict[int, dict] = {}
     rakuten: dict[int, dict] = {}
     errors = []
@@ -328,6 +348,13 @@ def sync(root: Path, *, now: datetime | None = None, months_back: int = 12,
             conflicts.append(rnd)
     if conflicts:
         raise ResultFetchError("publisher disagreement: " + ",".join(map(str, conflicts)))
+    if require_round is not None and require_round not in common:
+        # A historical match, a cached row or a single publisher is insufficient
+        # to demonstrate that the authorized access route is working again.
+        detail = ", ".join(f"{name}: {reason}" for name, reason in denied.items())
+        error = PublisherAccessDenied if denied else ResultFetchError
+        raise error(f"required draw {require_round} was not matched in this fetch "
+                    f"(bank={len(bank)}, rakuten={len(rakuten)}, matched={len(common)}) {detail}")
     # A correction conflicting with any pre-existing verification must abort
     # the whole batch, not commit part of the new official history.
     for rnd in common:
@@ -383,6 +410,8 @@ def sync(root: Path, *, now: datetime | None = None, months_back: int = 12,
                   "verified" if common else "blocked_no_bank_verified_results",
         "bank_rows": len(bank), "rakuten_rows": len(rakuten),
         "publisher_matched_rows": len(common) - len(conflicts),
+        "latest_matched_round": common[-1] if common else None,
+        "latest_observed_round": max((*bank, *rakuten), default=None),
         "new_verified_rows": new, "conflicted_rounds": conflicts,
         "bank_missing_coverage": sorted(set(rakuten) - set(bank)),
         "errors": errors,

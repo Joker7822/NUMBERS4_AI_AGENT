@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .rules import grade_number, theoretical_odds, PRICE_PER_TICKET_YEN
-from .ledger import read_issued
+from .issuance import published_issues
 from .models import ranked_candidates
 from .sources import JST, corroborated_draws, reconcile
 
@@ -12,9 +12,11 @@ from .sources import JST, corroborated_draws, reconcile
 def graded_predictions(root: Path) -> list[dict]:
     trusted = {r["round"]: r for r in corroborated_draws(root)}
     result = []
-    for issue in read_issued(root):
+    for issue in published_issues(root):
         draw = trusted.get(issue["target_round"])
         if draw is None:
+            continue
+        if "shadow_event_sha256" in issue and draw["status"] != "auto_verified_two_publishers":
             continue
         if draw["draw_date"] != issue["draw_date"]:
             raise ValueError("official draw date disagrees with issued forecast")

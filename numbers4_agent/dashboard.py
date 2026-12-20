@@ -9,12 +9,16 @@ from .rules import four_digits
 from .sources import iso_date
 
 from .evaluation import graded_predictions, walk_forward
-from .ledger import read_issued
+from .issuance import issuance_status, published_issues
 from .sources import JST, reconcile, corroborated_draws
 from .store import file_hash, load
 from .historical_archive import archive_summary, load_archive
 from .finance import load_payouts, summarize_reconstruction
 from .box_finance import load_box_payouts, simulate_box
+from .box_strategy import compare as compare_box
+from .straight_challenger import expanding_report
+from .adaptive_replay import ranked_reports
+from .ranking import historical_prefix
 from .online_learning import VERSION as ONLINE_VERSION
 from .online_ops import snapshot as operational_snapshot
 from .operational_health import snapshot as health_snapshot
@@ -274,11 +278,18 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "required_prospective_draws": prospective["required_prospective_draws"],
         "integrity_blocker": prospective["integrity_blocker"],
         "model_assessments": prospective["model_assessments"],
+        "box_research": prospective["box_research"],
+        "additional_research": prospective["additional_research"],
+        "adaptive_research": prospective["adaptive_research"],
+        "rank_research": prospective["rank_research"],
         "model_code_from_search_results_executed": False,
         "unverified_secondary_training_authorized": False,
         "actual_purchase": False,
     }
-    issued = read_issued(root)
+    issued = published_issues(root)
+    health = health_snapshot(root, now, prospective)
+    if health["schedule"]["state"] != "invalid_schedule":
+        health["issuance"] = issuance_status(root, now)
     graded = graded_predictions(root)
     latest = trusted[-1] if trusted else None
     recent_issued = max(issued, key=lambda r: r["target_round"]) if issued else None
@@ -309,7 +320,7 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         warnings.append("全回の過去履歴は二次公開リポジトリの一致記録です。銀行公式未照合のため、発行済み予測の正式採点には使いません。")
     warnings.extend(operations["warnings"])
     if not issued:
-        warnings.append("事前発行した予測はありません。研究候補を発行済みとして表示しません。")
+        warnings.append("正式発行を確認できた予測はありません。公開確認待ちの番号や研究候補は含みません。")
     else:
         if recent_issued["target_round"] not in {r["round"] for r in trusted}:
             warnings.append("最新の発行済み予測はまだ2ソース入力の一致結果で採点できません。")
@@ -343,6 +354,10 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         research = report.get("research_unverified_history", {})
         if research.get("prediction_skill_confirmed") is not False or research.get("production_promotion_allowed") is not False:
             raise ValueError("unauthorized research-to-production claim")
+    box_strategy = None
+    expanding_straight = None
+    adaptive_straight = None
+    straight_ranks = None
     replay_path=root/"research/online_replay.json"
     round_path=root/"research/online_round_predictions.csv"
     if replay_path.is_file() and round_path.is_file():
@@ -382,7 +397,13 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
                            "forecast_grading_authorized":False,"production_model_changed":False})
             finance=replay.get("retrospective_finance")
             if finance is not None:
-                archive_rows,_=load_archive(root)
+                archive_rows, archive_meta = load_archive(root)
+                if archive_meta["git_blob_sha1"] != archive["git_blob_sha1"]:
+                    raise ValueError("historical archive changed during dashboard generation")
+                expanding_straight = expanding_report(archive_rows, archive_meta["git_blob_sha1"])
+                adaptive_straight, straight_ranks = ranked_reports(
+                    archive_rows, archive_meta["git_blob_sha1"],
+                    prefix=historical_prefix(root, archive_rows))
                 payout_rows,payout_meta=load_payouts(root,archive_rows)
                 with round_path.open(encoding="utf-8",newline="") as handle:
                     history=list(csv.DictReader(handle))
@@ -405,6 +426,8 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
                     if box_verified!=box_finance:
                         raise ValueError("simulated BOX wins or finances differ from source evidence")
                     online["retrospective_box_finance"]=box_verified
+                    box_strategy = compare_box(archive_rows, history, box_payouts,
+                                               archive["git_blob_sha1"], box_meta["git_blob_sha1"])
                 else:
                     warnings.append("ボックスの仮想収支はまだ再計算されていません。")
             else:
@@ -435,11 +458,15 @@ def snapshot(root: Path, now: datetime | None = None) -> dict:
         "historical_research": walk_forward(root),
         "historical_archive": archive,
         "online_prequential_replay": online,
+        "box_strategy": box_strategy,
+        "expanding_straight": expanding_straight,
+        "adaptive_straight": adaptive_straight,
+        "straight_ranks": straight_ranks,
         "research_evolution": evolution,
         "latest_research_forecast": _add_change_metadata(
             root, latest_research_forecast(archive, evolution, online), now),
         "online_operations": operations,
-        "operational_health": health_snapshot(root, now, prospective),
+        "operational_health": health,
         "auto_learning": model_automation,
         "historical_accuracy_proof": {
             "status": research.get("status", "not_yet_run"),

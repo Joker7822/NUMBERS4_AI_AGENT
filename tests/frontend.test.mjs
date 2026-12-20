@@ -61,6 +61,10 @@ test('round-two replay is historical only and never published as a winning predi
   // This isolated 4-round legacy replay fixture is not the latest 7103-round
   // generation. Remove that unrelated projection instead of fabricating its evidence.
   delete s.research_evolution;
+  delete s.box_strategy; // Discard the full-archive projection for this 4-round fixture.
+  delete s.expanding_straight;
+  delete s.adaptive_straight;
+  delete s.straight_ranks;
   s.historical_archive={
     status:'secondary_public_mirrors_agree_not_officially_verified',
     record_count:4,first_round:1,last_round:4,
@@ -136,6 +140,7 @@ test('BOX finance is never mistaken for actual purchases or STRAIGHT outcomes',(
   const bought=online.evaluated_draws-2;
   const spend=bought*200;
   const payout=42000;
+  delete s.box_strategy; // This fixture replaces the underlying payout evidence.
   online.retrospective_box_finance={
     version:'numbers4-retrospective-box-one-finance-v2',
     status:'historical_simulation_only_not_actual_purchase',
@@ -267,6 +272,7 @@ test('new one-ticket reports never validate as five-ticket portfolios',()=>{
   online.next_research_candidate.numbers=[old[0]];
   delete online.retrospective_finance;
   delete online.retrospective_box_finance;
+  delete s.box_strategy;
   assert.doesNotThrow(()=>normalizeStatus(s));
   online.next_research_candidate.numbers=[old[0],old[0]];
   assert.throws(()=>normalizeStatus(s),/再現予測/);
@@ -582,4 +588,37 @@ test('dashboard freshness follows 120-minute learning schedule plus 30-minute gr
   }finally{
     Date.now=original;
   }
+});
+
+test('automatic advice needs an exact main receipt and a matching one-ticket publication',()=>{
+  const s=source();
+  const h=s.operational_health;
+  const day=new Date(Date.parse(s.generated_at_jst)+9*3600000).toISOString().slice(0,10);
+  h.schedule={state:"reviewed_target",reviewed_entries_today_or_later:1,target_round:7301};
+  h.issuance={draw_date:day,target_round:7301,status:"awaiting_publication_witness",
+    publication_verified:false,event_sha256:"1".repeat(64),actual_purchase:false};
+  assert.equal(normalizeStatus(s).operational_health.issuance.publication_verified,false);
+  s.published_forecast={target_round:7301,draw_date:day,issued_at_jst:day+"T16:05:00+09:00",
+    mode:"straight",numbers:["0123"],model_version:"verified-advice-v1/uniform",actual_purchase:false};
+  s.issued_draws=1;
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+  Object.assign(h.issuance,{status:"publication_verified",publication_verified:true});
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+  Object.assign(h.issuance,{github_run_id:123,github_head_sha:"b".repeat(40)});
+  assert.equal(normalizeStatus(s).published_forecast.numbers[0],"0123");
+  s.published_forecast.mode="box";
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+});
+
+test('skipped monitoring and schedule mismatches cannot claim success',()=>{
+  const s=source(),h=s.operational_health;
+  h.schedule={state:"no_reviewed_target",reviewed_entries_today_or_later:0,target_round:null};
+  h.issuance={draw_date:new Date(Date.parse(s.generated_at_jst)+9*3600000).toISOString().slice(0,10),
+    target_round:null,status:"outside_window",actual_purchase:false,publication_verified:false};
+  assert.equal(normalizeStatus(s).operational_health.issuance.status,"outside_window");
+  h.issuance.publication_verified=true;
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
+  h.issuance.publication_verified=false;
+  h.issuance.target_round=7301;
+  assert.throws(()=>normalizeStatus(s),/自動発行/);
 });

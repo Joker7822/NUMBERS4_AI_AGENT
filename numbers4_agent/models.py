@@ -4,6 +4,8 @@ from collections import Counter
 from hashlib import sha256
 from math import log
 
+from .box_strategy import forecast as distinct_forecast
+from .expanding import forecast as expanding_forecast
 from .rules import PlayType, validate_play
 
 MODEL_RESEARCH = "positional-dirichlet-research-v1"
@@ -17,7 +19,7 @@ def ranked_candidates(history: list[dict], target_round: int, *,
         raise ValueError("invalid future round")
     if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 5:
         raise ValueError("request 1-5 candidate numbers")
-    if method not in {"uniform", "positional"}:
+    if method not in {"uniform", "positional", "expanding"}:
         raise ValueError("unknown research method")
     mode = PlayType(mode)
     rows = sorted(history, key=lambda r: r["round"])
@@ -27,6 +29,19 @@ def ranked_candidates(history: list[dict], target_round: int, *,
         raise ValueError("duplicate training round")
     for r in rows:
         validate_play(r["winning_number"], "straight")
+    if method == "expanding" or mode is not PlayType.STRAIGHT:
+        if method == "expanding":
+            if mode is not PlayType.STRAIGHT:
+                raise ValueError("expanding is a STRAIGHT-only research model")
+            pick = expanding_forecast(rows, target_round, count=count)
+        else:
+            pick = distinct_forecast(rows, target_round, count=count, method=method, mode=mode.value)
+        return {
+            **pick, "mode": mode.value, "model_version": pick["version"] + "/" + pick["model"],
+            "data_cutoff_round": rows[-1]["round"] if rows else None,
+            "confidence": "not_established", "purchase_authorized": False,
+            "scope": "research_candidate_only_not_issued",
+        }
     recent = rows[-250:]
     use_empirical = method == "positional" and len(recent) >= 30
     probabilities = [[0.1] * 10 for _ in range(4)]
@@ -46,22 +61,10 @@ def ranked_candidates(history: list[dict], target_round: int, *,
         return sha256((seed + ":" + n).encode()).digest()
 
     candidates = [f"{value:04d}" for value in range(10_000)]
-    if mode is not PlayType.STRAIGHT:
-        candidates = [n for n in candidates if len(set(n)) > 1]
     candidates.sort(key=lambda n: (-score(n), tie_break(n)))
-    result = []
-    unordered_seen = set()
-    for n in candidates:
-        signature = "".join(sorted(n)) if mode is not PlayType.STRAIGHT else n
-        if signature in unordered_seen:
-            continue
-        unordered_seen.add(signature)
-        result.append(n)
-        if len(result) == count:
-            break
     return {
         "target_round": target_round, "model_version": label,
-        "mode": mode.value, "numbers": result,
+        "mode": mode.value, "numbers": candidates[:count],
         "training_rounds": len(recent), "data_cutoff_round": rows[-1]["round"] if rows else None,
         "confidence": "not_established", "purchase_authorized": False,
         "scope": "research_candidate_only_not_issued",
