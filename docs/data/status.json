@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-20T20:06:54+09:00",
+  "generated_at_jst": "2026-12-21T00:59:22+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -21,8 +21,8 @@
   "recent_week": {
     "version": "numbers4-recent-week-v1",
     "days": 7,
-    "start_date": "2026-12-14",
-    "end_date": "2026-12-20",
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-21",
     "issued_forecasts": [],
     "shadow_forecasts": [],
     "research_replay": [
@@ -69,18 +69,6 @@
         "number": "7185",
         "model": "uniform",
         "reference_result": "6102",
-        "straight_match": false,
-        "source_status": "secondary_history_not_officially_verified",
-        "issued_before_draw": false,
-        "actual_purchase": false
-      },
-      {
-        "round": 7135,
-        "draw_date": "2026-12-14",
-        "data_cutoff_round": 7134,
-        "number": "5018",
-        "model": "uniform",
-        "reference_result": "3706",
         "straight_match": false,
         "source_status": "secondary_history_not_officially_verified",
         "issued_before_draw": false,
@@ -151,7 +139,7 @@
       "accuracy_claim": false
     },
     "archive_git_blob_sha1": "44e8ea45dab95161ebdd97406d83e8c78c15adb5",
-    "generated_at_jst": "2026-12-20T20:06:52+09:00",
+    "generated_at_jst": "2026-12-21T00:59:22+09:00",
     "prediction_skill_confirmed": false,
     "officially_verified": false,
     "forecast_grading_authorized": false,
@@ -9872,6 +9860,1387 @@
           }
         }
       ]
+    },
+    "consensus": {
+      "tickets_per_model": 1,
+      "actual_purchase": false,
+      "prediction_skill_confirmed": false,
+      "production_promotion_authorized": false,
+      "scope": "secondary_replay_only_not_issued",
+      "independent_holdout": false,
+      "officially_verified": false,
+      "protocol": {
+        "version": "numbers4-straight-consensus-v1",
+        "ranking_sha256": "43bdeb6813d715e7317d324f54f2009dd4b64eac7de0e8eced3fc2fd74305e3e",
+        "limit": 100,
+        "head": "adaptive",
+        "comparison": "adjacent",
+        "order": "shared_first_min_worst_then_sum_then_adaptive_rank",
+        "remainder": "original_adaptive_order",
+        "primary_endpoint": "straight_top_1"
+      },
+      "recent_ranks": [
+        9838,
+        4880,
+        108,
+        5079,
+        6000,
+        2708,
+        3675,
+        2550,
+        5774,
+        4323,
+        2938,
+        615,
+        652,
+        7763,
+        5304,
+        7788,
+        5403,
+        7059,
+        5931,
+        7718,
+        6169,
+        4911,
+        6222,
+        6834,
+        444,
+        2517,
+        5725,
+        5154,
+        3932,
+        5462,
+        518,
+        2459,
+        7299,
+        5767,
+        3238,
+        52,
+        6723,
+        155,
+        9857,
+        6139,
+        1078,
+        4711,
+        5951,
+        2709,
+        8274,
+        6892,
+        7494,
+        9488,
+        5827,
+        146,
+        4410,
+        3287,
+        1886,
+        8929,
+        9370,
+        3761,
+        7336,
+        8502,
+        1385,
+        3541,
+        3309,
+        7814,
+        3535,
+        682,
+        7437,
+        6327,
+        3971,
+        1754,
+        8742,
+        1500,
+        9912,
+        8735,
+        5545,
+        2414,
+        7029,
+        8818,
+        3718,
+        6198,
+        7415,
+        7076,
+        5889,
+        3944,
+        5549,
+        7945,
+        2379,
+        8081,
+        6638,
+        5834,
+        1514,
+        353,
+        8515,
+        2839,
+        3907,
+        1849,
+        5372,
+        1852,
+        1286,
+        7520,
+        6659,
+        9804,
+        5804,
+        4361,
+        1971,
+        7351,
+        741,
+        9381,
+        7501,
+        4109,
+        7823,
+        547,
+        5719,
+        6881,
+        3439,
+        3747,
+        540,
+        9854,
+        607,
+        8362,
+        6335,
+        2659,
+        1782,
+        6,
+        4247,
+        141,
+        1558,
+        545,
+        8101,
+        3822,
+        2584
+      ],
+      "protocol_sha256": "cb8a577953878105708592522c368d37e515bdbfe5f700c22c688a9e8253589a",
+      "next": {
+        "tickets_per_model": 1,
+        "actual_purchase": false,
+        "prediction_skill_confirmed": false,
+        "production_promotion_authorized": false,
+        "version": "numbers4-straight-consensus-v1",
+        "protocol_sha256": "cb8a577953878105708592522c368d37e515bdbfe5f700c22c688a9e8253589a",
+        "target_round": 7140,
+        "data_cutoff_round": 7139,
+        "number": "8599",
+        "adaptive": [
+          "8599",
+          "3709",
+          "6599",
+          "0599",
+          "3109",
+          "4599",
+          "3599",
+          "7599",
+          "6999",
+          "3059",
+          "5599",
+          "2999",
+          "4109",
+          "9599",
+          "3799",
+          "7109",
+          "6909",
+          "1599",
+          "2909",
+          "6709",
+          "0999",
+          "6809",
+          "2109",
+          "9999",
+          "7409",
+          "8559",
+          "6109",
+          "3409",
+          "3009",
+          "3999",
+          "7709",
+          "2599",
+          "6899",
+          "7999",
+          "6559",
+          "2699",
+          "0559",
+          "0909",
+          "2359",
+          "4809",
+          "3789",
+          "3779",
+          "3809",
+          "9909",
+          "2809",
+          "3785",
+          "8409",
+          "4559",
+          "2399",
+          "8591",
+          "3559",
+          "3909",
+          "4899",
+          "8595",
+          "8699",
+          "7559",
+          "3899",
+          "3705",
+          "1109",
+          "8598",
+          "2899",
+          "3759",
+          "9109",
+          "6799",
+          "7909",
+          "4059",
+          "3179",
+          "9409",
+          "6959",
+          "6591",
+          "3359",
+          "2309",
+          "0591",
+          "6595",
+          "9059",
+          "4709",
+          "8594",
+          "3105",
+          "2609",
+          "5559",
+          "8596",
+          "0595",
+          "8592",
+          "4359",
+          "9809",
+          "6598",
+          "0598",
+          "4591",
+          "3399",
+          "6409",
+          "2959",
+          "7809",
+          "4595",
+          "7799",
+          "9559",
+          "5409",
+          "3591",
+          "4399",
+          "3782",
+          "6594"
+        ],
+        "adjacent": [
+          "3709",
+          "8599",
+          "6709",
+          "2941",
+          "0599",
+          "3059",
+          "6941",
+          "8409",
+          "2359",
+          "5599",
+          "2909",
+          "2999",
+          "9059",
+          "0941",
+          "2385",
+          "5409",
+          "6909",
+          "2318",
+          "6999",
+          "9941",
+          "3785",
+          "8598",
+          "0909",
+          "0999",
+          "8591",
+          "1599",
+          "9409",
+          "2309",
+          "6599",
+          "8594",
+          "3741",
+          "9909",
+          "9999",
+          "7709",
+          "2382",
+          "6785",
+          "4109",
+          "2109",
+          "0598",
+          "3705",
+          "8596",
+          "7409",
+          "2369",
+          "2399",
+          "2699",
+          "2319",
+          "0591",
+          "1109",
+          "2940",
+          "6809",
+          "9599",
+          "3782",
+          "3009",
+          "8559",
+          "8699",
+          "2609",
+          "3109",
+          "8595",
+          "5598",
+          "0594",
+          "4059",
+          "0059",
+          "2809",
+          "6741",
+          "8592",
+          "2311",
+          "2948",
+          "3056",
+          "5591",
+          "8609",
+          "2998",
+          "6705",
+          "6940",
+          "0596",
+          "4599",
+          "9009",
+          "2991",
+          "2356",
+          "3799",
+          "0940",
+          "7109",
+          "5594",
+          "6782",
+          "6948",
+          "0559",
+          "2942",
+          "2985",
+          "8597",
+          "9056",
+          "6998",
+          "2994",
+          "4709",
+          "0595",
+          "3771",
+          "2386",
+          "6109",
+          "5596",
+          "8405",
+          "0592",
+          "9809"
+        ],
+        "overlap": 57
+      },
+      "periods": {
+        "all": {
+          "first_round": 2,
+          "last_round": 7139,
+          "evaluated_draws": 7138,
+          "mean_rank": 4869.138134,
+          "hits": {
+            "1": 0,
+            "5": 5,
+            "10": 9,
+            "50": 37,
+            "100": 78
+          },
+          "no_overlap": 36,
+          "paired": {
+            "uniform": {
+              "changed": 7137,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "adjacent": {
+              "changed": 5149,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 4190,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "selector": {
+              "changed": 6140,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 2
+            },
+            "challenger": {
+              "changed": 6142,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 2
+            }
+          }
+        },
+        "early": {
+          "first_round": 2,
+          "last_round": 5000,
+          "evaluated_draws": 4999,
+          "mean_rank": 4857.337267,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 4,
+            "50": 26,
+            "100": 54
+          },
+          "no_overlap": 6,
+          "paired": {
+            "uniform": {
+              "changed": 4999,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "adjacent": {
+              "changed": 3670,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 2932,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 4308,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 2
+            },
+            "challenger": {
+              "changed": 4325,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 2
+            }
+          }
+        },
+        "late": {
+          "first_round": 5001,
+          "last_round": 7139,
+          "evaluated_draws": 2139,
+          "mean_rank": 4896.717625,
+          "hits": {
+            "1": 0,
+            "5": 4,
+            "10": 5,
+            "50": 11,
+            "100": 24
+          },
+          "no_overlap": 30,
+          "paired": {
+            "uniform": {
+              "changed": 2138,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 1479,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 1258,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "selector": {
+              "changed": 1832,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 1817,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "trained": {
+          "first_round": 502,
+          "last_round": 7139,
+          "evaluated_draws": 6638,
+          "mean_rank": 4868.821181,
+          "hits": {
+            "1": 0,
+            "5": 5,
+            "10": 9,
+            "50": 34,
+            "100": 72
+          },
+          "no_overlap": 31,
+          "paired": {
+            "uniform": {
+              "changed": 6637,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 4852,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 3939,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "selector": {
+              "changed": 5640,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "challenger": {
+              "changed": 5642,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            }
+          }
+        },
+        "last100": {
+          "first_round": 7040,
+          "last_round": 7139,
+          "evaluated_draws": 100,
+          "mean_rank": 4828.24,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 1,
+            "100": 2
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 100,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 56,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 68,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 80,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 80,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "last250": {
+          "first_round": 6890,
+          "last_round": 7139,
+          "evaluated_draws": 250,
+          "mean_rank": 4824.444,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 5
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 250,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 183,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 191,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 208,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 210,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "last500": {
+          "first_round": 6640,
+          "last_round": 7139,
+          "evaluated_draws": 500,
+          "mean_rank": 4929.692,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 5
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 351,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 342,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 403,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 408,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b2": {
+          "first_round": 2,
+          "last_round": 501,
+          "evaluated_draws": 500,
+          "mean_rank": 4873.346,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          },
+          "no_overlap": 5,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "adjacent": {
+              "changed": 297,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 251,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 500,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "challenger": {
+              "changed": 500,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            }
+          }
+        },
+        "b502": {
+          "first_round": 502,
+          "last_round": 1001,
+          "evaluated_draws": 500,
+          "mean_rank": 4980.61,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 1,
+            "100": 5
+          },
+          "no_overlap": 1,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 413,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 353,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 409,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 398,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b1002": {
+          "first_round": 1002,
+          "last_round": 1501,
+          "evaluated_draws": 500,
+          "mean_rank": 4828.868,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 5
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 422,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 312,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 484,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 484,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b1502": {
+          "first_round": 1502,
+          "last_round": 2001,
+          "evaluated_draws": 500,
+          "mean_rank": 4987.39,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 3
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 425,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 261,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 386,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 384,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b2002": {
+          "first_round": 2002,
+          "last_round": 2501,
+          "evaluated_draws": 500,
+          "mean_rank": 4932.264,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 4,
+            "100": 8
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 420,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 337,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 480,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 453,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b2502": {
+          "first_round": 2502,
+          "last_round": 3001,
+          "evaluated_draws": 500,
+          "mean_rank": 4994.908,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 2,
+            "100": 5
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 398,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 331,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 448,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "challenger": {
+              "changed": 444,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            }
+          }
+        },
+        "b3002": {
+          "first_round": 3002,
+          "last_round": 3501,
+          "evaluated_draws": 500,
+          "mean_rank": 4737.45,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 7
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 386,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 315,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 447,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 444,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b3502": {
+          "first_round": 3502,
+          "last_round": 4001,
+          "evaluated_draws": 500,
+          "mean_rank": 4836.024,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 5
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 344,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 299,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 396,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 427,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b4002": {
+          "first_round": 4002,
+          "last_round": 4501,
+          "evaluated_draws": 500,
+          "mean_rank": 4613.02,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 3,
+            "100": 6
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 188,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 156,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 375,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 372,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b4502": {
+          "first_round": 4502,
+          "last_round": 5001,
+          "evaluated_draws": 500,
+          "mean_rank": 4784.566,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 2,
+            "100": 4
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 378,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 317,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 384,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 420,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b5002": {
+          "first_round": 5002,
+          "last_round": 5501,
+          "evaluated_draws": 500,
+          "mean_rank": 4718.56,
+          "hits": {
+            "1": 0,
+            "5": 3,
+            "10": 3,
+            "50": 6,
+            "100": 7
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 499,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 222,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 182,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 431,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 409,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b5502": {
+          "first_round": 5502,
+          "last_round": 6001,
+          "evaluated_draws": 500,
+          "mean_rank": 4957.648,
+          "hits": {
+            "1": 0,
+            "5": 1,
+            "10": 1,
+            "50": 2,
+            "100": 6
+          },
+          "no_overlap": 30,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 400,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 357,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 1
+            },
+            "selector": {
+              "changed": 455,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 455,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b6002": {
+          "first_round": 6002,
+          "last_round": 6501,
+          "evaluated_draws": 500,
+          "mean_rank": 4980.178,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 0,
+            "100": 5
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 414,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 281,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 404,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 406,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b6502": {
+          "first_round": 6502,
+          "last_round": 7001,
+          "evaluated_draws": 500,
+          "mean_rank": 4942.712,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 0,
+            "50": 2,
+            "100": 4
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 500,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 356,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 340,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 432,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 437,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "b7002": {
+          "first_round": 7002,
+          "last_round": 7139,
+          "evaluated_draws": 138,
+          "mean_rank": 4870.550725,
+          "hits": {
+            "1": 0,
+            "5": 0,
+            "10": 1,
+            "50": 1,
+            "100": 2
+          },
+          "no_overlap": 0,
+          "paired": {
+            "uniform": {
+              "changed": 138,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adjacent": {
+              "changed": 86,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "adaptive": {
+              "changed": 98,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "selector": {
+              "changed": 109,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "challenger": {
+              "changed": 109,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
     }
   },
   "research_evolution": {
@@ -10132,11 +11501,11 @@
     "official_rule_status": "official_rule_anchors_consistent",
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
-    "rule_checked_at_jst": "2026-12-20T20:05:09+09:00",
-    "rule_audit_age_hours": 0.029,
+    "rule_checked_at_jst": "2026-12-21T00:59:18+09:00",
+    "rule_audit_age_hours": 0.001,
     "secondary_feed_status": "validated_no_new_draws",
-    "secondary_checked_at_jst": "2026-12-20T20:05:08+09:00",
-    "secondary_audit_age_hours": 0.03,
+    "secondary_checked_at_jst": "2026-12-21T00:59:16+09:00",
+    "secondary_audit_age_hours": 0.002,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -10153,7 +11522,7 @@
       "latest_observed_round": 7139,
       "latest_matched_round": null,
       "checked_at_jst": "2026-12-20T20:06:09+09:00",
-      "age_hours": 0.013,
+      "age_hours": 4.887,
       "bank_rows": 0,
       "rakuten_rows": 250,
       "matched_rows": 0,
@@ -10185,11 +11554,11 @@
     "actual_purchase": false,
     "promotion_authorized_by_monitor": false,
     "issuance": {
-      "draw_date": "2026-12-20",
+      "draw_date": "2026-12-21",
       "target_round": null,
       "publication_verified": false,
       "actual_purchase": false,
-      "status": "outside_window"
+      "status": "no_reviewed_schedule"
     }
   },
   "auto_learning": {
@@ -10432,6 +11801,15 @@
             "100": 0
           }
         }
+      },
+      "consensus": {
+        "production_promotion_authorized": false,
+        "prediction_skill_confirmed": false,
+        "actual_purchase": false,
+        "tickets_per_model": 1,
+        "scope": "witnessed_verified_ranks_only",
+        "protocol_sha256": "cb8a577953878105708592522c368d37e515bdbfe5f700c22c688a9e8253589a",
+        "period": null
       },
       "top_comparison": {
         "protocol_sha256": "448759009f06fe01eefbacb6aca25079bcff540074234bf8b4dd7ca40b782c2c",
