@@ -1,4 +1,8 @@
-import {normalizeStatus} from "./dashboard.mjs?v=20261105-two-hour-online-learning";
+import {drawSummary,candidateWindow,mountWeekPreview} from "./overview.mjs?v=20261220-week";
+import {mountViews,labelRows} from "./views.mjs?v=20261220-week";
+import {normalizeStatus} from "./dashboard.mjs?v=20261220-rank";
+import {renderAdaptive} from "./adaptive.mjs?v=20261220-rank";
+import {renderRanks} from "./ranking.mjs?v=20261220-rank";
 import {normalizeIntegratedResearch} from "./integrated-research.mjs?v=20261126";
 import {loadPublicSnapshots,createRefreshGate,shouldAutoRefresh,recoveryPercent} from "./dashboard-refresh.mjs?v=20261126";
 import {chartData,drawChart} from "./cashflow-chart.mjs?v=20261126";
@@ -8,9 +12,88 @@ const create=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.class
 const timeFormatter=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
 const japaneseTime=t=>timeFormatter.format(new Date(t))+" JST";
 const yen=n=>typeof n==="number"?n.toLocaleString("ja-JP")+"円":"未算定";
+const showView=mountViews();
+const showWeek=mountWeekPreview();
+function candidateCard(style,label,number,rule,odds){
+  const card=create("div","ticket "+style);
+  card.append(create("span","ticket-label",label),create("strong","",number),
+    create("small","ticket-rule",rule+"　"+odds));
+  return card;
+}
+function renderBoxComparison(data,grid) {
+  const b=data.box_strategy;
+  const evidence=data.auto_learning?.box_research;
+  const pending=data.auto_learning?.integrity_blocker;
+  set("box-prospective",pending?"証拠の不整合により保留":evidence?
+    evidence.evaluated_draws+"回中、桁別 "+evidence.positional_hits+"回・一様 "+evidence.reference_hits+"回的中":"未集計");
+  const notes=[];
+  const health=data.operational_health;
+  if(health?.official_ingestion.state==="access_denied") notes.push("公開元が取得を拒否しています。");
+  if(health?.official_ingestion.state==="latest_unmatched") notes.push("最新回は2公開元の照合待ちです。");
+  if(health?.schedule.reviewed_entries_today_or_later===0) notes.push("今後の承認済み日程は未登録です。");
+  if(evidence?.warmup_draws) notes.push("学習準備中の"+evidence.warmup_draws+"回は比較から除外しました。");
+  set("box-evidence-note",notes.join("")+" 事前記録の公開時刻を確認し、銀行・楽天の結果が一致した回だけを採点します。");
+  const tbody=byId("box-strategy-rows");
+  tbody.replaceChildren();
+  byId("box-comparison").hidden=!b;
+  if(!b){
+    set("box-comparison-state","履歴・予測・配当の整合を確認できるまで、専用候補と過去比較を保留します。");
+    return;
+  }
+  grid.append(candidateCard("box-pick","ボックス",b.next.numbers[0],"順不同","0.24%"));
+  const all=b.all;
+  set("box-comparison-state","第2〜"+b.last_round+"回の二次履歴。従来方式で申込不可の"+b.excluded_rounds+
+    "回を全方式から除外し、各"+all.tickets.toLocaleString("ja-JP")+"口（"+yen(all.cost_yen)+"）で再計算。");
+  const percent=(v,scale=100,decimals=4)=>v==null?"—":(v*scale).toFixed(decimals)+"%";
+  for(const [name,score] of [["従来の再採点",all.legacy],["4種類・一様",all.uniform_distinct],["4種類・桁別",all.positional_distinct]]){
+    const row=create("tr"), head=create("th","",name);
+    head.scope="row";
+    row.append(head);
+    for(const txt of [percent(score.mean_theoretical_hit_rate),score.hits+"回",percent(score.hit_rate),
+                      percent(score.recovery_percent,1,2),yen(score.net_yen)]) row.append(create("td","",txt));
+    tbody.append(row);
+  }
+  const late=b.after_5000;
+  set("box-comparison-late",late.tickets?
+    "第5,001回以降の"+late.tickets.toLocaleString("ja-JP")+"口では、一様選択が"+late.uniform_distinct.hits+
+    "回、桁別モデルが"+late.positional_distinct.hits+"回的中。将来の優位性は未確認です。":"後半の比較対象はまだありません。");
+}
+function renderAdditionalResearch(data,grid){
+  const e=data.expanding_straight,s=data.box_strategy?.set_strategy;
+  const sep=n=>n.toLocaleString("ja-JP");
+  byId("expanding-panel").hidden=!e;
+  if(e){
+    set("expanding-pick","第"+e.next.target_round+"回　"+e.next.numbers[0]+"（未発行）");
+    const hits=c=>c?sep(c.evaluated_draws)+"回中、全期間学習 "+c.straight_hits+"回・一様 "+c.uniform_reference_hits+"回":"対象なし";
+    set("expanding-all",hits(e.all));
+    set("expanding-late",hits(e.late));
+    const score=e.late||e.all;
+    set("expanding-scores",(e.late?"第5,001回以降":"全評価期間")+"の平均対数スコア差 "+
+      score.mean_log_score_edge_vs_uniform.toFixed(7)+" ／ Brier改善 "+
+      score.mean_brier_improvement_vs_uniform.toExponential(3));
+  }
+  byId("set-comparison").hidden=!s;
+  byId("set-selection-note").hidden=!s||s.next.model==="uniform_distinct";
+  if(s){
+    grid.append(candidateCard("set-pick","セット",s.next.numbers[0],"完全一致＋順不同","0.24%"));
+    set("set-comparison-state","ボックスと同じ"+sep(s.all.tickets)+"口で集計。セットの回別配当は未取得のため、収支は算出していません。");
+    const tiers=r=>"完全一致 "+r.straight_hits+"回・順不同のみ "+r.box_only_hits+"回（計"+r.total_hits+"回）";
+    set("set-positional",tiers(s.all.positional_distinct));
+    set("set-uniform",tiers(s.all.uniform_distinct));
+    const late=s.after_5000;
+    set("set-late",late.tickets?"第5,001回以降の"+sep(late.tickets)+"口での完全一致は、桁別 "+
+      late.positional_distinct.straight_hits+"回・一様 "+late.uniform_distinct.straight_hits+"回です。":"");
+  }
+  const a=data.auto_learning?.additional_research;
+  const block=data.auto_learning?.integrity_blocker?"証拠の不整合により保留":!a?"未集計":"";
+  set("expanding-prospective",block||a.evaluated_draws+"回中、全期間学習 "+a.expanding_hits+"回・一様 "+a.uniform_straight_hits+"回的中");
+  set("set-prospective",block||a.set_evaluated_draws+"回中、完全一致 "+a.set_straight_hits+
+    "回・順不同のみ "+a.set_box_only_hits+"回（一様 "+a.reference_set_straight_hits+"回・"+a.reference_set_box_only_hits+"回）");
+}
 function render(data){
   set("draw-count",data.consistent_rounds);set("issue-count",data.issued_draws);set("graded-count",data.graded_issued_draws);
   const week=data.recent_week;
+  showWeek(week);
   const prospective=byId("recent-week-prospective-rows");
   const retrospective=byId("recent-week-research-rows");
   prospective.replaceChildren();
@@ -75,21 +158,44 @@ function render(data){
     addWeekRow(prospective,["データ更新待ち","—","—","—"]);
     addWeekRow(retrospective,["データ更新待ち","—","—","—"]);
   }
-  const label=data.source_status==="conflict"?"ソース不一致":data.auto_verified_rounds?"銀行＋販売元照合":data.consistent_rounds?"手入力2系統一致":"抽せん結果未登録";
-  set("status-pill",label);byId("status-pill").className="pill"+(data.source_status==="conflict"?" block":data.stale||!data.consistent_rounds?" warn":"");
-  set("refresh-time","生成 "+japaneseTime(data.generated_at_jst)+(data.stale?"・監視更新遅延":""));
-  const draw=data.latest_consistent_draw;
-  const secondary=data.latest_unverified_draw;
-  const visible=draw||secondary;
-  set("draw-number",visible?visible.winning_number.split("").join(" "):"— — — —");
+  const conflict=data.source_status==="conflict";
+  const {draw,label,origin,prior,tone}=drawSummary(data);
+  set("status-pill",label);
+  byId("status-pill").className="pill"+(tone?" "+tone:"");
+  set("refresh-time","データ生成 "+japaneseTime(data.generated_at_jst));
+  const digits=byId("draw-number");
+  digits.replaceChildren();
+  for(const digit of draw?.winning_number||"————")digits.append(create("span","",digit));
   set("draw-details",draw?
-    `第${draw.round}回 ・ ${draw.draw_date} ・ ${draw.status==="auto_verified_two_publishers"?"みずほ銀行＋楽天公開結果が一致":"2つの手入力記録が一致"}`:
-    secondary?`第${secondary.round}回 ・ ${secondary.draw_date} ・ 楽天公表の参考番号【みずほ銀行未照合・正式採点不可】`:
-    "照合一致した抽せん情報はまだありません。");
+    "第"+draw.round.toLocaleString("ja-JP")+"回　"+draw.draw_date.replaceAll("-","/")+"\n"+origin:
+    "登録された結果はありません。");
+  byId("previous-verified").hidden=!prior;
+  set("previous-verified",prior?"直近の照合済みは第"+prior.round.toLocaleString("ja-JP")+"回":"");
   const issued=data.published_forecast,holder=byId("issued-numbers");holder.replaceChildren();
-  set("issued-meta",issued?`第${issued.target_round}回 / ${issued.draw_date} / ${issued.mode} / 発行: ${japaneseTime(issued.issued_at_jst)}`:"事前発行した予測はありません。研究候補は公開済みとして扱いません。");
-  if(issued)for(const [i,num] of issued.numbers.entries()){
-    const card=create("div","ticket");card.append(create("small","",`予測 ${i+1}`),create("strong","",num));holder.append(card);
+  const advice=data.operational_health?.issuance;
+  const adviceLabels={
+    outside_window:"自動発行の時間外です。",no_reviewed_schedule:"承認済みの抽せん日程がありません。",
+    review_not_yet_effective:"日程の承認時刻前です。",missing_previous_verified_draw:"直前回の銀行・楽天の照合待ちです。",
+    outcome_already_observed:"対象回以降の結果があるため発行を停止しました。",integrity_blocked:"記録に不整合があるため発行を停止しました。",
+    ready_to_issue:"発行条件を満たしています。台帳には未登録です。",existing_manual_advice:"手動で発行した記録があります。",
+    awaiting_publication_witness:"台帳に登録済みです。締切前の公開を確認しています。",
+    missed_deadline:"未発行のまま自動発行の締切を過ぎました。",
+    unconfirmed_at_cutoff:"締切前の公開を確認できず、採点を保留しています。",
+    publication_verified:"締切前のGitHub公開と台帳の一致を確認しました。"
+  };
+  const waiting=advice?.status==="awaiting_publication_witness"||advice?.status==="unconfirmed_at_cutoff";
+  byId("issue-empty").hidden=Boolean(issued);
+  set("issue-empty",waiting?"公開確認待ち":advice?.status==="integrity_blocked"?"発行保留":"記録なし");
+  set("issue-status",advice?advice.draw_date.replaceAll("-","/")+(advice.target_round?"　第"+advice.target_round+"回":"")+
+    "\n"+adviceLabels[advice.status]:issued?"":"データ生成時点で表示できる正式予測はありません。");
+  byId("issued-meta").hidden=!issued;
+  const mode={straight:"ストレート",box:"ボックス",set:"セット"};
+  set("issued-meta",issued?"直近は第"+issued.target_round+"回（"+(mode[issued.mode]||issued.mode)+"）"+
+    "　"+japaneseTime(issued.issued_at_jst)+"発行":"");
+  if(issued)for(const num of issued.numbers){
+    const card=create("div","ticket");
+    card.append(create("strong","",num));
+    holder.append(card);
   }
   const graded=data.latest_graded_issued_forecast,grades=byId("grades");grades.replaceChildren();
   set("grade-meta",graded?`第${graded.round}回 ・ 当せん番号 ${graded.winning_number} ・ ${graded.tickets.length}口中 ${graded.winning_tickets}口一致 ・ ${graded.verification==="bank_primary_rakuten_publication_match"?"銀行と楽天の自動照合":"手動2ソース記録の一致"}`:"2ソース入力一致と抽せん前発行の両方を確認できる成績はまだありません。");
@@ -145,7 +251,8 @@ function render(data){
       '正式な事前発行予測ではありません。');
   // Always display the *latest valid* research candidate, not the old replay
   // when a newer, checksum-verified self-evolution generation has succeeded.
-  const current=data.latest_research_forecast;
+  const {target,hold}=candidateWindow(data);
+  const current=hold?null:data.latest_research_forecast;
   const forecastSource=current?.source==='validated_research_evolution'?
       '自己進化研究モデル（最新検証世代）':
       current?.source==='validated_single_ticket_replay'?
@@ -167,16 +274,34 @@ function render(data){
       '予測候補に変更あり（対象回・数字・モデル・情報源のいずれか）':
       '前回公開分から予測候補に変更なし'):"予測の生成待ち");
   const forecastGrid=byId("latest-candidate-numbers");forecastGrid.replaceChildren();
+  const source=data.box_strategy?.next;
+  set("research-round",target&&!hold?"第"+target.toLocaleString("ja-JP")+"回":"");
+  const shared=current&&data.box_strategy===undefined;
+  byId("candidate-source").hidden=Boolean(hold)||(!current&&!source);
+  const sharedNote=shared?(new Set(current.number).size===1?
+    "4桁が同じため、ボックスの対象外です。":"ストレートとボックスで同じ番号を使う研究です。"):"";
+  set("research-note",sharedNote+"二次履歴に基づく試算です。当せん率の向上は未確認です。");
+  const methodology=[];
   if(current){
-    const num=current.number;
-    const card=create("div","ticket");
-    const eligible=new Set(num).size>1;
-    card.append(create("small","","最新の研究1口"),
-                create("strong","",num),
-                create("small","",eligible?
-                  "ストレート可・ボックス可":"ストレート可・ボックス不可（4桁同一）"));
-    forecastGrid.append(card);
+    forecastGrid.append(candidateCard("straight-pick","ストレート",current.number,"完全一致","0.01%"));
+    methodology.push("ストレートは"+(current.model==="uniform"?"一様選択":current.model)+"です。");
   }
+  if(source)methodology.push("ボックスは"+(source.model==="uniform_distinct"?"準備期間中の一様選択":"直近"+source.training_rounds+"回の桁別集計")+"で、順不同の24通りが対象です。");
+  if(data.box_strategy?.set_strategy)methodology.push("セットは完全一致1通り（0.01%）と、それ以外の順不同23通り（0.23%）です。");
+  set("ticket-methods",methodology.join(""));
+  renderBoxComparison(data,forecastGrid);
+  renderAdditionalResearch(data,forecastGrid);
+  renderAdaptive(data);
+  renderRanks(data);
+  if(hold||!forecastGrid.children.length){
+    forecastGrid.replaceChildren(create("p","subtle",hold||"最新履歴での再計算を待っています。"));
+  }
+  byId("box-detail").hidden=data.box_strategy===undefined;
+  byId("comparisons").hidden=!byId("comparisons").querySelector("details:not([hidden])");
+  byId("rank-link").hidden=!data.straight_ranks;
+  const liveEvidence=data.auto_learning;
+  byId("witnessed-research").hidden=!(liveEvidence?.box_research||liveEvidence?.additional_research||
+    liveEvidence?.adaptive_research||liveEvidence?.rank_research);
   const f=box;
   set("simulation-scope",financeReady?
     "第"+f.first_evaluated_round+"〜"+f.last_evaluated_round+"回 / "+
@@ -380,7 +505,7 @@ function render(data){
   set("ops-last-feed",ops?.secondary_checked_at_jst?japaneseTime(ops.secondary_checked_at_jst):"確認できません");
   const health=data.operational_health;
   const labels={not_checked:"診断未登録",invalid_evidence:"診断不一致・保留",stale:"取得診断更新遅延",
-    publisher_disagreement:"公開元不一致",access_denied:"公開元アクセス拒否",no_matches:"照合0件",matched:"一致あり（予測力とは別）",
+    publisher_disagreement:"公開元不一致",access_denied:"公開元アクセス拒否",no_matches:"照合0件",latest_unmatched:"最新回の照合待ち",matched:"一致あり（予測力とは別）",
     no_reviewed_target:"当日の承認済み日程なし",review_not_yet_effective:"承認時刻前",freeze_window_closed:"固定期限経過",reviewed_target:"当日の日程承認済み",invalid_schedule:"日程不正・保留",
     integrity_blocked:"証拠不整合",no_verified_draws:"公式学習データなし",verified_history_available:"公式履歴あり",no_forecasts:"事前予測なし",witnesses_pending:"公開証跡不足",witnesses_recorded:"公開証跡あり",insufficient_draws:"将来検証不足",minimum_count_met_not_proof:"最低件数到達・予測力未証明"};
   const h=health?.official_ingestion;
@@ -392,8 +517,13 @@ function render(data){
   progress.max=automated?.required_prospective_draws||1;
   progress.value=automated?.eligible_prospective_draws||0;
   progress.hidden=!automated;
-  set("overview-alert",(data.stale?"公開スナップショットは更新遅延または時刻不正。表示値は生成時点の履歴です。 ":"")+
-    "将来の予測優位性・実収益は未証明。購入記録とは区別しています。");
+  const alerts=[];
+  if(data.stale)alerts.push(data.ageMinutes<0?"生成時刻が未来の日付です。端末の時計とデータをご確認ください。":
+    "データ生成から"+Math.floor(data.ageMinutes/60)+"時間"+Math.floor(data.ageMinutes%60)+"分経過。表示は生成時点の内容です。");
+  if(conflict)alerts.push("公開元の情報が一致していません。正式な採点は保留です。");
+  if(automated?.integrity_blocker||advice?.status==="integrity_blocked")alerts.push("記録の不整合を検出しました。運用状況を確認してください。");
+  byId("overview-alert").hidden=!alerts.length;
+  set("overview-alert",alerts.join(" "));
   set("health-ingestion-time",h?.checked_at_jst?japaneseTime(h.checked_at_jst):"未確認");
   set("health-counts",h?.bank_rows==null?"未確認":[h.bank_rows,h.rakuten_rows,h.matched_rows].join("／")+"件");
   set("health-schedule",labels[health?.schedule.state]??"未確認");
@@ -450,7 +580,9 @@ const gate=createRefreshGate(async()=>{
     const data=normalizeStatus(result.status);
     render(data);
     renderIntegrated(data,result.integrated);
+    labelRows();
     content.hidden=false;
+    showView();
   }catch(e){
     // All evidence-bearing values are hidden, not left behind an error banner.
     content.hidden=true;

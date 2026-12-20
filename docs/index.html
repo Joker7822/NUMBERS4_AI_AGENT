@@ -6,57 +6,206 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Numbers4 AI Agent: 根拠を区別する独立した研究・予測監査ダッシュボード">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>NUMBERS4 AI AGENT | EVIDENCE DASHBOARD</title>
-  <link rel="stylesheet" href="style.css?v=20261126-cashflow">
-  <script type="module" src="app.js?v=20261126-cashflow"></script>
+  <title>ナンバーズ4｜予測と検証</title>
+  <link rel="stylesheet" href="style.css?v=20261220-week">
+  <script type="module" src="app.js?v=20261220-week"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">本文へ移動</a>
   <div class="page">
     <header class="topbar">
-      <a href="#top" class="brand"><span class="logo">N<span>4</span></span><span class="brand-name"><strong>NUMBERS4 <em>AI AGENT</em></strong><small>INDEPENDENT RESEARCH SYSTEM</small></span></a>
-      <button id="refresh" class="button" type="button" aria-controls="dashboard-content">↻ 最新データを読み込む</button>
+      <a href="#overview" class="brand" aria-label="ナンバーズ4 概要へ">
+        <span class="logo" aria-hidden="true">N4</span>
+        <h1>NUMBERS4 <span>AI AGENT</span></h1>
+      </a>
+      <div class="sync">
+        <span id="refresh-time" role="status">データを確認中</span>
+        <button id="refresh" type="button" aria-label="最新データを読み込む" aria-controls="dashboard-content">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2.3 7M21 4v7h-7"/></svg>
+          更新
+        </button>
+      </div>
     </header>
     <main id="top" tabindex="-1">
-      <section class="hero">
-        <div class="eyebrow"><span class="pulse"></span> FOUR DIGITS / INDEPENDENT EVIDENCE</div>
-        <h1>NUMBERS4 <span>研究監査</span></h1>
-        <p>ナンバーズ4専用の独立した研究・記録システムです。候補、事前発行、結果照合、過去検証を混同しません。</p>
-        <div class="hero-meta"><span id="status-pill" class="pill">データ取得中</span><span id="refresh-time" role="status">公開JSONを確認中</span></div>
-      </section>
       <div id="error" role="alert" class="error" hidden></div>
       <noscript><p class="error">公開データを検証して表示するにはJavaScriptが必要です。</p></noscript>
       <div id="dashboard-content" hidden>
-      <section class="overview" id="overview" aria-labelledby="overview-title">
-        <div class="overview-heading"><h2 id="overview-title">主要指標</h2><span>実績・履歴研究を分けて表示</span></div>
-        <p id="overview-alert" class="overview-alert" role="status">公開データを検証中です。</p>
-      <section class="stats" aria-label="主要指標">
-        <article class="stat"><label>公開元照合済み抽せん</label><strong id="draw-count">—</strong><small>銀行＋販売元または手入力を照合</small></article>
-        <article class="stat"><label>事前発行の記録</label><strong id="issue-count">—</strong><small>発行と実際の購入は別</small></article>
-        <article class="stat"><label>採点できた発行回</label><strong id="graded-count">—</strong><small>事前発行＋2系統一致のみ</small></article>
-        <article class="stat"><label>予測力の実証</label><strong class="neutral">未確定</strong><small>研究用の暫定スコアを断定しない</small></article>
-      </section>
-        <div class="overview-grid">
-          <article class="overview-metric"><h3>公式学習データ</h3><strong id="overview-official">—</strong><p id="overview-ingestion">取得診断未確認</p></article>
-          <article class="overview-metric"><h3>独立した将来検証</h3><strong id="overview-prospective">—</strong><progress id="overview-progress" max="1" value="0" aria-label="必要な独立将来検証件数に対する進捗"></progress><p>件数到達だけでは予測力を証明しません。</p></article>
-          <article class="overview-metric"><h3>ストレート仮想回収率</h3><strong id="overview-straight">—</strong><p id="overview-straight-net">二次履歴・実購入なし</p></article>
-          <article class="overview-metric"><h3>BOX仮想回収率</h3><strong id="overview-box">—</strong><p id="overview-box-net">二次履歴・実購入なし</p></article>
-        </div>
-        <p class="subtle" id="overview-history">履歴の範囲を確認中です。</p>
-        <p class="subtle">仮想回収率＝仮想払戻額 ÷ 仮想購入額 × 100。仮想収益率（差引収支 ÷ 購入額）とは別の値です。券種は別々の仮想シナリオで、将来の収益予測ではありません。</p>
-      </section>
-      <nav class="section-nav" aria-label="ダッシュボード内の項目">
-        <a href="#overview">主要指標</a><a href="#recent-week-forecast-audit">直近7日</a><a href="#integrated-research-audit">回収率・リスク</a><a href="#cashflow-analysis">資金推移</a><a href="#historical-straight-finance">収支明細</a><a href="#online-operations">運用監視</a><a href="#predictive-auto-learning">将来検証</a><a href="#recursive-research-evolution">研究履歴</a>
+      <nav class="section-nav" aria-label="表示する項目">
+        <a href="#overview" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          概要
+        </a>
+        <a href="#results">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M9 13l2 2 5-5"/><rect x="8" y="3" width="8" height="4" rx="1"/></svg>
+          予測成績
+        </a>
+        <a href="#returns">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l5-6 4 3 5-7"/></svg>
+          仮想収支
+        </a>
+        <a href="#operations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg>
+          運用・研究
+        </a>
       </nav>
+      <p id="overview-alert" class="overview-alert" role="status" hidden></p>
+      <div id="overview" class="view" data-view tabindex="-1" aria-label="概要">
+        <div class="headlines">
+          <section class="panel headline" id="result-card">
+            <div class="card-label"><h2>抽せん結果</h2><span id="status-pill" class="pill">確認中</span></div>
+            <div id="draw-number" class="big-digits" aria-live="polite"></div>
+            <p id="draw-details" class="panel-foot"></p>
+            <p id="previous-verified" class="panel-foot" hidden></p>
+          </section>
+          <section class="panel headline" id="issue-card">
+            <div class="card-label"><h2>正式予測</h2><a class="text-link" href="#results">成績を見る</a></div>
+            <div id="issued-numbers" class="ticket-grid"></div>
+            <strong id="issue-empty" aria-live="polite">確認中</strong>
+            <p id="issued-meta" class="panel-foot" hidden></p>
+            <p id="issue-status" class="panel-foot"></p>
+          </section>
+        </div>
+        <section class="panel picks" id="latest-research-forecast">
+          <div class="card-label">
+            <h2>次回の研究候補 <span id="research-round"></span></h2>
+            <span class="research-flag">未発行・未購入</span>
+          </div>
+        <div id="latest-candidate-numbers" class="ticket-grid" aria-label="券種別の研究候補" aria-live="polite"></div>
+          <p class="subtle" id="research-note">二次履歴から券種ごとに1口ずつ試算しています。将来の当せん率向上は未確認です。</p>
+          <details class="candidate-detail" id="candidate-source">
+            <summary>選び方と更新日時</summary>
+            <p class="subtle">画面を開いたままでも2分おきに更新を確認します。</p>
+        <p id="set-selection-note" class="subtle" hidden>ボックスとセットは同じ4種類の数字を選びます。セットは24通りから桁別確率が最も高い並びを選び、完全一致と順不同のみの一致を分けて集計します。</p>
+            <p id="ticket-methods" class="subtle"></p>
+          <div id="latest-candidate-meta" class="panel-foot">研究候補を確認中です。</div>
+          <div class="data-row"><span>計算元・研究モデル</span><strong id="latest-candidate-source">—</strong></div>
+          <div class="data-row"><span>算出日時</span><strong id="latest-candidate-computed">—</strong></div>
+          <div class="data-row"><span>最終変更日時</span><strong id="latest-candidate-last-change">—</strong></div>
+          <p class="subtle" id="latest-candidate-change">変更状況を確認中です。</p>
+        </details>
+        </section>
+        <section class="panel week-preview" id="week-preview" aria-labelledby="week-title" hidden>
+          <div class="card-label">
+            <h2 id="week-title">直近7日間の参考番号</h2>
+            <a class="text-link" href="#recent-week-forecast-audit">照合の詳細</a>
+          </div>
+          <div id="week-days" role="group" aria-label="日付を選んで研究候補と照合"></div>
+          <div id="week-detail" aria-live="polite" aria-atomic="true">
+            <span id="week-round"></span>
+            <span>再計算 <b id="week-number"></b></span>
+            <span>参考番号 <b id="week-result"></b></span>
+            <strong id="week-verdict"></strong>
+          </div>
+          <p class="subtle">日付を選ぶと、その回の研究候補と比較できます。銀行未照合の二次資料を使い、正式成績から除外しています。</p>
+        </section>
+        <section class="panel comparisons" id="comparisons">
+          <h2>過去のデータで比較</h2>
+        <details class="candidate-detail" id="rank-panel" hidden>
+          <summary>当せん番号の順位と1口選択</summary>
+          <div class="data-row"><span id="rank-label">未発行の研究候補</span><strong id="rank-pick">—</strong></div>
+          <p id="rank-reason" class="subtle"></p>
+          <p class="subtle">全10,000通りの中で、当せん番号を何位に置けたかを比較します。平均順位は小さいほど良く、一様な抽せんなら期待値は5,000.5位です。</p>
+          <div class="adaptive-filter rank-filters">
+            <label>期間<select id="rank-period"></select></label>
+            <label>集計範囲<select id="rank-k">
+              <option value="1">1位のみ</option><option value="5">5位以内</option>
+              <option value="10">10位以内</option><option value="50">50位以内</option>
+              <option value="100">100位以内</option>
+            </select></label>
+          </div>
+          <p id="rank-range" aria-live="polite"></p>
+          <div class="research-table-wrap" role="region" aria-label="当せん番号の順位と該当率" tabindex="0">
+            <table class="research-table rank-table">
+              <thead><tr><th scope="col">方式</th><th scope="col">平均順位</th><th scope="col" id="rank-count">1位</th><th scope="col">該当率</th></tr></thead>
+              <tbody id="rank-rows"></tbody>
+            </table>
+          </div>
+          <p id="rank-breakdown"></p>
+          <p id="rank-test" class="subtle"></p>
+          <p class="subtle">上位に入った回数は順位の評価です。1口での的中は1位のみです。すべて過去の二次履歴からの再計算で、将来の当せん率向上は未確認です。</p>
+        </details>
+        <details class="candidate-detail" id="adaptive-panel" hidden>
+          <summary>ストレート7方式の期間別成績</summary>
+          <div class="data-row"><span id="adaptive-next">研究候補</span><strong id="adaptive-number">—</strong></div>
+          <p class="subtle">動的合成は、直近最大250回の確率評価を使って次回の比率を決めます。</p>
+          <p id="adaptive-weights"></p>
+          <p class="subtle">2区間判定は、直近250回とその前の250回で対数スコアとBrierスコアがともに一様基準を上回った方式だけを、一様基準に加えます。</p>
+          <p id="adaptive-guard"></p>
+          <div class="adaptive-filter">
+            <label>比較期間
+              <select id="adaptive-period">
+                <option value="all">全評価期間</option>
+                <option value="early">第5,000回まで</option>
+                <option value="late" id="adaptive-late">第5,001回以降</option>
+              </select>
+            </label>
+            <span id="adaptive-range" aria-live="polite"></span>
+          </div>
+          <div class="research-table-wrap" role="region" aria-label="ストレート1口の過去比較" tabindex="0">
+            <table class="research-table adaptive-table">
+              <thead><tr><th scope="col">方式</th><th scope="col">的中</th><th scope="col">平均対数差</th><th scope="col">Brier改善</th></tr></thead>
+              <tbody id="adaptive-rows"></tbody>
+            </table>
+          </div>
+          <p class="subtle">どちらのスコアも正の値が一様基準より良い評価を示します。過去の二次履歴での比較です。後半の期間も将来の優位性を証明する独立検証には使えません。</p>
+          <p id="adaptive-tail" class="subtle"></p>
+          <p id="adaptive-fallback" class="subtle"></p>
+          <p id="adaptive-stability" class="subtle"></p>
+        </details>
+        <details class="candidate-detail" id="expanding-panel" hidden>
+          <summary>全期間学習と一様基準の比較</summary>
+          <div class="data-row"><span>比較用の研究候補</span><strong id="expanding-pick">—</strong></div>
+          <div class="data-row"><span>第2回からの的中</span><strong id="expanding-all">—</strong></div>
+          <div class="data-row"><span>第5,001回以降の的中</span><strong id="expanding-late">—</strong></div>
+          <p class="subtle" id="expanding-scores"></p>
+          <p class="subtle">各桁の数字に1,000件ずつ加えて、過去全回の出現率を均等な分布に近づけています。差が正なら一様基準より良い確率評価です。将来の当せん率向上は未確認です。</p>
+        </details>
+          <details class="candidate-detail" id="box-detail">
+            <summary>ボックスとセットの的中内訳</summary>
+        <p class="subtle" id="box-comparison-state" role="status">比較データを確認中です。</p>
+        <div id="box-comparison" hidden>
+          <div class="research-table-wrap" tabindex="0" role="region" aria-label="同じ口数でのボックス比較">
+            <table class="research-table stack-table box-comparison-table">
+              <thead><tr><th scope="col">選び方</th><th scope="col">平均理論率</th><th scope="col">的中</th><th scope="col">過去的中率</th><th scope="col">仮想回収率</th><th scope="col">仮想収支</th></tr></thead>
+              <tbody id="box-strategy-rows"></tbody>
+            </table>
+          </div>
+          <p id="box-comparison-late" class="subtle"></p>
+          <p class="subtle">4種類の数字を使うと1組につき24通りが当せん対象になります。桁別モデルは210組を比較します。的中が多くても回収率が下がる場合があります。</p>
+        </div>
+        <div id="set-comparison" hidden>
+          <h3 class="research-subhead">セットの過去的中内訳</h3>
+          <p class="subtle" id="set-comparison-state"></p>
+          <div class="data-row"><span>桁別モデル</span><strong id="set-positional">—</strong></div>
+          <div class="data-row"><span>一様選択</span><strong id="set-uniform">—</strong></div>
+          <p class="subtle" id="set-late"></p>
+        </div>
+          </details>
+        </section>
+      </div>
+      <div id="results" class="view" data-view tabindex="-1" hidden>
+        <h2 class="view-title">正式予測の成績</h2>
+      <section class="stats" aria-label="主要指標">
+        <article class="stat"><label>照合済みの抽せん</label><strong id="draw-count">—</strong><small>銀行＋販売元または手入力を照合</small></article>
+        <article class="stat"><label>正式発行</label><strong id="issue-count">—</strong><small>発行と実際の購入は別</small></article>
+        <article class="stat"><label>採点済み</label><strong id="graded-count">—</strong><small>事前発行＋2系統一致のみ</small></article>
+        <article class="stat"><label>予測力の実証</label><strong class="neutral">未確定</strong><small>将来の検証が必要です</small></article>
+      </section>
+      <section class="panel">
+        <h2>直近の事前発行予測の成績</h2>
+        <p class="subtle">実際の購入履歴ではありません。当せん金額・実収益は確認済みの購入記録がない限り算出しません。</p>
+        <div id="grade-meta" class="panel-foot">照合できる事前発行予測がありません。</div>
+        <div id="grades" class="grade-grid"></div>
+      </section>
       <section class="panel" id="recent-week-forecast-audit">
-        <div class="panel-head"><span>LAST 7 DAYS / JAPAN TIME / EVIDENCE SEPARATED</span><h2>直近7日間の予測番号・当せん結果照合</h2></div>
+        <h2>直近7日間の照合</h2>
         <p class="subtle" id="recent-week-window">日本時間で直近7日間の対象日を確認中です。</p>
         <div class="data-row"><span>正式な事前発行予測と公式採点</span><strong id="recent-week-issued-count">—</strong></div>
         <div class="data-row"><span>抽せん前のシャドー予測と証拠付き照合</span><strong id="recent-week-shadow-count">—</strong></div>
         <div class="data-row"><span>研究用再現予測と参考一致</span><strong id="recent-week-research-count">—</strong></div>
         <h3 class="research-subhead">事前発行・シャドー予測（正式採点は独立した照合結果のみ）</h3>
         <div class="research-table-wrap">
-          <table class="research-table" aria-label="直近7日の事前発行・シャドー予測の公式照合">
+          <table class="research-table stack-table" aria-label="直近7日の事前発行・シャドー予測の公式照合">
             <thead><tr><th scope="col">回号・日付／区分</th><th scope="col">予測番号</th><th scope="col">確認済み結果</th><th scope="col">照合判定</th></tr></thead>
             <tbody id="recent-week-prospective-rows"><tr><td colspan="4">確認中</td></tr></tbody>
           </table>
@@ -64,7 +213,7 @@
         <h3 class="research-subhead">研究用・過去再現の参考照合（正式な予測実績ではありません）</h3>
         <p class="subtle">以下は抽せん後にも再計算される履歴研究の1口です。数字の一致は二次公開資料との参考比較であり、事前公開の的中実績や銀行一次照合ではありません。</p>
         <div class="research-table-wrap">
-          <table class="research-table" aria-label="直近7日の研究用再現予測と参考結果">
+          <table class="research-table stack-table" aria-label="直近7日の研究用再現予測と参考結果">
             <thead><tr><th scope="col">回号・日付</th><th scope="col">過去再現の1口</th><th scope="col">参考当せん番号</th><th scope="col">参考照合</th></tr></thead>
             <tbody id="recent-week-research-rows"><tr><td colspan="4">確認中</td></tr></tbody>
           </table>
@@ -72,24 +221,28 @@
         <p class="subtle" id="recent-week-evidence-note">未照合の数字は正式な的中判定に使いません。</p>
         <p class="subtle">参照：<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/data/issued_forecasts.jsonl" rel="noopener noreferrer">事前発行記録</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_round_predictions.csv" rel="noopener noreferrer">研究の回別再計算</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/prospective_auto_learning_status.json" rel="noopener noreferrer">昇格判定</a></p>
       </section>
-      <section class="panel" id="integrated-research-audit">
-        <h2>回収率・確率・資金リスクの統合研究監査</h2>
-        <p class="subtle">二次履歴による仮想評価です。実購入・将来の利益・公式配当の検証ではありません。</p>
-        <p id="integrated-state" class="subtle" role="status">統合監査データを確認中</p>
-        <div id="integrated-values" hidden>
-          <div class="data-row"><span>一様基準の期待回収率（ストレート／有効BOX）</span><strong id="integrated-reference">—</strong></div>
-          <div class="data-row"><span>仮想系列の損失割合（ストレート／有効BOX）</span><strong id="integrated-loss">—</strong></div>
-          <div class="data-row"><span>最大ドローダウン（ストレート／BOX再採点）</span><strong id="integrated-drawdown">—</strong></div>
-          <div class="data-row"><span>最長連続不的中（ストレート／BOX再採点）</span><strong id="integrated-streak">—</strong></div>
-          <div class="data-row"><span>配当MAE（累積／直近30／直近100、後半履歴）</span><strong id="integrated-payout">—</strong></div>
-          <div class="data-row"><span>BOXモデルの平均log-score差（全評価期間）</span><strong id="integrated-box">—</strong></div>
-          <div class="data-row"><span>アンサンブルの平均log-score差（全評価期間）</span><strong id="integrated-ensemble">—</strong></div>
+        <section class="panel" id="witnessed-research">
+          <h2>抽せん前に記録した研究候補の成績</h2>
+        <div class="data-row"><span>順位による1口選択</span><strong id="rank-live">未確認</strong></div>
+        <div class="data-row"><span>動的合成と2区間判定</span><strong id="adaptive-live">未確認</strong></div>
+        <div class="data-row"><span>ストレート全期間学習</span><strong id="expanding-prospective">未確認</strong></div>
+        <div class="data-row"><span>ボックス</span><strong id="box-prospective">未確認</strong></div>
+        <div class="data-row"><span>セット</span><strong id="set-prospective">未確認</strong></div>
+        <p class="subtle" id="box-evidence-note"></p>
+        </section>
+        <a id="rank-link" href="#rank-panel" class="more-link">当せん番号の順位を比較する<span aria-hidden="true">→</span></a>
+      </div>
+      <div id="returns" class="view" data-view tabindex="-1" hidden>
+        <h2 class="view-title">過去の仮想収支</h2>
+        <p class="subtle">ストレートとボックスを別々に試算しています。実際の購入・払戻実績は含みません。</p>
+        <div class="overview-grid">
+          <article class="overview-metric"><h3>ストレート仮想回収率</h3><strong id="overview-straight">—</strong><p id="overview-straight-net">二次履歴による試算</p></article>
+          <article class="overview-metric"><h3>ボックスの仮想回収率</h3><strong id="overview-box">—</strong><p id="overview-box-net">二次履歴による試算</p></article>
         </div>
-        <div class="data-row"><span>公式照合・将来検証（現行ステータス）</span><strong id="integrated-prospective">—</strong></div>
-        <p class="subtle">各評価の対象期間・BOX抽出条件は異なります。期待回収率は実績ではなく、統計スコアは利益率ではありません。正の期待値は未証明、購入判断はSKIP。</p>
-      </section>
+        <p class="subtle" id="overview-history">履歴の範囲を確認中です。</p>
+        <p class="subtle">仮想回収率＝仮想払戻額 ÷ 仮想購入額 × 100。仮想収益率（差引収支 ÷ 購入額）とは別の値です。券種は別々の仮想シナリオで、将来の収益予測ではありません。</p>
       <section class="panel" id="cashflow-analysis">
-        <div class="panel-head"><span>HISTORICAL CASH FLOW / RISK</span><h2>累積仮想収支とドローダウン</h2></div>
+        <h2>累積仮想収支とドローダウン</h2>
         <p class="subtle">第2回から1口200円で再現した別々の仮想シナリオ。BOXの4桁同一候補は費用ゼロで除外。実購入・将来の利益を示すものではありません。</p>
         <p id="cashflow-chart-state" role="status" class="subtle">グラフの証拠を検証中</p>
         <div id="cashflow-chart-values" hidden>
@@ -101,109 +254,11 @@
           <p class="subtle">各回の費用・配当から全回を再構成しています。縦軸は円（万＝10,000円）、横軸は回号。数値の詳細は<a href="#integrated-research-audit">統合研究監査</a>と<a href="#historical-straight-finance">仮想収支明細</a>にあります。</p>
         </div>
       </section>
-      <section class="panel" id="recursive-research-evolution">
-        <div class="panel-head"><span>RECURSIVE / WEB RESEARCH / ONE TICKET</span><h2>オンライン情報を活用する研究AIの自己進化</h2></div>
-        <p class="subtle">論文・公開Webから新しい予測手法を探索し、対応する事前実装済みアルゴリズムを時系列に学習します。毎回、第1回を学習して第2回から全回を再予測。前回の開発区間の評価を次のモデル案・検索語にフィードバックします。</p>
-        <div class="data-row"><span>研究サイクルの実行状態</span><strong id="evolution-status">未実行</strong></div>
-        <div class="data-row"><span>研究世代（累計）</span><strong id="evolution-generation">—</strong></div>
-        <div class="data-row"><span>第2回からの再予測対象</span><strong id="evolution-draws">—</strong></div>
-        <div class="data-row"><span>研究モデル候補</span><strong id="evolution-models">—</strong></div>
-        <div class="data-row"><span>オンライン検索で発見した情報</span><strong id="evolution-sources">—</strong></div>
-        <div class="data-row"><span>自動更新した研究候補（次回用・未発行）</span><strong id="evolution-next">—</strong></div>
-        <div class="data-row"><span>研究再計算の最終生成</span><strong id="evolution-time">—</strong></div>
-        <p class="subtle">同じ過去データを再利用するため、サイクルを繰り返しても独立した予測力の証明にはなりません。正式なモデル昇格は将来の事前公開・一次照合が必要です。<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_report.json" rel="noopener noreferrer">研究レポート</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/predictive-research.yml" rel="noopener noreferrer">自動探索・再学習の実行履歴</a></p>
-      </section>
-      <section class="panel" id="latest-historical-verification">
-        <div class="panel-head"><span>LATEST / REPLAY VERIFICATION / 1 TICKET</span><h2>最新世代の過去予測・検証結果</h2></div>
-        <p class="subtle">最新世代で第2回から全回を予測し直した結果を、各回の実結果と突き合わせて表示します。比較するのはストレート1口の研究用再現予測と同条件の一様予測です。二次公開履歴に基づく後付け研究であり、抽せん前の発行実績や銀行公式照合・実購入ではありません。</p>
-        <div class="data-row"><span>研究世代・再計算生成時刻</span><strong id="replay-audit-generation">検証待ち</strong></div>
-        <div class="data-row"><span>回号と評価件数</span><strong id="replay-audit-scope">—</strong></div>
-        <div class="data-row"><span>逐次選択した研究1口の一致</span><strong id="replay-audit-hits">—</strong></div>
-        <div class="data-row"><span>一様1口基準の一致</span><strong id="replay-audit-uniform">—</strong></div>
-        <div class="data-row"><span>的中回数の差（研究−一様）</span><strong id="replay-audit-difference">—</strong></div>
-        <div class="data-row"><span>全期間の平均log-score差（研究−一様）</span><strong id="replay-audit-logscore">—</strong></div>
-        <div class="data-row"><span>一致の理論期待回数（一様1口）</span><strong id="replay-audit-expected">—</strong></div>
-        <p class="subtle" id="replay-audit-state">最新世代の回別検証を確認中です。</p>
-        <h3 class="research-subhead">後期区間のモデル別比較（反復検証のため独立テストではありません）</h3>
-        <p class="subtle" id="replay-audit-late-meta">後期区間のモデル比較を確認中です。</p>
-        <div class="research-table-wrap">
-          <table class="research-table" aria-label="最新世代の研究モデル別ストレート1口比較">
-            <thead><tr><th scope="col">モデル</th><th scope="col">一致回数</th><th scope="col">平均log-score差</th></tr></thead>
-            <tbody id="replay-audit-models"><tr><td colspan="3">未検証</td></tr></tbody>
-          </table>
-        </div>
-        <h3 class="research-subhead">最新12回の再予測照合</h3>
-        <p class="subtle">各回、前回までの結果だけで研究候補を選択。番号の並びまで一致した場合のみ「一致」です。</p>
-        <div class="research-table-wrap">
-          <table class="research-table" aria-label="最新世代の直近12回のストレート予測検証">
-            <thead><tr><th scope="col">回号・日付</th><th scope="col">研究候補</th><th scope="col">実結果</th><th scope="col">ストレート照合</th></tr></thead>
-            <tbody id="replay-audit-recent"><tr><td colspan="4">未検証</td></tr></tbody>
-          </table>
-        </div>
-        <p class="subtle">出典：<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_report.json" rel="noopener noreferrer">世代の研究レポート</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_round_predictions.csv" rel="noopener noreferrer">全回の予測・実結果CSV</a>。過去の評価区間を毎世代再利用するため、将来の予測優位性を示すものではありません。</p>
-      </section>
-      <section class="panel" id="predictive-auto-learning">
-        <div class="panel-head"><span>AI / PROSPECTIVE AUTO-LEARNING</span><h2>予測精度向上の検索・自動学習・本番昇格</h2></div>
-        <p class="subtle">AIの学習はみずほ銀行結果と別の公表元が一致した、過去の結果だけを対象とします。オンライン検索の論文・記事は手法の仮説として評価し、外部コードは自動実行しません。抽せん前のGitHub公開証拠がある将来検証500回以上と、事前登録した逐次統計基準の両方がそろうまで本番モデルは切り替えません。</p>
-        <div class="data-row"><span>自動学習の稼働状態</span><strong id="auto-learning-status">未確認</strong></div>
-        <div class="data-row"><span>現在の本番AIモデル</span><strong id="auto-learning-champion">未確認</strong></div>
-        <div class="data-row"><span>銀行照合済みの学習回数</span><strong id="auto-learning-bank-count">—</strong></div>
-        <div class="data-row"><span>抽せん前の公開証明を確認した予測</span><strong id="auto-learning-witnesses">—</strong></div>
-        <div class="data-row"><span>昇格判定に使える将来検証</span><strong id="auto-learning-prospective">—</strong></div>
-        <div class="data-row"><span>自動昇格の判定</span><strong id="auto-learning-promotion">—</strong></div>
-        <p class="subtle">現在の研究検索・過去再現成績から将来の予測優位性は証明されていません。<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/predictive-research.yml" rel="noopener noreferrer">予測手法のオンライン研究検索</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/verified-autolearn.yml" rel="noopener noreferrer">自動学習・本番昇格の実行履歴</a>。</p>
-      </section>
-      <section class="panel" id="online-operations">
-        <div class="panel-head"><span>07 / ONLINE SOURCES / PRODUCTION MONITORING</span><h2>オンライン情報の検索・検証・運用監視</h2></div>
-        <p class="subtle">宝くじ公式・みずほ銀行など、承認済みの公開元を定期巡回します。取得に成功しただけでは「公式結果確認済み」と判定しません。定期実行はGitHub Actionsで、リアルタイム保証はありません。</p>
-        <div class="data-row"><span>監視の状態</span><strong id="ops-state">未検査</strong></div>
-        <div class="data-row"><span>公式ルールの必須チェック</span><strong id="ops-rules">—</strong></div>
-        <div class="data-row"><span>公式ルール最終確認</span><strong id="ops-last-rules">—</strong></div>
-        <div class="data-row"><span>二次履歴のオンライン照合</span><strong id="ops-source-status">—</strong></div>
-        <div class="data-row"><span>公開履歴最終確認</span><strong id="ops-last-feed">—</strong></div>
-        <div class="data-row"><span>公式取得の診断</span><strong id="health-ingestion">未確認</strong></div>
-        <div class="data-row"><span>取得診断の時刻</span><strong id="health-ingestion-time">—</strong></div>
-        <div class="data-row"><span>銀行／楽天／一致件数（直近取得）</span><strong id="health-counts">—</strong></div>
-        <div class="data-row"><span>公式日程の承認</span><strong id="health-schedule">未確認</strong></div>
-        <div class="data-row"><span>学習データ</span><strong id="health-training">未確認</strong></div>
-        <div class="data-row"><span>事前公開証跡</span><strong id="health-publication">未確認</strong></div>
-        <div class="data-row"><span>将来検証</span><strong id="health-prospective">未確認</strong></div>
-        <div class="data-row"><span>公開スナップショット鮮度</span><strong id="health-freshness">未確認</strong></div>
-        <p class="subtle">公式ルールの必須文言に変化があれば手動確認対象とし、予測コード・配当・発行済み記録を自動変更しません。監視記録：<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_reference_audit.json" rel="noopener noreferrer">公式情報監査</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_source_audit.json" rel="noopener noreferrer">公開データ監査</a>。</p>
-      </section>
-      <section class="panel" id="latest-research-forecast">
-        <div class="panel-head"><span>NEXT / LATEST MODEL RESEARCH</span><h2>最新の予測1口（ストレート・ボックス共通の研究候補）</h2></div>
-        <p class="subtle">新しい研究世代や抽せん履歴の更新で候補が変わった場合は、最新の検証可能な研究1口へ自動で切り替えます。自己進化の評価がまだ終わっていない場合は、現在の履歴を使ったリプレイ候補を暫定表示します。画面を開いたままでも2分おきに最新情報を確認します。ストレートとボックスで番号は共通ですが、ボックスは並び順不問・4桁同一は購入不可です。正式な事前発行・購入実績ではありません。</p>
-        <div id="latest-candidate-meta" class="panel-foot" aria-live="polite">最新の研究予測を読み込み中です。</div>
-        <div id="latest-candidate-numbers" class="ticket-grid" aria-label="最新の研究予測1口"></div>
-        <div class="data-row"><span>計算元・研究モデル</span><strong id="latest-candidate-source">—</strong></div>
-        <div class="data-row"><span>研究予測の算出日時</span><strong id="latest-candidate-computed">—</strong></div>
-        <div class="data-row"><span>表示する予測が最後に変更された日時</span><strong id="latest-candidate-last-change">—</strong></div>
-        <p class="subtle" id="latest-candidate-change" role="status">前回公開分との変更状況を確認中です。</p>
-      </section>
-      <div class="columns">
+        <details class="panel folded" id="historical-straight-finance">
+          <summary>ストレートの内訳・的中履歴</summary>
+          <div class="columns">
         <section class="panel">
-          <div class="panel-head"><span>01 / PUBLISHED RESULT / TRUST</span><h2>直近の公表結果と照合状態</h2></div>
-          <p class="subtle">みずほ銀行と楽天宝くじの公開結果が同じ回号・日付・4桁番号で一致した場合に記録します。片側が取得できない回は「未確認」のまま残します。</p>
-          <div id="draw-number" class="big-digits" aria-live="polite">— — — —</div>
-          <div id="draw-details" class="panel-foot">結果がまだ登録されていません。</div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><span>02 / ADVICE ONLY</span><h2>最新の事前発行1口</h2></div>
-          <p class="subtle">研究候補や抽せん後に作成された番号は表示しません。</p>
-          <div id="issued-meta" class="panel-foot">発行済み記録はありません。</div>
-          <div id="issued-numbers" class="ticket-grid"></div>
-        </section>
-      </div>
-      <section class="panel">
-        <div class="panel-head"><span>03 / REAL-WORLD GRADING</span><h2>直近の事前発行予測の成績</h2></div>
-        <p class="subtle">実際の購入履歴ではありません。当せん金額・実収益は確認済みの購入記録がない限り算出しません。</p>
-        <div id="grade-meta" class="panel-foot">照合できる事前発行予測がありません。</div>
-        <div id="grades" class="grade-grid"></div>
-      </section>
-      <div class="columns" id="historical-straight-finance">
-        <section class="panel">
-          <div class="panel-head"><span>STRAIGHT / RETROSPECTIVE SIMULATION</span><h2>ストレート：的中件数・当せん金・仮想収支</h2></div>
+          <h2>ストレートの仮想収支</h2>
           <p id="simulation-straight-scope" class="subtle">過去のストレート予測と回別当せん金を照合しています。</p>
           <div class="data-row"><span>ストレート的中回数・口数</span><strong id="simulation-straight-wins">—</strong></div>
           <div class="data-row"><span>仮想購入費用（1口×200円／回）</span><strong id="simulation-straight-spend">—</strong></div>
@@ -215,15 +270,18 @@
           <p class="subtle">4桁と並び順の完全一致のみ当たり。過去の時点を後から再現したストレート1口分の別シナリオです。回別配当は第三者の公開履歴で、みずほ銀行の一次結果との全件照合は未実施です。</p>
         </section>
         <section class="panel">
-          <div class="panel-head"><span>STRAIGHT / NON-MISS HISTORY</span><h2>ストレート：過去の的中結果（ハズレ以外）</h2></div>
+          <h2>ストレートの的中履歴</h2>
           <p id="historical-straight-wins-meta" class="subtle">過去のストレート一致回を確認しています。</p>
           <div id="historical-straight-wins" class="historical-hits" aria-label="過去のストレート一致回のみ"></div>
           <p class="subtle">実際に事前発行・購入・換金した記録ではありません。ボックスとは別計算であり、両方式を同時購入した収支ではありません。</p>
         </section>
       </div>
-      <div class="columns" id="historical-finance">
+        </details>
+        <details class="panel folded" id="historical-finance">
+          <summary>ボックスの内訳・的中履歴</summary>
+          <div class="columns">
         <section class="panel">
-          <div class="panel-head"><span>HISTORY / SIMULATED PROFIT & LOSS</span><h2>ボックス購入の過去シミュレーション収支</h2></div>
+          <h2>従来候補のボックス仮想収支</h2>
           <p id="simulation-scope" class="subtle">過去予測と各回の当せん金を照合しています。</p>
           <div class="data-row"><span>仮想購入した有効なボックス口数</span><strong id="simulation-box-tickets">—</strong></div>
           <div class="data-row"><span>4桁同一で購入不可だった候補</span><strong id="simulation-ineligible">—</strong></div>
@@ -237,31 +295,116 @@
           <p class="subtle">ボックスの回別配当は第三者公開データ1件に基づきます。4桁すべて同じ場合はボックス購入不可で配当欄も空欄です。順不同一致、各回最大1口だけを仮想計上します。みずほ銀行の全回配当照合は未実施。実際の収支ではありません。</p>
         </section>
         <section class="panel">
-          <div class="panel-head"><span>HISTORY / NON-MISS ONLY</span><h2>過去のボックス的中結果（ハズレ以外）</h2></div>
+          <h2>ボックスの的中履歴</h2>
           <p id="historical-wins-meta" class="subtle">検証済みの過去再現予測を確認しています。</p>
           <div id="historical-wins" class="historical-hits" aria-label="過去のボックス再現予測で一致した回のみ"></div>
           <p class="subtle">表示された番号は「当時の情報のみを使って後から再現した予測」です。実際に事前発行・購入・換金した実績ではありません。</p>
         </section>
       </div>
-      <div class="columns">
-        <section class="panel">
-          <div class="panel-head"><span>04 / RESEARCH CONTROL</span><h2>過去の時系列検証</h2></div>
-          <div class="data-row"><span>過去当せん番号の全履歴</span><strong id="archive-count">—</strong></div>
-          <p id="archive-scope" class="subtle">過去の全履歴を確認中です。</p>
-          <div class="data-row"><span>時系列バックテストに使用した回数</span><strong id="backtest-count">—</strong></div>
-          <div class="data-row"><span>参考：旧5口方式の過去一致数</span><strong id="backtest-hits">—</strong></div>
-          <div class="data-row"><span>旧5口方式の一様無作為の理論基準</span><strong>0.05%</strong></div>
-          <p id="backtest-scope" class="subtle">過去データの予測力検証を実行していません。</p>
-          <p class="subtle">上記は旧5口方式の参考値です。新しい1口方式のストレート理論確率は0.01%です。後付けの過去データ分析は真の将来予測力を証明しません。</p>
+        </details>
+        <details id="integrated-research-audit" class="panel folded">
+          <summary>回収率・確率・資金リスクの詳細</summary>
+        <p class="subtle">二次履歴による仮想評価です。実購入・将来の利益・公式配当の検証ではありません。</p>
+        <p id="integrated-state" class="subtle" role="status">統合監査データを確認中</p>
+        <div id="integrated-values" hidden>
+          <div class="data-row"><span>一様基準の期待回収率（ストレート／有効BOX）</span><strong id="integrated-reference">—</strong></div>
+          <div class="data-row"><span>仮想系列の損失割合（ストレート／有効BOX）</span><strong id="integrated-loss">—</strong></div>
+          <div class="data-row"><span>最大ドローダウン（ストレート／BOX再採点）</span><strong id="integrated-drawdown">—</strong></div>
+          <div class="data-row"><span>最長連続不的中（ストレート／BOX再採点）</span><strong id="integrated-streak">—</strong></div>
+          <div class="data-row"><span>配当MAE（累積／直近30／直近100、後半履歴）</span><strong id="integrated-payout">—</strong></div>
+          <div class="data-row"><span>BOXモデルの平均log-score差（全評価期間）</span><strong id="integrated-box">—</strong></div>
+          <div class="data-row"><span>アンサンブルの平均log-score差（全評価期間）</span><strong id="integrated-ensemble">—</strong></div>
+        </div>
+        <div class="data-row"><span>公式照合・将来検証（現行ステータス）</span><strong id="integrated-prospective">—</strong></div>
+        <p class="subtle">各評価の対象期間・BOX抽出条件は異なります。期待回収率は実績ではなく、統計スコアは利益率ではありません。正の期待値は未証明、購入判断はSKIP。</p>
+        </details>
+      </div>
+      <div id="operations" class="view" data-view tabindex="-1" hidden>
+        <h2 class="view-title">運用状況</h2>
+        <div class="overview-grid">
+          <article class="overview-metric"><h3>公式学習データ</h3><strong id="overview-official">—</strong><p id="overview-ingestion">取得診断未確認</p></article>
+          <article class="overview-metric"><h3>独立した将来検証</h3><strong id="overview-prospective">—</strong><progress id="overview-progress" max="1" value="0" aria-label="必要な独立将来検証件数に対する進捗"></progress><p>件数到達だけでは予測力を証明しません。</p></article>
+        </div>
+      <section class="panel" id="online-operations">
+        <h2>取得と照合の状態</h2>
+        <div class="data-row"><span>公式取得の診断</span><strong id="health-ingestion">未確認</strong></div>
+        <div class="data-row"><span>取得診断の時刻</span><strong id="health-ingestion-time">—</strong></div>
+        <div class="data-row"><span>銀行／楽天／一致件数（直近取得）</span><strong id="health-counts">—</strong></div>
+        <div class="data-row"><span>公式日程の承認</span><strong id="health-schedule">未確認</strong></div>
+        <details class="candidate-detail"><summary>取得元と検証の詳細</summary>
+        <p class="subtle">宝くじ公式・みずほ銀行など、承認済みの公開元を定期巡回します。取得に成功しただけでは「公式結果確認済み」と判定しません。定期実行はGitHub Actionsで、リアルタイム保証はありません。</p>
+        <div class="data-row"><span>監視の状態</span><strong id="ops-state">未検査</strong></div>
+        <div class="data-row"><span>公式ルールの必須チェック</span><strong id="ops-rules">—</strong></div>
+        <div class="data-row"><span>公式ルール最終確認</span><strong id="ops-last-rules">—</strong></div>
+        <div class="data-row"><span>二次履歴のオンライン照合</span><strong id="ops-source-status">—</strong></div>
+        <div class="data-row"><span>公開履歴最終確認</span><strong id="ops-last-feed">—</strong></div>
+        <div class="data-row"><span>学習データ</span><strong id="health-training">未確認</strong></div>
+        <div class="data-row"><span>事前公開証跡</span><strong id="health-publication">未確認</strong></div>
+        <div class="data-row"><span>将来検証</span><strong id="health-prospective">未確認</strong></div>
+        <div class="data-row"><span>公開スナップショット鮮度</span><strong id="health-freshness">未確認</strong></div>
+        <p class="subtle">公式ルールの必須文言に変化があれば手動確認対象とし、予測コード・配当・発行済み記録を自動変更しません。監視記録：<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_reference_audit.json" rel="noopener noreferrer">公式情報監査</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_source_audit.json" rel="noopener noreferrer">公開データ監査</a>。</p>
+        </details>
         </section>
         <section class="panel">
-          <div class="panel-head"><span>05 / AUDIT TRAIL</span><h2>運用上の注意</h2></div>
+          <h2>運用上の注意</h2>
           <div id="warning-list" class="warnings" role="status"><p>データを確認しています。</p></div>
           <p class="subtle">公式銀行と第二公開元の読取り専用自動取得は有効です。一致しない結果の本番採用・予測の自動購入・モデルの自動昇格は禁止です。</p>
         </section>
-      </div>
-      <section class="panel" id="online-prequential">
-        <div class="panel-head"><span>06 / HISTORICAL PREQUENTIAL REPLAY</span><h2>第2回から全回の逐次予測・照合</h2></div>
+        <h2 class="view-title">学習と研究の履歴</h2>
+        <details id="predictive-auto-learning" class="panel folded">
+          <summary>自動学習と本番採用の判定</summary>
+        <p class="subtle">AIの学習はみずほ銀行結果と別の公表元が一致した、過去の結果だけを対象とします。オンライン検索の論文・記事は手法の仮説として評価し、外部コードは自動実行しません。抽せん前のGitHub公開証拠がある将来検証500回以上と、事前登録した逐次統計基準の両方がそろうまで本番モデルは切り替えません。</p>
+        <div class="data-row"><span>自動学習の稼働状態</span><strong id="auto-learning-status">未確認</strong></div>
+        <div class="data-row"><span>現在の本番AIモデル</span><strong id="auto-learning-champion">未確認</strong></div>
+        <div class="data-row"><span>銀行照合済みの学習回数</span><strong id="auto-learning-bank-count">—</strong></div>
+        <div class="data-row"><span>抽せん前の公開証明を確認した予測</span><strong id="auto-learning-witnesses">—</strong></div>
+        <div class="data-row"><span>昇格判定に使える将来検証</span><strong id="auto-learning-prospective">—</strong></div>
+        <div class="data-row"><span>自動昇格の判定</span><strong id="auto-learning-promotion">—</strong></div>
+        <p class="subtle">現在の研究検索・過去再現成績から将来の予測優位性は証明されていません。<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/predictive-research.yml" rel="noopener noreferrer">予測手法のオンライン研究検索</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/verified-autolearn.yml" rel="noopener noreferrer">自動学習・本番昇格の実行履歴</a>。</p>
+        </details>
+        <details id="recursive-research-evolution" class="panel folded">
+          <summary>研究モデルの更新履歴</summary>
+        <p class="subtle">論文・公開Webから新しい予測手法を探索し、対応する事前実装済みアルゴリズムを時系列に学習します。毎回、第1回を学習して第2回から全回を再予測。前回の開発区間の評価を次のモデル案・検索語にフィードバックします。</p>
+        <div class="data-row"><span>研究サイクルの実行状態</span><strong id="evolution-status">未実行</strong></div>
+        <div class="data-row"><span>研究世代（累計）</span><strong id="evolution-generation">—</strong></div>
+        <div class="data-row"><span>第2回からの再予測対象</span><strong id="evolution-draws">—</strong></div>
+        <div class="data-row"><span>研究モデル候補</span><strong id="evolution-models">—</strong></div>
+        <div class="data-row"><span>オンライン検索で発見した情報</span><strong id="evolution-sources">—</strong></div>
+        <div class="data-row"><span>自動更新した研究候補（次回用・未発行）</span><strong id="evolution-next">—</strong></div>
+        <div class="data-row"><span>研究再計算の最終生成</span><strong id="evolution-time">—</strong></div>
+        <p class="subtle">同じ過去データを再利用するため、サイクルを繰り返しても独立した予測力の証明にはなりません。正式なモデル昇格は将来の事前公開・一次照合が必要です。<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_report.json" rel="noopener noreferrer">研究レポート</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/actions/workflows/predictive-research.yml" rel="noopener noreferrer">自動探索・再学習の実行履歴</a></p>
+        </details>
+        <details id="latest-historical-verification" class="panel folded">
+          <summary>最新モデルの過去検証・直近12回</summary>
+        <p class="subtle">最新世代で第2回から全回を予測し直した結果を、各回の実結果と突き合わせて表示します。比較するのはストレート1口の研究用再現予測と同条件の一様予測です。二次公開履歴に基づく後付け研究であり、抽せん前の発行実績や銀行公式照合・実購入ではありません。</p>
+        <div class="data-row"><span>研究世代・再計算生成時刻</span><strong id="replay-audit-generation">検証待ち</strong></div>
+        <div class="data-row"><span>回号と評価件数</span><strong id="replay-audit-scope">—</strong></div>
+        <div class="data-row"><span>逐次選択した研究1口の一致</span><strong id="replay-audit-hits">—</strong></div>
+        <div class="data-row"><span>一様1口基準の一致</span><strong id="replay-audit-uniform">—</strong></div>
+        <div class="data-row"><span>的中回数の差（研究−一様）</span><strong id="replay-audit-difference">—</strong></div>
+        <div class="data-row"><span>全期間の平均log-score差（研究−一様）</span><strong id="replay-audit-logscore">—</strong></div>
+        <div class="data-row"><span>一致の理論期待回数（一様1口）</span><strong id="replay-audit-expected">—</strong></div>
+        <p class="subtle" id="replay-audit-state">最新世代の回別検証を確認中です。</p>
+        <h3 class="research-subhead">後期区間のモデル別比較（反復検証のため独立テストではありません）</h3>
+        <p class="subtle" id="replay-audit-late-meta">後期区間のモデル比較を確認中です。</p>
+        <div class="research-table-wrap">
+          <table class="research-table stack-table" aria-label="最新世代の研究モデル別ストレート1口比較">
+            <thead><tr><th scope="col">モデル</th><th scope="col">一致回数</th><th scope="col">平均log-score差</th></tr></thead>
+            <tbody id="replay-audit-models"><tr><td colspan="3">未検証</td></tr></tbody>
+          </table>
+        </div>
+        <h3 class="research-subhead">最新12回の再予測照合</h3>
+        <p class="subtle">各回、前回までの結果だけで研究候補を選択。番号の並びまで一致した場合のみ「一致」です。</p>
+        <div class="research-table-wrap">
+          <table class="research-table stack-table" aria-label="最新世代の直近12回のストレート予測検証">
+            <thead><tr><th scope="col">回号・日付</th><th scope="col">研究候補</th><th scope="col">実結果</th><th scope="col">ストレート照合</th></tr></thead>
+            <tbody id="replay-audit-recent"><tr><td colspan="4">未検証</td></tr></tbody>
+          </table>
+        </div>
+        <p class="subtle">出典：<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_report.json" rel="noopener noreferrer">世代の研究レポート</a> / <a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/evolution_round_predictions.csv" rel="noopener noreferrer">全回の予測・実結果CSV</a>。過去の評価区間を毎世代再利用するため、将来の予測優位性を示すものではありません。</p>
+        </details>
+        <details id="online-prequential" class="panel folded">
+          <summary>第2回からの1口予測と照合</summary>
         <div class="data-row"><span>1口ストレートの理論一致率</span><strong>0.01%（1/10,000）</strong></div>
         <div class="data-row"><span>過去データのみで予測・照合した回数</span><strong id="online-replay-count">—</strong></div>
         <div class="data-row"><span>ストレート・ボックス別の一致回数・口数</span><strong id="online-replay-hits">—</strong></div>
@@ -269,7 +412,18 @@
         <div class="data-row"><span>偶然の的中と比較（過去研究・参考）</span><strong id="online-replay-chance">—</strong></div>
         <p id="online-next-candidate" class="subtle">更新後の研究候補を確認中です。</p>
         <p class="subtle">第2回以降を過去情報だけで順次再現した研究であり、抽せん前に実際に発行した予測ではありません。モデルの自動更新は研究に限定し、購入・本番昇格は行いません。<a href="https://github.com/Joker7822/NUMBERS4_AI_AGENT/blob/main/research/online_round_predictions.csv" rel="noopener noreferrer">回別の再現予測を検証</a>。</p>
-      </section>
+        </details>
+        <details id="legacy-audit" class="panel folded">
+          <summary>旧5口方式の検証</summary>
+          <div class="data-row"><span>過去当せん番号の全履歴</span><strong id="archive-count">—</strong></div>
+          <p id="archive-scope" class="subtle">過去の全履歴を確認中です。</p>
+          <div class="data-row"><span>時系列バックテストに使用した回数</span><strong id="backtest-count">—</strong></div>
+          <div class="data-row"><span>参考：旧5口方式の過去一致数</span><strong id="backtest-hits">—</strong></div>
+          <div class="data-row"><span>旧5口方式の一様無作為の理論基準</span><strong>0.05%</strong></div>
+          <p id="backtest-scope" class="subtle">過去データの予測力検証を実行していません。</p>
+          <p class="subtle">上記は旧5口方式の参考値です。新しい1口方式のストレート理論確率は0.01%です。後付けの過去データ分析は真の将来予測力を証明しません。</p>
+        </details>
+      </div>
       </div>
     </main>
     <footer><span>NUMBERS4 AI AGENT · 独立リポジトリ v0.12.0</span><span>正規データの出典は<a href="https://www.takarakuji-official.jp/kuji/numbers/numbers4/howto.html" rel="noopener noreferrer">宝くじ公式サイト</a>と<a href="https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html" rel="noopener noreferrer">みずほ銀行</a></span></footer>
