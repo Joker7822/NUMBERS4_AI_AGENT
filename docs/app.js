@@ -1,8 +1,8 @@
-import {drawSummary,candidateWindow,mountWeekPreview} from "./overview.mjs?v=20261220-week";
-import {mountViews,labelRows} from "./views.mjs?v=20261220-week";
-import {normalizeStatus} from "./dashboard.mjs?v=20261221-readiness";
-import {renderAdaptive} from "./adaptive.mjs?v=20261220-rank";
-import {renderRanks} from "./ranking.mjs?v=20261220-consensus";
+import {drawSummary,candidateWindow,mountWeekPreview} from "./overview.mjs?v=20261222-feed";
+import {mountViews,labelRows} from "./views.mjs?v=20261222-feed";
+import {normalizeStatus} from "./dashboard.mjs?v=20261222-feed";
+import {renderAdaptive} from "./adaptive.mjs?v=20261222-feed";
+import {renderRanks} from "./ranking.mjs?v=20261222-feed";
 import {normalizeIntegratedResearch} from "./integrated-research.mjs?v=20261126";
 import {loadPublicSnapshots,createRefreshGate,shouldAutoRefresh,recoveryPercent} from "./dashboard-refresh.mjs?v=20261126";
 import {chartData,drawChart} from "./cashflow-chart.mjs?v=20261126";
@@ -63,7 +63,7 @@ function renderAdditionalResearch(data,grid){
   const sep=n=>n.toLocaleString("ja-JP");
   byId("expanding-panel").hidden=!e;
   if(e){
-    set("expanding-pick","第"+e.next.target_round+"回　"+e.next.numbers[0]+"（未発行）");
+    set("expanding-pick",candidateWindow(data,e.next).hold?"表示保留":"第"+e.next.target_round+"回　"+e.next.numbers[0]+"（未発行）");
     const hits=c=>c?sep(c.evaluated_draws)+"回中、全期間学習 "+c.straight_hits+"回・一様 "+c.uniform_reference_hits+"回":"対象なし";
     set("expanding-all",hits(e.all));
     set("expanding-late",hits(e.late));
@@ -191,8 +191,8 @@ function render(data){
     addWeekRow(prospective,["データ更新待ち","—","—","—"]);
     addWeekRow(retrospective,["データ更新待ち","—","—","—"]);
   }
-  const conflict=data.source_status==="conflict";
   const {draw,label,origin,prior,tone}=drawSummary(data);
+  const conflict=tone==="block";
   set("status-pill",label);
   byId("status-pill").className="pill"+(tone?" "+tone:"");
   set("refresh-time","データ生成 "+japaneseTime(data.generated_at_jst));
@@ -277,8 +277,8 @@ function render(data){
       '% / 統計モデル採用 '+chance.nonuniform_model_selected_rounds+'回（事前登録なし・予測力未実証）':
       '未集計（将来予測力は未実証）');
   const next=live?.next_research_candidate;
-  const safeNext=next&&oneReady;
-  set("online-next-candidate",safeNext?
+  const nextHold=next&&candidateWindow(data,next).hold;
+  set("online-next-candidate",nextHold?"最新回の確認待ち":next&&oneReady?
       '第'+next.target_round+'回研究候補 '+next.numbers.join(' / ')+
       ' （'+next.model+'、第'+next.data_cutoff_round+'回まで使用、未発行・銀行未照合）':
       '正式な事前発行予測ではありません。');
@@ -313,6 +313,7 @@ function render(data){
   byId("candidate-source").hidden=Boolean(hold)||(!current&&!source);
   const sharedNote=shared?(new Set(current.number).size===1?
     "4桁が同じため、ボックスの対象外です。":"ストレートとボックスで同じ番号を使う研究です。"):"";
+  byId("research-note").hidden=Boolean(hold);
   set("research-note",sharedNote+"二次履歴に基づく試算です。当せん率の向上は未確認です。");
   const methodology=[];
   if(current){
@@ -324,7 +325,7 @@ function render(data){
   set("ticket-methods",methodology.join(""));
   renderBoxComparison(data,forecastGrid);
   renderAdditionalResearch(data,forecastGrid);
-  renderAdaptive(data);
+  renderAdaptive(data,Boolean(candidateWindow(data,data.adaptive_straight?.next).hold));
   renderRanks(data);
   if(hold||!forecastGrid.children.length){
     forecastGrid.replaceChildren(create("p","subtle",hold||"最新履歴での再計算を待っています。"));
@@ -425,7 +426,7 @@ function render(data){
       "今回 "+ev.research_sources_found+"件 / 新規 "+(ev.new_unique_sources??"—")+
       "件 / 累計 "+(ev.lifetime_unique_sources??"—")+"件（"+
       (ev.web_search_enabled?"公開Web検索あり":"Crossref文献検索／Brave検索キー未設定")+"）":"—");
-  set("evolution-next",ev?.next_number?
+  set("evolution-next",hold?"表示保留":ev?.next_number?
       "研究1口 "+ev.next_number+" / "+ev.next_model+"（未発行・未購入）":"未更新");
   set("evolution-time",ev?.generated_at_jst?
       japaneseTime(ev.generated_at_jst):"未実行");

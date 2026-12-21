@@ -92,6 +92,35 @@ class SecondaryFeedTests(unittest.TestCase):
             self.assertEqual(r['status'],'network_unavailable_old_archive_preserved')
             self.assertEqual((root/'data/historical_results.csv').read_bytes(),current)
 
+    def test_unmatched_round_is_a_veto_even_after_outage_until_both_publish(self):
+        from numbers4_agent.preflight import latest_observed_round
+        from numbers4_agent.online_ops import pending_secondary
+        for reverse in (False, True):
+            tmp, root = self.fixture()
+            with tmp:
+                path = root / "research/online_source_audit.json"
+                path.parent.mkdir(exist_ok=True)
+                def update(fetch):
+                    state = refresh(root, now=NOW, fetch=fetch)
+                    path.write_text(json.dumps(state))
+                    return state
+
+                def offline(url):
+                    raise ConnectionError("offline")
+
+                update(fake_fetch(ROWS[:3], ROWS) if reverse else fake_fetch(ROWS, ROWS[:3]))
+                for fetch in (None, offline, fake_fetch(ROWS[:3], ROWS[:3])):
+                    if fetch:
+                        update(fetch)
+                    self.assertEqual(pending_secondary(root), 4)
+                    self.assertEqual(latest_observed_round(root, NOW), 4)
+                    self.assertNotIn("0171", (root / "data/historical_results.csv").read_text())
+                    self.assertFalse((root / "data/auto_verified_draws.jsonl").exists())
+                self.assertEqual(update(fake_fetch(ROWS, ROWS))["new_rows"], 1)
+                self.assertIsNone(pending_secondary(root))
+                self.assertEqual(latest_observed_round(root, NOW), 4)
+                self.assertIn("0171", (root / "data/historical_results.csv").read_text())
+
     def test_one_new_csv_row_waits_for_secondary_publisher_without_overwriting(self):
         tmp,root=self.fixture()
         with tmp:

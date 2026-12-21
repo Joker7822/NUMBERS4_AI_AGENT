@@ -236,6 +236,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -250,9 +251,5 @@ jobs:
         run: |
           git fetch origin main
           git reset --hard origin/main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/publish-dashboard

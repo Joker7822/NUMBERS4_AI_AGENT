@@ -1,7 +1,7 @@
-import {extendTracking,validateConsensus,validateProspective} from "./consensus.mjs?v=20261220-consensus";
-import {names as tracked, validateTracking, verifyLive, renderTracking} from "./rank-tracking.mjs?v=20261220-consensus";
-import {candidateWindow} from "./overview.mjs?v=20261220-week";
-import {adaptiveNames} from "./adaptive.mjs?v=20261220-rank";
+import {extendTracking,validateConsensus,validateProspective} from "./consensus.mjs?v=20261222-feed";
+import {names as tracked, validateTracking, verifyLive, renderTracking} from "./rank-tracking.mjs?v=20261222-feed";
+import {candidateWindow} from "./overview.mjs?v=20261222-feed";
+import {adaptiveNames} from "./adaptive.mjs?v=20261222-feed";
 
 const labels={...adaptiveNames,selector:"1口選択"};
 const models=Object.keys(adaptiveNames), methods=Object.keys(labels);
@@ -133,7 +133,7 @@ export function renderRanks(data) {
   if(!r)return;
   const next=r.next, t=extendTracking(r), c=r.consensus;
   const active=c?{...tracked,consensus:"再順位付け"}:t?tracked:labels;
-  const observed=candidateWindow({...data,latest_research_forecast:next}).hold;
+  const observed=candidateWindow(data,next).hold;
   text("rank-label",observed?"対象回を確認中":"第"+fmt(next.target_round)+"回・従来の研究1口");
   text("rank-pick",observed?"表示保留":labels[next.selected_model]+"　"+next.number);
   text("rank-reason",observed||(next.reason==="warmup"?"500回の準備期間は一様基準を使います。":

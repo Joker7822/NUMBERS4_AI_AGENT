@@ -34,12 +34,62 @@ def _age(now: datetime, checked: object) -> float | None:
     return round(age,3) if age>=-0.1 else None
 
 
+def validate_feed(feed: dict) -> int | None:
+    """An unmatched final row identifies an observed round, never its winning number."""
+    if (feed.get("version")!=SOURCE_VERSION or
+        feed.get("official_bank_verified") is not False or
+        feed.get("issued_forecast_grading_authorized") is not False or
+        feed.get("automatic_model_promotion") is not False):
+        raise ValueError("unsafe or unknown historical online feed report")
+    feed_status=feed.get("status","not_checked")
+    if feed_status not in {
+        "validated_no_new_draws","appended_secondary_history_not_officially_verified",
+        "network_unavailable_old_archive_preserved",
+        "secondary_mirror_lag_old_archive_preserved"
+    }:
+        raise ValueError("unknown historical feed status: manual review required")
+    pending=feed.get("deferred_unmatched_rows",0)
+    if type(pending) is not int or pending not in (0,1):
+        raise ValueError("invalid secondary source publication lag count")
+    if pending:
+        coverage=feed.get("publisher_rows_seen")
+        if (not isinstance(coverage,dict) or
+            any(type(coverage.get(k)) is not int or coverage[k]<1
+                for k in ("primary_csv","secondary_json")) or
+            abs(coverage["primary_csv"]-coverage["secondary_json"])!=1):
+            raise ValueError("secondary publisher lag lacks consistent counts")
+    if (feed_status=="secondary_mirror_lag_old_archive_preserved" and
+            (pending!=1 or feed.get("new_rows")!=0)):
+        raise ValueError("secondary publisher waiting status lacks proof")
+    if pending:
+        # refresh() validates contiguous, one-based round IDs in both mirrors.
+        common = min(coverage["primary_csv"], coverage["secondary_json"])
+        if (feed_status not in {"secondary_mirror_lag_old_archive_preserved",
+                                "appended_secondary_history_not_officially_verified"}
+                or feed.get("current_rows", common) != common):
+            raise ValueError("secondary coverage disagrees with validated history")
+        return common + 1
+    carried = feed.get("unresolved_round")
+    if carried is not None and (
+            type(carried) is not int or type(feed.get("previous_rows")) is not int
+            or carried != feed["previous_rows"] + 1 or carried < 2
+            or feed_status not in {"network_unavailable_old_archive_preserved", "validated_no_new_draws"}):
+        raise ValueError("invalid unresolved secondary round")
+    return carried
+
+
+def pending_secondary(root: Path) -> int | None:
+    feed = _read(root, "research/online_source_audit.json")
+    return validate_feed(feed) if feed is not None else None
+
+
 def snapshot(root: Path, now: datetime) -> dict:
     """Monitoring adoption is distinct from authority to grade official tickets."""
     ref=_read(root,"research/online_reference_audit.json")
     feed=_read(root,"research/online_source_audit.json")
     rule_status="not_checked"
     feed_status="not_checked"
+    pending_round = None
     sources_ok=0
     latest_check=None
     feed_check=None
@@ -69,32 +119,9 @@ def snapshot(root: Path, now: datetime) -> dict:
                 raise ValueError("unsafe or inconsistent online rule report")
             sources_ok=ref["rule_sources_consistent"]
             latest_check=ref.get("checked_at_jst")
-    if feed:
-        if (feed.get("version")!=SOURCE_VERSION or
-            feed.get("official_bank_verified") is not False or
-            feed.get("issued_forecast_grading_authorized") is not False or
-            feed.get("automatic_model_promotion") is not False):
-            raise ValueError("unsafe or unknown historical online feed report")
-        feed_status=feed.get("status","not_checked")
-        if feed_status not in {
-            "validated_no_new_draws","appended_secondary_history_not_officially_verified",
-            "network_unavailable_old_archive_preserved",
-            "secondary_mirror_lag_old_archive_preserved"
-        }:
-            raise ValueError("unknown historical feed status: manual review required")
-        pending=feed.get("deferred_unmatched_rows",0)
-        if type(pending) is not int or pending not in (0,1):
-            raise ValueError("invalid secondary source publication lag count")
-        if pending:
-            coverage=feed.get("publisher_rows_seen")
-            if (not isinstance(coverage,dict) or
-                any(type(coverage.get(k)) is not int or coverage[k]<1
-                    for k in ("primary_csv","secondary_json")) or
-                abs(coverage["primary_csv"]-coverage["secondary_json"])!=1):
-                raise ValueError("secondary publisher lag lacks consistent counts")
-        if (feed_status=="secondary_mirror_lag_old_archive_preserved" and
-                (pending!=1 or feed.get("new_rows")!=0)):
-            raise ValueError("secondary publisher waiting status lacks proof")
+    if feed is not None:
+        pending_round = validate_feed(feed)
+        feed_status=feed["status"]
         feed_check=feed.get("checked_at_jst")
     hours_ref=_age(now,latest_check)
     hours_feed=_age(now,feed_check)
@@ -111,8 +138,7 @@ def snapshot(root: Path, now: datetime) -> dict:
     elif feed_status=="network_unavailable_old_archive_preserved":
         state="source_unavailable"
         notes.append("公開データの取得失敗により旧履歴を維持しています。")
-    elif (feed_status=="secondary_mirror_lag_old_archive_preserved" or
-          (feed and feed.get("deferred_unmatched_rows",0)>0)):
+    elif pending_round is not None:
         state="secondary_publication_lag"
         notes.append("二次公開元の最新回に1回分の反映差があり、未照合の回は研究学習から除外しています。照合済み履歴のみ保持・使用します。")
     elif stale_ref or stale_feed:
@@ -129,6 +155,7 @@ def snapshot(root: Path, now: datetime) -> dict:
         "rule_checked_at_jst":latest_check,
         "rule_audit_age_hours":hours_ref,
         "secondary_feed_status":feed_status,
+        "pending_secondary_round":pending_round,
         "secondary_checked_at_jst":feed_check,
         "secondary_audit_age_hours":hours_feed,
         "max_freshness_hours":CHECK_LIMIT_HOURS,

@@ -22,6 +22,7 @@ from .historical_archive import load_archive, _git_blob_sha1, VERSION as ARCHIVE
 from .finance import PAYOUT_CSV, PAYOUT_META, VERSION as PAYOUT_VERSION, STATUS as PAYOUT_STATUS, _payout_int, load_payouts
 from .box_finance import PAYOUT_CSV as BOX_CSV, PAYOUT_META as BOX_META, VERSION as BOX_VERSION, STATUS as BOX_STATUS, load_box_payouts, parse_box_prize
 from .rules import four_digits
+from .online_ops import pending_secondary
 
 JST=timezone(timedelta(hours=9))
 VERSION="numbers4-online-secondary-source-refresh-v1"
@@ -106,6 +107,9 @@ def validate_pair(rows: list[dict], corroborator: list[tuple[int,str]], as_of: d
 def refresh(root: Path, *, now: datetime|None=None, fetch=read_url) -> dict:
     now=(now or datetime.now(JST)).astimezone(JST)
     old,meta=load_archive(root)
+    pending = pending_secondary(root)
+    if pending is not None and pending > len(old) + 1:
+        raise ValueError("pending round is not contiguous with the historical archive")
     result={"version":VERSION,"checked_at_jst":now.isoformat(timespec="seconds"),
             "status":"pending", "previous_rows":len(old),"new_rows":0,
             "secondary_source_independence_proven":False,
@@ -283,6 +287,10 @@ def refresh(root: Path, *, now: datetime|None=None, fetch=read_url) -> dict:
     except (ConnectionError,urllib.error.URLError,TimeoutError) as e:
         result["status"]="network_unavailable_old_archive_preserved"
         result["errors"].append(str(e))
+    # An outage or a publisher rolling back cannot make a known result a future draw.
+    if (pending is not None and pending > len(old) and not result["new_rows"]
+            and not result.get("deferred_unmatched_rows")):
+        result["unresolved_round"] = pending
     return result
 
 

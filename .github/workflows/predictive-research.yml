@@ -18,7 +18,6 @@ on:
       - 'numbers4_agent/evolution.py'
       - 'numbers4_agent/research_discovery.py'
       - 'tests/test_evolution.py'
-      - '.github/workflows/predictive-research.yml'
   workflow_run:
     workflows: ['Numbers4 Historical Round2 Replay and Online Research Update']
     types: [completed]
@@ -151,6 +150,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -203,9 +203,5 @@ jobs:
               raise ValueError('unknown research publication freshness state')
           PY
           git diff --exit-code -- data/ numbers4_agent/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/publish-dashboard

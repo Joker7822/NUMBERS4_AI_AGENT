@@ -11,7 +11,6 @@ on:
       - 'numbers4_agent/dashboard.py'
       - 'numbers4_agent/cli.py'
       - 'tests/test_official_fetch.py'
-      - '.github/workflows/official-results.yml'
   pull_request:
     paths:
       - 'numbers4_agent/**'
@@ -313,6 +312,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -345,9 +345,5 @@ jobs:
           assert status['auto_verified_rounds'] <= status['consistent_rounds']
           print('Publishing evidence-only dashboard with',status['historical_accuracy_proof']['evaluated_draws'],'historical draws')
           PY
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/publish-dashboard
