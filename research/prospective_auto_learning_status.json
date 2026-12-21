@@ -40,6 +40,221 @@
       "production_eligible": false
     }
   },
+  "box_research": {
+    "version": "numbers4-distinct-box-v1",
+    "evaluated_draws": 0,
+    "warmup_draws": 0,
+    "positional_hits": 0,
+    "reference_hits": 0,
+    "prediction_skill_confirmed": false,
+    "production_promotion_authorized": false,
+    "actual_purchase": false
+  },
+  "additional_research": {
+    "evaluated_draws": 0,
+    "expanding_hits": 0,
+    "uniform_straight_hits": 0,
+    "mean_log_score_edge_vs_uniform": null,
+    "mean_brier_improvement_vs_uniform": null,
+    "set_evaluated_draws": 0,
+    "set_straight_hits": 0,
+    "set_box_only_hits": 0,
+    "reference_set_straight_hits": 0,
+    "reference_set_box_only_hits": 0,
+    "production_promotion_authorized": false,
+    "actual_purchase": false,
+    "prediction_skill_confirmed": false
+  },
+  "adaptive_research": {
+    "scope": "witnessed_verified_straight_only",
+    "protocol_sha256": "5481530203341df7cf7739d672da888389db4a583cf4a5b7a78974beb05ad747",
+    "first_round": null,
+    "last_round": null,
+    "evaluated_draws": 0,
+    "uniform_expected_hits": 0.0,
+    "models": {
+      "uniform": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      },
+      "expanding": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      },
+      "adjacent": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      },
+      "gap": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      },
+      "lag": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      },
+      "adaptive": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      },
+      "guarded": {
+        "straight_hits": 0,
+        "mean_log_edge": null,
+        "mean_brier_edge": null
+      }
+    },
+    "guarded_uniform_only_draws": 0,
+    "demotions": {
+      "expanding": 0,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0
+    },
+    "deterioration_draws": {
+      "expanding": 0,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0
+    },
+    "prediction_skill_confirmed": false,
+    "production_promotion_authorized": false,
+    "actual_purchase": false
+  },
+  "rank_research": {
+    "scope": "witnessed_verified_ranks_only",
+    "protocol_sha256": "43bdeb6813d715e7317d324f54f2009dd4b64eac7de0e8eced3fc2fd74305e3e",
+    "production_promotion_authorized": false,
+    "prediction_skill_confirmed": false,
+    "actual_purchase": false,
+    "tickets_per_model": 1,
+    "evaluated_draws": 0,
+    "first_round": null,
+    "last_round": null,
+    "choices": {
+      "uniform": 0,
+      "expanding": 0,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0,
+      "adaptive": 0,
+      "guarded": 0
+    },
+    "choice_hits": {
+      "uniform": 0,
+      "expanding": 0,
+      "adjacent": 0,
+      "gap": 0,
+      "lag": 0,
+      "adaptive": 0,
+      "guarded": 0
+    },
+    "models": {
+      "uniform": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "expanding": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "adjacent": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "gap": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "lag": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "adaptive": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "guarded": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      },
+      "selector": {
+        "mean_rank": null,
+        "hits": {
+          "1": 0,
+          "5": 0,
+          "10": 0,
+          "50": 0,
+          "100": 0
+        }
+      }
+    },
+    "consensus": {
+      "production_promotion_authorized": false,
+      "prediction_skill_confirmed": false,
+      "actual_purchase": false,
+      "tickets_per_model": 1,
+      "scope": "witnessed_verified_ranks_only",
+      "protocol_sha256": "cb8a577953878105708592522c368d37e515bdbfe5f700c22c688a9e8253589a",
+      "period": null
+    },
+    "top_comparison": {
+      "protocol_sha256": "448759009f06fe01eefbacb6aca25079bcff540074234bf8b4dd7ca40b782c2c",
+      "production_promotion_authorized": false,
+      "prediction_skill_confirmed": false,
+      "actual_purchase": false,
+      "tickets_per_model": 1,
+      "scope": "witnessed_verified_ranks_only",
+      "period": null
+    }
+  },
   "eligible_champion": "uniform",
   "current_champion": "uniform",
   "selection_criterion": "bonferroni_anytime_e_process_and_higher_straight_hits",
@@ -54,10 +269,10 @@
   "production_champion": "uniform",
   "champion_changed": false,
   "action": "keep",
-  "evaluated_at_jst": "2026-12-19T15:10:59+09:00",
+  "evaluated_at_jst": "2026-12-22T03:51:38+09:00",
   "automatic_promotion_feature_implemented": true,
   "automatic_promotion_executed": false,
   "actual_purchase": false,
   "forecast_skill_confirmed": false,
-  "assessment_sha256": "9119a3d665fb0d08f193b7e53f66858bfa06a734902e84590ad7230b17e3c0b6"
+  "assessment_sha256": "1801242a8f6b5773776ddb4682c3ebd31414e9d6345f4a9c9a14ef9b5bd33111"
 }
