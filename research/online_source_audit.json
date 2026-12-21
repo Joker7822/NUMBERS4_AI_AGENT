@@ -1,7 +1,7 @@
 {
   "version": "numbers4-online-secondary-source-refresh-v1",
-  "checked_at_jst": "2026-12-21T15:59:25+09:00",
-  "status": "validated_no_new_draws",
+  "checked_at_jst": "2026-12-22T01:47:56+09:00",
+  "status": "secondary_mirror_lag_old_archive_preserved",
   "previous_rows": 7139,
   "new_rows": 0,
   "secondary_source_independence_proven": false,
@@ -10,10 +10,10 @@
   "automatic_model_promotion": false,
   "sources": [
     {
-      "url": "https://github.com/hazimekom/numbers4-api/blob/38b86a872c16fd5367470744aa5a9e207c2e5ed3/data/numbers4_results_v2.csv",
-      "commit_sha": "38b86a872c16fd5367470744aa5a9e207c2e5ed3",
-      "blob_sha": "f76ab17cac863b5beb582977da4e69c1a43f52dc",
-      "sha256": "a7a410334c320d25aa1ba130758abec20120be1d6dc654a4244c68f1018ef8b3"
+      "url": "https://github.com/hazimekom/numbers4-api/blob/2e02156b0e0e1f6e9152f063c6fb2268d785bba1/data/numbers4_results_v2.csv",
+      "commit_sha": "2e02156b0e0e1f6e9152f063c6fb2268d785bba1",
+      "blob_sha": "be4522c36d0ab758fda54c5624aa4e74c8d54fb1",
+      "sha256": "1430975ce1d040637be0c63e634753ca93114b763b1bd2b1c7a094c5a0a12cc7"
     },
     {
       "url": "https://github.com/kodai721229/kujilab/blob/0b569cd83918bef26a4606e5f99f29c8a1935c34/public/data/numbers4.json",
@@ -23,9 +23,9 @@
     }
   ],
   "errors": [],
-  "deferred_unmatched_rows": 0,
+  "deferred_unmatched_rows": 1,
   "publisher_rows_seen": {
-    "primary_csv": 7139,
+    "primary_csv": 7140,
     "secondary_json": 7139
   },
   "current_rows": 7139
