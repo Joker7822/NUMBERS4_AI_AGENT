@@ -2,27 +2,44 @@
 // not make the previous verified draw eligible for a different round.
 export function drawSummary(data) {
   const verified=data.latest_consistent_draw;
-  const reference=data.latest_unverified_draw;
+  const archive=data.historical_archive;
+  const rakuten=data.latest_unverified_draw;
+  const useArchive=archive?.status==="secondary_public_mirrors_agree_not_officially_verified"&&
+    archive.last_round>(rakuten?.round??0);
+  const reference=useArchive?{round:archive.last_round,draw_date:archive.last_draw_date,
+    winning_number:archive.latest_number}:rakuten;
   const useReference=reference&&(!verified||reference.round>verified.round);
   const draw=useReference?reference:verified;
-  const conflict=data.source_status==="conflict";
+  const conflict=data.source_status==="conflict"||Boolean(draw&&archive?.last_round===draw.round&&
+    archive.latest_number!==draw.winning_number);
   const label=conflict?"不一致":!draw?"未登録":useReference?"未照合":"照合済み";
-  const origin=!draw?"":useReference?"楽天公表・銀行未照合":
+  const origin=!draw?"":conflict?"結果が一致せず確認中":useReference?
+    (useArchive?"二次資料2件一致・銀行未照合":"楽天公表・銀行未照合"):
     draw.status==="auto_verified_two_publishers"?"銀行・楽天で照合":"手入力2件が一致";
   return {draw,label,origin,prior:useReference?verified:null,
     tone:conflict?"block":(!draw||useReference)?"warn":""};
 }
 
 // Avoid advertising a past round as the next one when feeds advance separately.
-export function candidateWindow(data) {
-  const primary=data.latest_research_forecast?.target_round;
+export function candidateWindow(data,forecast=data.latest_research_forecast) {
+  const primary=forecast?.target_round;
   const box=data.box_strategy?.next.target_round;
   const target=primary??box;
+  const ops=data.online_operations;
+  const pending=ops?.pending_secondary_round;
+  const lag=pending!=null||ops?.state==="secondary_publication_lag"||
+    ops?.secondary_feed_status==="secondary_mirror_lag_old_archive_preserved";
   const observed=Math.max(data.latest_consistent_draw?.round??0,
+    data.operational_health?.issuance?.preflight?.latest_observed_round??0,
+    data.operational_health?.official_ingestion?.latest_observed_round??0,
     data.latest_unverified_draw?.round??0, data.historical_archive?.last_round??0,
     data.recent_week?.research_replay[0]?.round??0);
   const hold=primary&&box&&primary!==box?"券種ごとの対象回が異なるため、再計算を待っています。":
-    target&&target<=observed?"対象回の結果があるため、次の研究候補を待っています。":"";
+    target&&target<=observed&&(target!==pending||target<=data.latest_unverified_draw?.round||
+      target<=data.latest_consistent_draw?.round)?"対象回の結果があるため、次の研究候補を待っています。":
+    lag&&(!pending||!target||target<=pending)?
+      (target?"第"+target.toLocaleString("ja-JP")+"回の":"")+"結果を照合中です。履歴の更新後に次の候補を表示します。":
+    drawSummary(data).tone==="block"?"結果が一致しないため、研究候補を保留しています。":"";
   return {target,hold};
 }
 

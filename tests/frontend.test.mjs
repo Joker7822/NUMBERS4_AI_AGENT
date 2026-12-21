@@ -61,6 +61,7 @@ test('round-two replay is historical only and never published as a winning predi
   // This isolated 4-round legacy replay fixture is not the latest 7103-round
   // generation. Remove that unrelated projection instead of fabricating its evidence.
   delete s.research_evolution;
+  delete s.online_operations; // The live mirror audit belongs to the full history.
   delete s.box_strategy; // Discard the full-archive projection for this 4-round fixture.
   delete s.expanding_straight;
   delete s.adaptive_straight;
@@ -628,7 +629,8 @@ test('preflight never infers a predecessor and distinguishes a check from permis
   const jst=new Date(Date.parse(s.generated_at_jst)+9*3600000),hour=jst.getUTCHours();
   const window=[0,6].includes(jst.getUTCDay())?"weekend":hour<16?"before":hour>=18?"closed":"open";
   const latest=Math.max(s.latest_unverified_draw?.round??0,s.historical_archive?.last_round??0,
-    h.official_ingestion.latest_observed_round??0,s.latest_consistent_draw?.round??0);
+    h.official_ingestion.latest_observed_round??0,s.latest_consistent_draw?.round??0,
+    s.online_operations?.pending_secondary_round??0);
   const c={window,required_round:null,previous:"no_target",outcome:"no_target",
     latest_verified_round:null,latest_observed_round:latest};
   h.schedule={state:"no_reviewed_target",reviewed_entries_today_or_later:0,target_round:null};
@@ -653,4 +655,15 @@ test('preflight never infers a predecessor and distinguishes a check from permis
   assert.throws(()=>normalizeStatus(s),/発行前/);
   Object.assign(c,{outcome:"observed",latest_observed_round:latest+1});
   assert.equal(normalizeStatus(s).operational_health.issuance.preflight.outcome,"observed");
+});
+
+test("an unconfirmed publisher round cannot skip the next draw or bypass preflight",()=>{
+  const s=source(),ops=s.online_operations;
+  ops.secondary_feed_status="secondary_mirror_lag_old_archive_preserved";
+  ops.pending_secondary_round=s.historical_archive.last_round+2;
+  assert.throws(()=>normalizeStatus(s),/未照合回/);
+  ops.pending_secondary_round--;
+  const check=s.operational_health.issuance.preflight;
+  check.latest_observed_round=s.historical_archive.last_round;
+  assert.throws(()=>normalizeStatus(s),/発行前/);
 });

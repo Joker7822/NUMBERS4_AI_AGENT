@@ -89,6 +89,14 @@ def check(status_file, screenshots=None):
             check_view("overview")
             health = data["operational_health"]
             preflight = health["issuance"]["preflight"]
+            target = research["next"]["target_round"]
+            held = (preflight["latest_observed_round"] or 0) >= target or data["source_status"] == "conflict"
+            if held:
+                assert page.locator("#latest-candidate-numbers .ticket").count() == 0
+                assert page.locator("#candidate-source").is_hidden()
+                assert page.locator("#expanding-pick").text_content() == "表示保留"
+                assert page.locator("#evolution-next").text_content() == "表示保留"
+                assert "確認待ち" in page.locator("#online-next-candidate").text_content()
             panel = page.locator("#issuance-checks")
             assert panel.is_visible() and not panel.evaluate("el=>el.open")
             panel.locator("summary").click()
@@ -124,8 +132,11 @@ def check(status_file, screenshots=None):
             page.locator("#adaptive-panel summary").click()
             rows = page.locator("#adaptive-rows tr")
             assert rows.count() == 7
-            assert expected["adaptive"] in page.locator("#adaptive-number").inner_text()
-            assert expected["guarded"] in page.locator("#adaptive-number").inner_text()
+            if held:
+                assert page.locator("#adaptive-number").inner_text() == "表示保留"
+            else:
+                assert expected["adaptive"] in page.locator("#adaptive-number").inner_text()
+                assert expected["guarded"] in page.locator("#adaptive-number").inner_text()
             for period in ("all", "early", "late"):
                 cohort = research[period]
                 if cohort is None:
@@ -137,12 +148,19 @@ def check(status_file, screenshots=None):
             assert panel.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
             rank = data["straight_ranks"]
             page.locator("#rank-panel summary").click()
-            assert rank["next"]["number"] in page.locator("#rank-pick").inner_text()
+            if held:
+                assert page.locator("#rank-pick").inner_text() == "表示保留"
+            else:
+                assert rank["next"]["number"] in page.locator("#rank-pick").inner_text()
             methods = page.locator("#rank-rows tr")
             assert methods.count() == 10
             consensus = rank["consensus"]
-            assert consensus["next"]["number"] in page.locator("#consensus-number").inner_text()
-            assert str(consensus["next"]["overlap"]) in page.locator("#consensus-reason").inner_text()
+            if held:
+                assert page.locator("#consensus-pick").is_hidden()
+                assert page.locator("#rank-challenger").is_hidden()
+            else:
+                assert consensus["next"]["number"] in page.locator("#consensus-number").inner_text()
+                assert str(consensus["next"]["overlap"]) in page.locator("#consensus-reason").inner_text()
             tracked = rank["tracking"]["periods"]
             assert page.locator("#rank-model").input_value() == "selector"
             assert page.locator("#rank-trend polyline").count() == 1

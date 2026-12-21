@@ -1,6 +1,6 @@
 import {validateBoxStrategy,validateAdditionalResearch} from "./box-strategy.mjs?v=20261219-set";
-import {validateAdaptive} from "./adaptive.mjs?v=20261220-rank";
-import {validateRanks} from "./ranking.mjs?v=20261220-consensus";
+import {validateAdaptive} from "./adaptive.mjs?v=20261222-feed";
+import {validateRanks} from "./ranking.mjs?v=20261222-feed";
 // Pure validator. Distinguish bank/Rakuten matching records from manual claims.
 export const VERSION="numbers4-dashboard-v1";
 const safeDigits=n=>typeof n==="string"&&/^[0-9]{4}$/.test(n);
@@ -16,7 +16,8 @@ function validatePreflight(s,a){
   const round=x=>x===null||Number.isSafeInteger(x)&&x>0;
   const seen=c?.latest_observed_round;
   const known=Math.max(last??0,h.official_ingestion?.latest_observed_round??0,
-    s.latest_consistent_draw?.round??0,s.latest_unverified_draw?.round??0,s.historical_archive?.last_round??0);
+    s.latest_consistent_draw?.round??0,s.latest_unverified_draw?.round??0,s.historical_archive?.last_round??0,
+    s.online_operations?.pending_secondary_round??0);
   const prior=target===null?null:target-1;
   const outcome=target===null?"no_target":seen>=target?"observed":"not_seen";
   if(!c||c.window!==window||c.required_round!==prior||!round(last)||!round(seen)||
@@ -320,7 +321,8 @@ export function normalizeStatus(s){
        (archive.status==="not_loaded"&&archive.record_count!==0) ||
        (archive.status!=="not_loaded"&&(
          archive.first_round!==1 || archive.last_round!==archive.record_count ||
-         !Number.isInteger(archive.last_round) ||
+         !Number.isInteger(archive.last_round) || typeof archive.last_draw_date!=="string" ||
+         !/^\d{4}-\d{2}-\d{2}$/.test(archive.last_draw_date) ||
          typeof archive.latest_number!=="string" || !safeDigits(archive.latest_number) ||
          archive.source_independence_not_established!==true ||
          typeof archive.git_blob_sha1!=="string" || !/^[0-9a-f]{40}$/.test(archive.git_blob_sha1)
@@ -501,6 +503,13 @@ export function normalizeStatus(s){
       'secondary_mirror_lag_old_archive_preserved'];
     const timestamp=t=>t===null||safeTime(t);
     const age=t=>t===null||(typeof t==='number'&&Number.isFinite(t)&&t>=0);
+    const pending=ops.pending_secondary_round;
+    if(pending!=null&&(!Number.isSafeInteger(pending)||pending<2||
+        pending!==archive?.last_round+1||!["secondary_mirror_lag_old_archive_preserved",
+          "appended_secondary_history_not_officially_verified","network_unavailable_old_archive_preserved",
+          "validated_no_new_draws"].includes(ops.secondary_feed_status))){
+      throw new Error("未照合回と取り込み済みの履歴が一致しません");
+    }
     if(ops.version!=='numbers4-online-production-monitor-status-v1'||
        !goodStates.includes(ops.state)||!ruleStates.includes(ops.official_rule_status)||
        !feedStates.includes(ops.secondary_feed_status)||

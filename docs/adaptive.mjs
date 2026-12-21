@@ -103,7 +103,7 @@ export function validateAdaptive(s) {
   }
 }
 
-export function renderAdaptive(data) {
+export function renderAdaptive(data,held=false) {
   const el=id=>document.getElementById(id);
   const text=(id,value)=>{el(id).textContent=value;};
   const sep=n=>n.toLocaleString("ja-JP");
@@ -123,8 +123,8 @@ export function renderAdaptive(data) {
     "区間中"+b.both_scores_positive.adaptive+"区間です。"+
     (b.remaining_draws?"末尾の"+b.remaining_draws+"回は区間比較からのみ除いています。":""):
     "500回ごとの比較には履歴が不足しています。");
-  text("adaptive-next","第"+sep(p.target_round)+"回向けの未発行候補");
-  text("adaptive-number","動的合成 "+p.numbers.adaptive+" ／ 2区間判定 "+p.numbers.guarded);
+  text("adaptive-next",held?"対象回を確認中":"第"+sep(p.target_round)+"回向けの未発行候補");
+  text("adaptive-number",held?"表示保留":"動的合成 "+p.numbers.adaptive+" ／ 2区間判定 "+p.numbers.guarded);
   text("adaptive-weights",bases.map(k=>names[k]+" "+(p.weights.adaptive[k]*100).toFixed(1)+"%").join("　"));
   const active=experts.filter(k=>p.states[k]==="active");
   text("adaptive-guard",active.length?"2区間を通過した方式は"+active.map(k=>names[k]).join("、")+"です。":

@@ -71,3 +71,36 @@ test("legacy input without per-mode comparisons and issuance monitoring is still
   s.latest_unverified_draw={...reference,winning_number:"42"};
   assert.throws(()=>normalizeStatus(s),/未照合/);
 });
+
+test("the newest agreed reference keeps leading zeroes without inheriting bank verification",()=>{
+  const archive={last_round:12,last_draw_date:"2026-12-21",latest_number:"0985",
+    status:"secondary_public_mirrors_agree_not_officially_verified"};
+  const data={...both,historical_archive:archive};
+  const summary=drawSummary(data);
+  assert.equal(summary.draw.winning_number,"0985");
+  assert.equal(summary.label,"未照合");
+  assert.match(summary.origin,/二次資料2件一致・銀行未照合/);
+  assert.equal(summary.prior.round,10);
+  data.latest_consistent_draw={...official,round:12,winning_number:"0985"};
+  assert.equal(drawSummary(data).label,"照合済み");
+  data.latest_consistent_draw.winning_number="0000";
+  assert.equal(drawSummary(data).label,"不一致");
+  assert.ok(candidateWindow({...data,latest_research_forecast:{target_round:13}}).hold);
+});
+
+test("one publisher advancing hides all next picks until the common archive catches up",()=>{
+  const data={latest_research_forecast:{target_round:12},historical_archive:{last_round:11},
+    online_operations:{state:"secondary_publication_lag",pending_secondary_round:12}};
+  assert.match(candidateWindow(data).hold,/第12回の結果を照合中/);
+  delete data.online_operations.pending_secondary_round;
+  assert.ok(candidateWindow(data).hold);
+  data.online_operations={state:"source_unavailable",pending_secondary_round:12};
+  assert.ok(candidateWindow(data).hold);
+  delete data.online_operations;
+  data.operational_health={issuance:{preflight:{latest_observed_round:12}}};
+  assert.ok(candidateWindow(data).hold);
+  data.historical_archive.last_round=12;
+  data.latest_research_forecast.target_round=13;
+  assert.equal(candidateWindow(data).hold,"");
+  assert.ok(candidateWindow(data,{target_round:12}).hold);
+});

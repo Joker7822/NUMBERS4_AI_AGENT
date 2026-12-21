@@ -4,12 +4,14 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - '.github/actions/publish-dashboard/**'
       - 'data/**'
       - 'numbers4_agent/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -35,9 +37,5 @@ jobs:
         run: |
           python -m numbers4_agent.cli --root . build-dashboard --output docs/data/status.json > /tmp/numbers4-public-snapshot.log
           git diff --exit-code -- data/ numbers4_agent/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/publish-dashboard

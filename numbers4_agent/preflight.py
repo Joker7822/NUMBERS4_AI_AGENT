@@ -8,6 +8,7 @@ from pathlib import Path
 from .draw_schedule import DEADLINE_CLOCK
 from .historical_archive import load_archive
 from .official_fetch import RAW_RESEARCH
+from .online_ops import pending_secondary
 from .operational_health import ingestion_health
 from .rules import four_digits
 from .sources import JST, aware_time, iso_date, reconcile
@@ -25,6 +26,11 @@ def latest_observed_round(root: Path, now: datetime) -> int | None:
     archive, _ = load_archive(root)
     if archive:
         last = max(last, archive[-1]["round"])
+    pending = pending_secondary(root)
+    if pending is not None:
+        if pending > len(archive) + 1:
+            raise ValueError("unmatched round is inconsistent with the archive")
+        last = max(last, pending)
     path = root / "research" / RAW_RESEARCH
     if path.is_file():
         cache = json.loads(path.read_text(encoding="utf-8"))
