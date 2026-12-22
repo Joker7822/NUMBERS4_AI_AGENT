@@ -1,23 +1,23 @@
 {
   "version": "numbers4-secondary-straight-payouts-v1",
   "status": "single_secondary_publisher_not_bank_verified",
-  "git_blob_sha1": "2b80e9a7f10750a789b4f2d4c536fe27777ad82b",
-  "record_count": 7140,
+  "git_blob_sha1": "a9b56439ab8cc62d1d86f3f5e17e3465997d6b11",
+  "record_count": 7141,
   "first_round": 1,
-  "last_round": 7140,
+  "last_round": 7141,
   "first_draw_date": "1994-10-07",
-  "last_draw_date": "2026-12-21",
+  "last_draw_date": "2026-12-22",
   "first_number": "1149",
-  "latest_number": "0985",
+  "latest_number": "5570",
   "ticket_price_yen": 200,
   "bank_primary_payouts_verified": false,
   "secondary_payout_independence_proven": false,
   "forecast_grading_authorized": false,
   "actual_purchase_records_present": false,
   "source": {
-    "url": "https://github.com/hazimekom/numbers4-api/blob/2e02156b0e0e1f6e9152f063c6fb2268d785bba1/data/numbers4_results_v2.csv",
-    "commit_sha": "2e02156b0e0e1f6e9152f063c6fb2268d785bba1",
-    "blob_sha": "be4522c36d0ab758fda54c5624aa4e74c8d54fb1"
+    "url": "https://github.com/hazimekom/numbers4-api/blob/42a65229b5f1200bc666ce2ba7695792ef39a0af/data/numbers4_results_v2.csv",
+    "commit_sha": "42a65229b5f1200bc666ce2ba7695792ef39a0af",
+    "blob_sha": "ccef96f7aac7209f24453f40a1ec4a9bf03ac5d2"
   },
   "bank_primary_url": "https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html",
   "interpretation": "Historical single-publisher straight payouts, hypothetical research P/L only."
