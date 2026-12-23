@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-23T15:25:27+09:00",
+  "generated_at_jst": "2026-12-23T21:02:57+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -139,7 +139,7 @@
       "accuracy_claim": false
     },
     "archive_git_blob_sha1": "53b4091f023fdd92c928c6a4fc52250f8bda5b77",
-    "generated_at_jst": "2026-12-23T12:13:04+09:00",
+    "generated_at_jst": "2026-12-23T21:02:57+09:00",
     "prediction_skill_confirmed": false,
     "officially_verified": false,
     "forecast_grading_authorized": false,
@@ -11485,16 +11485,16 @@
   },
   "online_operations": {
     "version": "numbers4-online-production-monitor-status-v1",
-    "state": "online_monitoring_active_secondary_research_only",
+    "state": "secondary_publication_lag",
     "official_rule_status": "official_rule_anchors_consistent",
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
-    "rule_checked_at_jst": "2026-12-23T12:10:35+09:00",
-    "rule_audit_age_hours": 3.248,
-    "secondary_feed_status": "validated_no_new_draws",
-    "pending_secondary_round": null,
-    "secondary_checked_at_jst": "2026-12-23T12:10:33+09:00",
-    "secondary_audit_age_hours": 3.248,
+    "rule_checked_at_jst": "2026-12-23T21:02:41+09:00",
+    "rule_audit_age_hours": 0.005,
+    "secondary_feed_status": "secondary_mirror_lag_old_archive_preserved",
+    "pending_secondary_round": 7142,
+    "secondary_checked_at_jst": "2026-12-23T21:02:40+09:00",
+    "secondary_audit_age_hours": 0.005,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -11502,7 +11502,9 @@
     "predictive_skill_confirmed": false,
     "model_auto_promotion": false,
     "real_purchases_enabled": false,
-    "warnings": []
+    "warnings": [
+      "二次公開元の最新回に1回分の反映差があり、未照合の回は研究学習から除外しています。照合済み履歴のみ保持・使用します。"
+    ]
   },
   "operational_health": {
     "version": "numbers4-operational-health-v1",
@@ -11511,7 +11513,7 @@
       "latest_observed_round": 7141,
       "latest_matched_round": null,
       "checked_at_jst": "2026-12-23T15:25:09+09:00",
-      "age_hours": 0.005,
+      "age_hours": 5.63,
       "bank_rows": 0,
       "rakuten_rows": 252,
       "matched_rows": 0,
@@ -11548,11 +11550,11 @@
       "publication_verified": false,
       "actual_purchase": false,
       "preflight": {
-        "window": "before",
+        "window": "closed",
         "required_round": null,
         "previous": "no_target",
         "latest_verified_round": null,
-        "latest_observed_round": 7141,
+        "latest_observed_round": 7142,
         "outcome": "no_target"
       },
       "status": "no_reviewed_schedule"
@@ -11843,6 +11845,7 @@
     "Numbers4の2公開元照合済み結果が未登録です。公式銀行の取得に失敗した場合は採点しません。",
     "楽天宝くじの結果は参考情報です。銀行未照合のため、事前発行予測の正式採点には使いません。",
     "全回の過去履歴は二次公開リポジトリの一致記録です。銀行公式未照合のため、発行済み予測の正式採点には使いません。",
+    "二次公開元の最新回に1回分の反映差があり、未照合の回は研究学習から除外しています。照合済み履歴のみ保持・使用します。",
     "正式発行を確認できた予測はありません。公開確認待ちの番号や研究候補は含みません。"
   ],
   "prediction_skill_confirmed": false,
