@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-23T06:52:18+09:00",
+  "generated_at_jst": "2026-12-23T12:10:52+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -139,7 +139,7 @@
       "accuracy_claim": false
     },
     "archive_git_blob_sha1": "53b4091f023fdd92c928c6a4fc52250f8bda5b77",
-    "generated_at_jst": "2026-12-23T06:52:16+09:00",
+    "generated_at_jst": "2026-12-23T12:10:52+09:00",
     "prediction_skill_confirmed": false,
     "officially_verified": false,
     "forecast_grading_authorized": false,
@@ -11493,7 +11493,7 @@
     "officially_verified": false,
     "prediction_skill_confirmed": false,
     "last_changed_at_jst": "2026-12-23T06:52:18+09:00",
-    "changed_since_previous_snapshot": true
+    "changed_since_previous_snapshot": false
   },
   "online_operations": {
     "version": "numbers4-online-production-monitor-status-v1",
@@ -11501,12 +11501,12 @@
     "official_rule_status": "official_rule_anchors_consistent",
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
-    "rule_checked_at_jst": "2026-12-23T06:50:22+09:00",
-    "rule_audit_age_hours": 0.032,
-    "secondary_feed_status": "appended_secondary_history_not_officially_verified",
+    "rule_checked_at_jst": "2026-12-23T12:10:35+09:00",
+    "rule_audit_age_hours": 0.005,
+    "secondary_feed_status": "validated_no_new_draws",
     "pending_secondary_round": null,
-    "secondary_checked_at_jst": "2026-12-23T06:50:20+09:00",
-    "secondary_audit_age_hours": 0.033,
+    "secondary_checked_at_jst": "2026-12-23T12:10:33+09:00",
+    "secondary_audit_age_hours": 0.005,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -11523,7 +11523,7 @@
       "latest_observed_round": 7141,
       "latest_matched_round": null,
       "checked_at_jst": "2026-12-23T04:55:33+09:00",
-      "age_hours": 1.946,
+      "age_hours": 7.255,
       "bank_rows": 0,
       "rakuten_rows": 252,
       "matched_rows": 0,
