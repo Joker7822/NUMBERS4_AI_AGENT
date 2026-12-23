@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-24T04:32:28+09:00",
+  "generated_at_jst": "2026-12-24T04:35:45+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -10,9 +10,9 @@
   "auto_verified_rounds": 0,
   "latest_consistent_draw": null,
   "latest_unverified_draw": {
-    "round": 7141,
-    "draw_date": "2026-12-22",
-    "winning_number": "5570",
+    "round": 7142,
+    "draw_date": "2026-12-23",
+    "winning_number": "5577",
     "status": "publisher_only_not_officially_verified",
     "source": "rakuten_lottery_publication_only"
   },
@@ -11493,7 +11493,7 @@
     "officially_verified": false,
     "prediction_skill_confirmed": false,
     "last_changed_at_jst": "2026-12-24T04:32:28+09:00",
-    "changed_since_previous_snapshot": true
+    "changed_since_previous_snapshot": false
   },
   "online_operations": {
     "version": "numbers4-online-production-monitor-status-v1",
@@ -11502,11 +11502,11 @@
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
     "rule_checked_at_jst": "2026-12-24T04:29:41+09:00",
-    "rule_audit_age_hours": 0.047,
+    "rule_audit_age_hours": 0.101,
     "secondary_feed_status": "appended_secondary_history_not_officially_verified",
     "pending_secondary_round": null,
     "secondary_checked_at_jst": "2026-12-24T04:29:39+09:00",
-    "secondary_audit_age_hours": 0.047,
+    "secondary_audit_age_hours": 0.102,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -11520,12 +11520,12 @@
     "version": "numbers4-operational-health-v1",
     "official_ingestion": {
       "state": "access_denied",
-      "latest_observed_round": 7141,
+      "latest_observed_round": 7142,
       "latest_matched_round": null,
-      "checked_at_jst": "2026-12-23T15:25:09+09:00",
-      "age_hours": 13.122,
+      "checked_at_jst": "2026-12-24T04:35:27+09:00",
+      "age_hours": 0.005,
       "bank_rows": 0,
-      "rakuten_rows": 252,
+      "rakuten_rows": 253,
       "matched_rows": 0,
       "denied_publishers": [
         "mizuhobank"
@@ -11837,14 +11837,14 @@
   "historical_accuracy_proof": {
     "status": "historical_exploratory_only",
     "scope": "single_publisher_not_officially_verified",
-    "evaluated_draws": 214,
+    "evaluated_draws": 215,
     "top5_model_hits": 0,
     "top5_reference_hits": 0,
-    "uniform_expected_top5_hit_draws": 0.107,
-    "mean_log_likelihood_edge_vs_uniform": -0.047978084,
+    "uniform_expected_top5_hit_draws": 0.1075,
+    "mean_log_likelihood_edge_vs_uniform": -0.048123244,
     "descriptive_moving_block_bootstrap_95pct": [
-      -0.084913345,
-      -0.012067868
+      -0.086082536,
+      -0.013661873
     ],
     "prediction_skill_confirmed": false
   },
