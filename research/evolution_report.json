@@ -1,13 +1,13 @@
 {
   "version": "numbers4-recursive-research-evolution-v1",
-  "generation": 141,
-  "generated_at_jst": "2026-12-26T01:21:48+09:00",
-  "archive_git_blob_sha1": "abe74151e368844e4e776e7b6476b193206246fb",
-  "archive_latest_round": 7143,
-  "current_archive_new_rounds_since_previous_generation": 0,
+  "generation": 142,
+  "generated_at_jst": "2026-12-26T06:53:02+09:00",
+  "archive_git_blob_sha1": "2bec6639811aa6691edcdfaaa8428e8afe984ac0",
+  "archive_latest_round": 7144,
+  "current_archive_new_rounds_since_previous_generation": 1,
   "research_discovery": {
     "version": "numbers4-continuous-discovery-v1",
-    "searched_at_jst": "2026-12-26T01:21:48+09:00",
+    "searched_at_jst": "2026-12-26T06:53:02+09:00",
     "queries": [
       "lottery draw statistical randomness tests prediction",
       "lottery forecast model comparison data snooping prevention",
@@ -19,121 +19,16 @@
     ],
     "web_search_enabled": false,
     "web_search_provider_requires_configured_key": true,
-    "candidate_count": 34,
+    "candidate_count": 30,
     "candidates": [
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.4449864",
-        "title": "Data Snooping for Pose Estimation Based on Generalized Eia Model",
-        "source_url": "https://doi.org/10.2139/ssrn.4449864",
-        "publication_year": 2023,
-        "venue": "",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.302462",
-        "title": "Long-Run Seasoned Equity Offering Returns: Data Snooping, Model Misspecification, or Mispricing? A Costly Arbitrage Approach",
-        "source_url": "https://doi.org/10.2139/ssrn.302462",
-        "publication_year": 2002,
-        "venue": "",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "e8e293d2453391e4fb0f022c38f266651730ec67846c16d70dcbf3a6421a2b58",
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.4135/9781412961288.n102",
-        "title": "Data Snooping",
-        "source_url": "https://doi.org/10.4135/9781412961288.n102",
+        "id": "10.2139/ssrn.962867",
+        "title": "Data Snooping and the Global Accrual Anomaly",
+        "source_url": "https://doi.org/10.2139/ssrn.962867",
         "publication_year": 2010,
-        "venue": "Encyclopedia of Research Design",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.3746097",
-        "title": "Do Lottery Characteristics Matter for Analysts’ Forecast Behavior?",
-        "source_url": "https://doi.org/10.2139/ssrn.3746097",
-        "publication_year": 2021,
-        "venue": "",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "dc53d53f50bf9ed3f0c8f792ba74f608306a880d96a901898631fa060a15b583",
-        "method_signals": [],
-        "research_categories": [
-          "randomness"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.4135/9781071812082.n148",
-        "title": "Data Snooping",
-        "source_url": "https://doi.org/10.4135/9781071812082.n148",
-        "publication_year": 2022,
-        "venue": "The SAGE Encyclopedia of Research Design",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.14393/ufu.di.2022.149",
-        "title": "A atualização do valor crítico interfere na performance do procedimento Data Snooping?",
-        "source_url": "https://doi.org/10.14393/ufu.di.2022.149",
-        "publication_year": null,
-        "venue": "",
+        "venue": "SSRN Electronic Journal",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [],
@@ -150,13 +45,13 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.563209",
-        "title": "Stepwise Multiple Testing as Formalized Data Snooping",
-        "source_url": "https://doi.org/10.2139/ssrn.563209",
-        "publication_year": 2004,
-        "venue": "",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "ad7db53913e061052cb89e1233060df08a5f05b866c2073431391e0be84c4d2e",
+        "id": "10.2139/ssrn.1343896",
+        "title": "Data Snooping and Market-Timing Rule Performance",
+        "source_url": "https://doi.org/10.2139/ssrn.1343896",
+        "publication_year": 2009,
+        "venue": "SSRN Electronic Journal",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
         "method_signals": [],
         "research_categories": [
           "validation"
@@ -171,13 +66,34 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.5194/egusphere-egu24-14180",
-        "title": "Advancing Forecast Precision: Data-Driven Model Generation via Data Assimilation",
-        "source_url": "https://doi.org/10.5194/egusphere-egu24-14180",
-        "publication_year": 2024,
+        "id": "10.2139/ssrn.1618183",
+        "title": "Data Snooping and Market-Timing Rule Performance",
+        "source_url": "https://doi.org/10.2139/ssrn.1618183",
+        "publication_year": 2009,
+        "venue": "SSRN Electronic Journal",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.21203/rs.3.rs-9180930/v1",
+        "title": "Comparison of Sarima and Lstm Model to Forecast the Comprehensive Income (Loss) of Life Insurances in Indonesia",
+        "source_url": "https://doi.org/10.21203/rs.3.rs-9180930/v1",
+        "publication_year": 2026,
         "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "8ce6aefec2ac2ff5ce291f1e8d60d034646b08f33a5c5e6cc8b5dd70a3b2c1fb",
+        "abstract_sha256": "6d5faed78eb007dd5231ef07cb9bb414c83dfce6c293cf6f591471a1fd8d2ebd",
         "method_signals": [],
         "research_categories": [
           "machine_learning"
@@ -192,13 +108,13 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1088/1742-6596/1423/1/012024",
-        "title": "Analysis and forecast for growth of lottery sales based on optimal control model",
-        "source_url": "https://doi.org/10.1088/1742-6596/1423/1/012024",
-        "publication_year": 2019,
-        "venue": "Journal of Physics: Conference Series",
+        "id": "10.2139/ssrn.1300436",
+        "title": "The Demand for Euromillions Lottery Tickets: An International Comparison",
+        "source_url": "https://doi.org/10.2139/ssrn.1300436",
+        "publication_year": 2008,
+        "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "97922a71ae8970538cba6a65a9bf05a9a03be120b7436fb4a8cda860e5f15761",
+        "abstract_sha256": "820fb32c8f7a420ae3b494d04657207ba37fde46a1925f1dca1cd59d2873b8c7",
         "method_signals": [],
         "research_categories": [
           "randomness"
@@ -213,18 +129,126 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1007/978-3-319-21542-6_19",
-        "title": "Existential Rules and Bayesian Networks for Probabilistic Ontological Data Exchange",
-        "source_url": "https://doi.org/10.1007/978-3-319-21542-6_19",
-        "publication_year": 2015,
-        "venue": "Lecture Notes in Computer Science",
+        "id": "10.2139/ssrn.1555835",
+        "title": "Testing the Predictive Power of the Term Structure Without Data Snooping Bias",
+        "source_url": "https://doi.org/10.2139/ssrn.1555835",
+        "publication_year": 2010,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "ed7147bd4bd9716bfc0270f737b7187860469329e9d22aa62ce55471e3ae5447",
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.2192119",
+        "title": "Outperformance in Exchange Traded Fund Pricing Deviations: Generalised Control of Data Snooping Bias",
+        "source_url": "https://doi.org/10.2139/ssrn.2192119",
+        "publication_year": 2012,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "433371b0cc1e01b7bd480ddca8f965c8282592500de137c643aee2eb07d1ddc7",
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.722264",
+        "title": "The Profitability of Technical Trading Rules in Us Futures Markets: A Data Snooping Free Test",
+        "source_url": "https://doi.org/10.2139/ssrn.722264",
+        "publication_year": 2005,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "154d989c906a78262cb52ba64d6b3da0e2338e8c796b6d8a30a001fa081e372d",
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.6343103",
+        "title": "Anatomy of Alpha Illusion in Daily FX Markets How Data Snooping, Regime Dependence, and Low Statistical Power Manufacture Apparent Edge",
+        "source_url": "https://doi.org/10.2139/ssrn.6343103",
+        "publication_year": 2026,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "61b2bf2dc35989db7dd0ae3a7658453d921a64dc794f05f50fb439853eed7d5d",
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.2139/ssrn.885364",
+        "title": "A Stepwise Spa Test for Data Snooping and its Application on Fund Performance Evaluation",
+        "source_url": "https://doi.org/10.2139/ssrn.885364",
+        "publication_year": 2006,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "9633da3600dfa3a02ee1659d2658ba6b5bf149c4f2b4de333df20acfeda69680",
+        "method_signals": [],
+        "research_categories": [
+          "validation",
+          "machine_learning"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1016/0026-2714(95)00193-x",
+        "title": "Probabilistic evaluation for the analytical solution of large Markov models: Algorithms and tool support",
+        "source_url": "https://doi.org/10.1016/0026-2714(95)00193-x",
+        "publication_year": 1996,
+        "venue": "Microelectronics Reliability",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
-        "method_signals": [],
+        "method_signals": [
+          "markov"
+        ],
         "research_categories": [
           "machine_learning"
         ],
-        "retraction_or_update_metadata_present": true,
+        "retraction_or_update_metadata_present": false,
         "discovery_query": "proper scoring rules probabilistic forecast evaluation",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
@@ -234,57 +258,13 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.3892/ol.2019.10068",
-        "title": "Development of QSAR machine learning-based models to forecast the effect of substances on malignant melanoma cells",
-        "source_url": "https://doi.org/10.3892/ol.2019.10068",
-        "publication_year": 2019,
-        "venue": "Oncology Letters",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "sequential multiple testing overfitting forecast models",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.71291/ax99xt70",
-        "title": "Adaptive Literacy Assessment in Education",
-        "source_url": "https://doi.org/10.71291/ax99xt70",
-        "publication_year": 2025,
-        "venue": "Journal of Computer Adaptive Testing in Africa",
+        "id": "10.3390/en16104097",
+        "title": "Deep and Machine Learning Models to Forecast Photovoltaic Power Generation",
+        "source_url": "https://doi.org/10.3390/en16104097",
+        "publication_year": 2023,
+        "venue": "Energies",
         "abstract_metadata_present": true,
-        "abstract_sha256": "1b5248d6919636cbfbeafd3daa6ea89b7f05cf2032af700eca415c17890d88e8",
-        "method_signals": [
-          "calibration"
-        ],
-        "research_categories": [
-          "probability"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "sequential multiple testing overfitting forecast models",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1016/j.ibmed.2026.100439",
-        "title": "Bayesian models to forecast complications and their severity in type 2 diabetes",
-        "source_url": "https://doi.org/10.1016/j.ibmed.2026.100439",
-        "publication_year": 2026,
-        "venue": "Intelligence-Based Medicine",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
+        "abstract_sha256": "8b3bc9f9baa1a7532888a8f593fd34ca7ab7743a9fbfd963c15f0455b39e47dc",
         "method_signals": [],
         "research_categories": [
           "machine_learning"
@@ -299,34 +279,11 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1016/j.jspi.2019.05.007",
-        "title": "Orbit-based conditional tests. A link between permutations and Markov bases",
-        "source_url": "https://doi.org/10.1016/j.jspi.2019.05.007",
-        "publication_year": 2020,
-        "venue": "Journal of Statistical Planning and Inference",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [
-          "markov"
-        ],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1016/j.jspi.2021.12.008",
-        "title": "Goodness-of-fit tests for Markov Switching VAR models using spectral analysis",
-        "source_url": "https://doi.org/10.1016/j.jspi.2021.12.008",
+        "id": "10.1145/3533767.3534388",
+        "title": "MDPFuzz: testing models solving Markov decision processes",
+        "source_url": "https://doi.org/10.1145/3533767.3534388",
         "publication_year": 2022,
-        "venue": "Journal of Statistical Planning and Inference",
+        "venue": "Proceedings of the 31st ACM SIGSOFT International Symposium on Software Testing and Analysis",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [
@@ -336,7 +293,7 @@
           "machine_learning"
         ],
         "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "discovery_query": "sequential multiple testing overfitting forecast models",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
@@ -366,265 +323,11 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1080/00949658008810415",
-        "title": "Theoretical tests for choosing the parameters of the general mixed linear congruential pseudorandom number generator",
-        "source_url": "https://doi.org/10.1080/00949658008810415",
-        "publication_year": 1980,
-        "venue": "Journal of Statistical Computation and Simulation",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "randomness"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
         "id": "10.1016/j.physa.2019.123321",
         "title": "Spontaneous back-pain alters randomness in functional connections in large scale brain networks: A random matrix perspective",
         "source_url": "https://doi.org/10.1016/j.physa.2019.123321",
         "publication_year": 2020,
         "venue": "Physica A: Statistical Mechanics and its Applications",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "randomness"
-        ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.3128788",
-        "title": "Technical Analysis, Spread Trading and Data Snooping Control",
-        "source_url": "https://doi.org/10.2139/ssrn.3128788",
-        "publication_year": 2018,
-        "venue": "",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "9eb3668bf94a7a7398c4e50cd43eb4b08f70738c4a1c0b92c479ad2af7d49e52",
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.2858619",
-        "title": "Information Aggregation and Data Snooping",
-        "source_url": "https://doi.org/10.2139/ssrn.2858619",
-        "publication_year": 2016,
-        "venue": "SSRN Electronic Journal",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.6950738",
-        "title": "Anomalies, Data Snooping, and Post-Publication Decay: Evidence from the Super Bowl Predictor",
-        "source_url": "https://doi.org/10.2139/ssrn.6950738",
-        "publication_year": 2026,
-        "venue": "",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "69da91644deb0908a6b757a59dccacd914f8adee75e6cbdcc8263a9dd88e2e0d",
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1057/9781137384843.0012",
-        "title": "Is the Life Cycle Model or Onoâs Model Most Suitable for the Japanese? Analysis by Time-Series Data and Surveys of Lottery Purchase and Large Prizewinners",
-        "source_url": "https://doi.org/10.1057/9781137384843.0012",
-        "publication_year": null,
-        "venue": "Consumer Casualties",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "randomness"
-        ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.962867",
-        "title": "Data Snooping and the Global Accrual Anomaly",
-        "source_url": "https://doi.org/10.2139/ssrn.962867",
-        "publication_year": 2010,
-        "venue": "SSRN Electronic Journal",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "validation"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery forecast model comparison data snooping prevention",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1109/tste.2021.3117594",
-        "title": "A Probabilistic Forecast-Driven Strategy for a Risk-Aware Participation in the Capacity Firming Market",
-        "source_url": "https://doi.org/10.1109/tste.2021.3117594",
-        "publication_year": 2022,
-        "venue": "IEEE Transactions on Sustainable Energy",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "probability"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "proper scoring rules probabilistic forecast evaluation",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1002/joc.3393",
-        "title": "Development of statistical models for at‐site probabilistic seasonal rainfall forecast",
-        "source_url": "https://doi.org/10.1002/joc.3393",
-        "publication_year": 2011,
-        "venue": "International Journal of Climatology",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "0db40883da542603e80ad6d8d436588acfc0957f9f64324138460ea2fe7cc86c",
-        "method_signals": [],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "sequential multiple testing overfitting forecast models",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1007/s10614-026-11460-2",
-        "title": "DIVOP: A Cross-Validated Approach to Reducing Overfitting in Variable-Order Markov Models",
-        "source_url": "https://doi.org/10.1007/s10614-026-11460-2",
-        "publication_year": 2026,
-        "venue": "Computational Economics",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [
-          "markov"
-        ],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": false,
-        "discovery_query": "sequential multiple testing overfitting forecast models",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1002/9781119357056.ch8",
-        "title": "Bayesian Graphical Models for High‐Complexity Testing",
-        "source_url": "https://doi.org/10.1002/9781119357056.ch8",
-        "publication_year": 2018,
-        "venue": "Analytic Methods in Systems and Software Testing",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [],
-        "research_categories": [
-          "machine_learning"
-        ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "sequential multiple testing overfitting forecast models",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1093/oso/9780198788416.003.0008",
-        "title": "Certifying Randomness",
-        "source_url": "https://doi.org/10.1093/oso/9780198788416.003.0008",
-        "publication_year": 2019,
-        "venue": "Bell Nonlocality",
-        "abstract_metadata_present": true,
-        "abstract_sha256": "52d87985b5e361ce783b0f301321de4a7d4ec53e64f60743b44e7508d644c084",
-        "method_signals": [],
-        "research_categories": [
-          "randomness"
-        ],
-        "retraction_or_update_metadata_present": true,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
-        "external_claim_verified": false,
-        "full_text_independently_reviewed": false,
-        "reproducible_lottery_edge_verified": false,
-        "review_status": "candidate_requires_manual_scientific_review"
-      },
-      {
-        "provider": "crossref",
-        "type": "bibliographic_metadata",
-        "id": "10.1007/978-3-319-39756-6_6",
-        "title": "Chance and Randomness",
-        "source_url": "https://doi.org/10.1007/978-3-319-39756-6_6",
-        "publication_year": 2016,
-        "venue": "Uncertainty",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [],
@@ -662,18 +365,16 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1016/j.jspi.2019.05.007",
-        "title": "Orbit-based conditional tests. A link between permutations and Markov bases",
-        "source_url": "https://doi.org/10.1016/j.jspi.2019.05.007",
-        "publication_year": 2020,
-        "venue": "Journal of Statistical Planning and Inference",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [
-          "markov"
-        ],
+        "id": "10.20944/preprints202505.2286.v1",
+        "title": "Randomness and Structure in Socio-Economic Systems",
+        "source_url": "https://doi.org/10.20944/preprints202505.2286.v1",
+        "publication_year": 2025,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "67703f3f1dddfe1ab27db4c3aedfc7285907706d20bf0226976263e317bea7c2",
+        "method_signals": [],
         "research_categories": [
-          "machine_learning"
+          "randomness"
         ],
         "retraction_or_update_metadata_present": false,
         "discovery_query": "lottery draw statistical randomness tests prediction",
@@ -685,18 +386,16 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1016/j.jspi.2021.12.008",
-        "title": "Goodness-of-fit tests for Markov Switching VAR models using spectral analysis",
-        "source_url": "https://doi.org/10.1016/j.jspi.2021.12.008",
-        "publication_year": 2022,
-        "venue": "Journal of Statistical Planning and Inference",
-        "abstract_metadata_present": false,
-        "abstract_sha256": null,
-        "method_signals": [
-          "markov"
-        ],
+        "id": "10.23943/princeton/9780691205717.003.0012",
+        "title": "The uses of randomness",
+        "source_url": "https://doi.org/10.23943/princeton/9780691205717.003.0012",
+        "publication_year": 2021,
+        "venue": "What Makes Us Smart",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "3b8cd6f86de3d6dcf2e27b12f6e2ae4fce34f0803c1315354749d6ed632441ab",
+        "method_signals": [],
         "research_categories": [
-          "machine_learning"
+          "randomness"
         ],
         "retraction_or_update_metadata_present": false,
         "discovery_query": "lottery draw statistical randomness tests prediction",
@@ -708,19 +407,61 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.2139/ssrn.7500641",
-        "title": "An Empirical Comparison of High-Dimensional Statistical Models vs. Machine Learning Models for Customer Churn Prediction",
-        "source_url": "https://doi.org/10.2139/ssrn.7500641",
+        "id": "10.3386/w12658",
+        "title": "Asset Pricing Models with Conditional Betas and Alphas: The Effects of Data Snooping and Spurious Regression",
+        "source_url": "https://doi.org/10.3386/w12658",
+        "publication_year": 2006,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.15358/0340-1650-2010-2-96",
+        "title": "Data Snooping: Eine Anwendung des Reality Checks von White",
+        "source_url": "https://doi.org/10.15358/0340-1650-2010-2-96",
+        "publication_year": 2010,
+        "venue": "WiSt - Wirtschaftswissenschaftliches Studium",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.20944/preprints202603.1855.v1",
+        "title": "Comparison of Sarima and LSTM Model to Forecast the Comprehensive Income (Loss) of Life Insurances in Indonesia",
+        "source_url": "https://doi.org/10.20944/preprints202603.1855.v1",
         "publication_year": 2026,
         "venue": "",
         "abstract_metadata_present": true,
-        "abstract_sha256": "b3a0d5213e9578648c8f281230fd910508c75561399a3cfcb40ca62bd72dd20b",
+        "abstract_sha256": "08cacf0485e7a4ffa3b08ec6c375b3a18b085273a5955f5df465a327bc2f5f37",
         "method_signals": [],
         "research_categories": [
           "machine_learning"
         ],
         "retraction_or_update_metadata_present": false,
-        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
         "external_claim_verified": false,
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
@@ -729,11 +470,137 @@
       {
         "provider": "crossref",
         "type": "bibliographic_metadata",
-        "id": "10.1080/00949658008810415",
-        "title": "Theoretical tests for choosing the parameters of the general mixed linear congruential pseudorandom number generator",
-        "source_url": "https://doi.org/10.1080/00949658008810415",
-        "publication_year": 1980,
-        "venue": "Journal of Statistical Computation and Simulation",
+        "id": "10.2139/ssrn.2972011",
+        "title": "Data Snooping in Equity Premium Prediction",
+        "source_url": "https://doi.org/10.2139/ssrn.2972011",
+        "publication_year": 2017,
+        "venue": "SSRN Electronic Journal",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1016/j.measurement.2018.01.040",
+        "title": "Data snooping algorithm for universal 3D similarity transformation based on generalized EIV model",
+        "source_url": "https://doi.org/10.1016/j.measurement.2018.01.040",
+        "publication_year": 2018,
+        "venue": "Measurement",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1111/1468-0262.00152",
+        "title": "A Reality Check for Data Snooping",
+        "source_url": "https://doi.org/10.1111/1468-0262.00152",
+        "publication_year": 2000,
+        "venue": "Econometrica",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.21203/rs.3.rs-10297937/v1",
+        "title": "Efficient recursive data snooping for correlated observations",
+        "source_url": "https://doi.org/10.21203/rs.3.rs-10297937/v1",
+        "publication_year": 2026,
+        "venue": "",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "76cf371dfb8bf9234e107c4b58e026f439b7d303c87332832b501a7738edcf95",
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1515/jag.2011.014",
+        "title": "Monte Carlo-based data snooping with application to a geodetic network",
+        "source_url": "https://doi.org/10.1515/jag.2011.014",
+        "publication_year": 2011,
+        "venue": "Journal of Applied Geodesy",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery forecast model comparison data snooping prevention",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1080/07474938.2024.2357771",
+        "title": "A one-covariate-at-a-time multiple testing approach to variable selection in additive models",
+        "source_url": "https://doi.org/10.1080/07474938.2024.2357771",
+        "publication_year": 2024,
+        "venue": "Econometric Reviews",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "validation"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "sequential multiple testing overfitting forecast models",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.55277/researchhub.oodpyj61",
+        "title": "Lotto champ-reviews 2026 The-complete Guide To This Lottery System",
+        "source_url": "https://doi.org/10.55277/researchhub.oodpyj61",
+        "publication_year": 2026,
+        "venue": "",
         "abstract_metadata_present": false,
         "abstract_sha256": null,
         "method_signals": [],
@@ -746,12 +613,54 @@
         "full_text_independently_reviewed": false,
         "reproducible_lottery_edge_verified": false,
         "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.14711/thesis-991013202258803412",
+        "title": "HideNseek : federated lottery ticket via server-side pruning and sign supermask",
+        "source_url": "https://doi.org/10.14711/thesis-991013202258803412",
+        "publication_year": null,
+        "venue": "",
+        "abstract_metadata_present": false,
+        "abstract_sha256": null,
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
+      },
+      {
+        "provider": "crossref",
+        "type": "bibliographic_metadata",
+        "id": "10.1093/oso/9780198815433.003.0017",
+        "title": "Children of the Aimless Chance: Randomness versus Determinism",
+        "source_url": "https://doi.org/10.1093/oso/9780198815433.003.0017",
+        "publication_year": 2018,
+        "venue": "Decoding Reality",
+        "abstract_metadata_present": true,
+        "abstract_sha256": "6ccd9abcc5b057c2572129c446a125f18897ca5cd27620ae11cd723350c11213",
+        "method_signals": [],
+        "research_categories": [
+          "randomness"
+        ],
+        "retraction_or_update_metadata_present": false,
+        "discovery_query": "lottery draw statistical randomness tests prediction",
+        "external_claim_verified": false,
+        "full_text_independently_reviewed": false,
+        "reproducible_lottery_edge_verified": false,
+        "review_status": "candidate_requires_manual_scientific_review"
       }
     ],
-    "new_unique_sources": 14,
-    "lifetime_unique_sources_after_commit": 3335,
-    "lifetime_unique_sources_before_run": 3321,
-    "cumulative_batches_before_run": 137,
+    "new_unique_sources": 9,
+    "lifetime_unique_sources_after_commit": 3344,
+    "lifetime_unique_sources_before_run": 3335,
+    "cumulative_batches_before_run": 138,
     "request_budget_this_run": 8,
     "requests_attempted_this_run": 8,
     "pages_received_this_run": 8,
@@ -769,38 +678,8 @@
   },
   "retrieved_method_metadata_leads": [
     {
-      "source_id": "10.1007/978-3-319-21542-6_19",
-      "source_url": "https://doi.org/10.1007/978-3-319-21542-6_19",
-      "mapped_to_approved_implementations": [
-        "rolling"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.71291/ax99xt70",
-      "source_url": "https://doi.org/10.71291/ax99xt70",
-      "mapped_to_approved_implementations": [
-        "rolling"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.1016/j.ibmed.2026.100439",
-      "source_url": "https://doi.org/10.1016/j.ibmed.2026.100439",
-      "mapped_to_approved_implementations": [
-        "rolling"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.1016/j.jspi.2019.05.007",
-      "source_url": "https://doi.org/10.1016/j.jspi.2019.05.007",
+      "source_id": "10.1016/0026-2714(95)00193-x",
+      "source_url": "https://doi.org/10.1016/0026-2714(95)00193-x",
       "mapped_to_approved_implementations": [
         "markov"
       ],
@@ -809,58 +688,8 @@
       "claimed_predictive_ability_verified": false
     },
     {
-      "source_id": "10.1016/j.jspi.2021.12.008",
-      "source_url": "https://doi.org/10.1016/j.jspi.2021.12.008",
-      "mapped_to_approved_implementations": [
-        "markov"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.2139/ssrn.6950738",
-      "source_url": "https://doi.org/10.2139/ssrn.6950738",
-      "mapped_to_approved_implementations": [
-        "ema"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.1007/s10614-026-11460-2",
-      "source_url": "https://doi.org/10.1007/s10614-026-11460-2",
-      "mapped_to_approved_implementations": [
-        "markov"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.1002/9781119357056.ch8",
-      "source_url": "https://doi.org/10.1002/9781119357056.ch8",
-      "mapped_to_approved_implementations": [
-        "rolling"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.1016/j.jspi.2019.05.007",
-      "source_url": "https://doi.org/10.1016/j.jspi.2019.05.007",
-      "mapped_to_approved_implementations": [
-        "markov"
-      ],
-      "mapping_rule": "bounded_title_keyword_only_not_a_paper_reproduction",
-      "full_paper_independently_reviewed": false,
-      "claimed_predictive_ability_verified": false
-    },
-    {
-      "source_id": "10.1016/j.jspi.2021.12.008",
-      "source_url": "https://doi.org/10.1016/j.jspi.2021.12.008",
+      "source_id": "10.1145/3533767.3534388",
+      "source_url": "https://doi.org/10.1145/3533767.3534388",
       "mapped_to_approved_implementations": [
         "markov"
       ],
@@ -879,8 +708,8 @@
   "original_replay_version": "numbers4-prequential-online-replay-one-ticket-v2",
   "original_replay_straight_hits": 1,
   "original_replay_uniform_hits": 1,
-  "original_replay_sha256": "97fa393b2843b2a3cea7fa1edde0fe369cd4437ec512ad0efc72b545ca4825db",
-  "research_round_csv_sha256": "39500fa84594b3f32d7bc20fda83a080d1ae539e6a62ebb105f53f390b7ef105",
+  "original_replay_sha256": "030b48025d6b3af28694a33f1074900f0f4d378bc3ecc1f691c6ab8ae11e9323",
+  "research_round_csv_sha256": "baa9469280a07f711803bd603a0acfbf6a9fc0482d35eb116df22a5914030e42",
   "next_generation_queries": [
     "lottery draw statistical randomness tests prediction",
     "lottery forecast model comparison data snooping prevention",
@@ -891,8 +720,8 @@
   "tickets_per_draw": 1,
   "first_training_round": 1,
   "first_evaluated_round": 2,
-  "last_evaluated_round": 7143,
-  "evaluated_draws": 7142,
+  "last_evaluated_round": 7144,
+  "evaluated_draws": 7143,
   "model_specs": [
     {
       "family": "rolling",
@@ -915,24 +744,9 @@
       "alpha": 20
     },
     {
-      "family": "rolling",
-      "window": 120,
-      "alpha": 10
-    },
-    {
       "family": "ema",
       "decay": 0.995,
-      "alpha": 5
-    },
-    {
-      "family": "rolling",
-      "window": 500,
-      "alpha": 5
-    },
-    {
-      "family": "markov",
-      "window": 120,
-      "alpha": 20
+      "alpha": 10
     }
   ],
   "model_ids": [
@@ -940,10 +754,7 @@
     "rolling_250_alpha5",
     "ema_0p99_alpha10",
     "markov_250_alpha20",
-    "rolling_120_alpha10",
-    "ema_0p995_alpha5",
-    "rolling_500_alpha5",
-    "markov_120_alpha20"
+    "ema_0p995_alpha10"
   ],
   "development": {
     "first_round": 2,
@@ -989,35 +800,11 @@
         "expected_uniform_hits_per_one_ticket": 0.4999,
         "confirmed_prospective_skill": false
       },
-      "rolling_120_alpha10": {
-        "draws": 4999,
-        "straight_hits": 1,
-        "mean_log_score_edge_vs_uniform": -0.045368735,
-        "mean_brier_edge_vs_uniform": -9.254728e-06,
-        "expected_uniform_hits_per_one_ticket": 0.4999,
-        "confirmed_prospective_skill": false
-      },
-      "ema_0p995_alpha5": {
+      "ema_0p995_alpha10": {
         "draws": 4999,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.031854979,
-        "mean_brier_edge_vs_uniform": -6.4729e-06,
-        "expected_uniform_hits_per_one_ticket": 0.4999,
-        "confirmed_prospective_skill": false
-      },
-      "rolling_500_alpha5": {
-        "draws": 4999,
-        "straight_hits": 2,
-        "mean_log_score_edge_vs_uniform": -0.030483344,
-        "mean_brier_edge_vs_uniform": -6.060807e-06,
-        "expected_uniform_hits_per_one_ticket": 0.4999,
-        "confirmed_prospective_skill": false
-      },
-      "markov_120_alpha20": {
-        "draws": 4999,
-        "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.00500821,
-        "mean_brier_edge_vs_uniform": -1.01835e-06,
+        "mean_log_score_edge_vs_uniform": -0.021532716,
+        "mean_brier_edge_vs_uniform": -4.369674e-06,
         "expected_uniform_hits_per_one_ticket": 0.4999,
         "confirmed_prospective_skill": false
       },
@@ -1033,86 +820,62 @@
   },
   "late_historical_reanalysis": {
     "first_round": 5001,
-    "last_round": 7143,
+    "last_round": 7144,
     "model_metrics": {
       "uniform": {
-        "draws": 2143,
+        "draws": 2144,
         "straight_hits": 0,
         "mean_log_score_edge_vs_uniform": 0.0,
         "mean_brier_edge_vs_uniform": 0.0,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       },
       "rolling_60_alpha10": {
-        "draws": 2143,
+        "draws": 2144,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.033445937,
-        "mean_brier_edge_vs_uniform": -6.982982e-06,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "mean_log_score_edge_vs_uniform": -0.033320195,
+        "mean_brier_edge_vs_uniform": -6.96015e-06,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       },
       "rolling_250_alpha5": {
-        "draws": 2143,
+        "draws": 2144,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.053354358,
-        "mean_brier_edge_vs_uniform": -1.0700332e-05,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "mean_log_score_edge_vs_uniform": -0.053221678,
+        "mean_brier_edge_vs_uniform": -1.0677277e-05,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       },
       "ema_0p99_alpha10": {
-        "draws": 2143,
+        "draws": 2144,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.019386052,
-        "mean_brier_edge_vs_uniform": -3.909137e-06,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "mean_log_score_edge_vs_uniform": -0.01928896,
+        "mean_brier_edge_vs_uniform": -3.890846e-06,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       },
       "markov_250_alpha20": {
-        "draws": 2143,
+        "draws": 2144,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.011224449,
-        "mean_brier_edge_vs_uniform": -2.303086e-06,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "mean_log_score_edge_vs_uniform": -0.011112769,
+        "mean_brier_edge_vs_uniform": -2.278848e-06,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       },
-      "rolling_120_alpha10": {
-        "draws": 2143,
+      "ema_0p995_alpha10": {
+        "draws": 2144,
         "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.04268358,
-        "mean_brier_edge_vs_uniform": -8.788142e-06,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
-        "confirmed_prospective_skill": false
-      },
-      "ema_0p995_alpha5": {
-        "draws": 2143,
-        "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.026788591,
-        "mean_brier_edge_vs_uniform": -5.493586e-06,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
-        "confirmed_prospective_skill": false
-      },
-      "rolling_500_alpha5": {
-        "draws": 2143,
-        "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.027265171,
-        "mean_brier_edge_vs_uniform": -5.716093e-06,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
-        "confirmed_prospective_skill": false
-      },
-      "markov_120_alpha20": {
-        "draws": 2143,
-        "straight_hits": 0,
-        "mean_log_score_edge_vs_uniform": -0.003771835,
-        "mean_brier_edge_vs_uniform": -7.8377e-07,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "mean_log_score_edge_vs_uniform": -0.017967633,
+        "mean_brier_edge_vs_uniform": -3.688556e-06,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       },
       "adaptive": {
-        "draws": 2143,
+        "draws": 2144,
         "straight_hits": 0,
         "mean_log_score_edge_vs_uniform": 0.0,
         "mean_brier_edge_vs_uniform": 0.0,
-        "expected_uniform_hits_per_one_ticket": 0.2143,
+        "expected_uniform_hits_per_one_ticket": 0.2144,
         "confirmed_prospective_skill": false
       }
     }
@@ -1123,11 +886,11 @@
     "is_independent_holdout": false
   },
   "next_research_candidate": {
-    "target_round": 7144,
-    "data_cutoff_round": 7143,
+    "target_round": 7145,
+    "data_cutoff_round": 7144,
     "model": "uniform",
     "numbers": [
-      "3191"
+      "4221"
     ],
     "draw_date": null,
     "status": "research_only_not_issued_not_purchased"
