@@ -1,6 +1,6 @@
 {
   "version": "numbers4-operational-official-rule-monitor-v2",
-  "checked_at_jst": "2026-12-28T04:29:16+09:00",
+  "checked_at_jst": "2026-12-28T09:45:19+09:00",
   "status": "official_rule_anchors_consistent",
   "required_rule_sources": 3,
   "rule_sources_consistent": 3,
@@ -13,7 +13,7 @@
       "url": "https://www.takarakuji-official.jp/kuji/numbers/numbers4/howto.html",
       "category": "rule",
       "status": "rule_anchors_consistent",
-      "response_sha256": "9b1ce4272714601db328e093ab87721ba8970670aba755fd48ee79e1455e9803",
+      "response_sha256": "dc14208c6f722efaae99bf9e56b918d325239c32b93ab02fb77caacf202420d7",
       "size_bytes": 58435,
       "required_markers": [
         "product",
@@ -29,8 +29,8 @@
       "url": "https://www.takarakuji-official.jp/brand/suji/lineup-numbers4/",
       "category": "rule",
       "status": "rule_anchors_consistent",
-      "response_sha256": "f8bbf94259607431868f5feb04110c0ebd720c9401aa214549981ea2694fbbab",
-      "size_bytes": 40395,
+      "response_sha256": "18a0be83109aff94871823c33abc5949ff8a9fec3392098bbc496d4cc3f54e20",
+      "size_bytes": 40397,
       "required_markers": [
         "product",
         "straight",
@@ -63,8 +63,8 @@
       "url": "https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html",
       "category": "result_page",
       "status": "result_page_reachable_draws_not_verified",
-      "response_sha256": "2c00696069d601dea39067c88948a08b93d2027cec241e58f7b7ea30a2edd5bc",
-      "size_bytes": 20453,
+      "response_sha256": "f74a5d36f776927b5396ef55d3e2f64a4dbb5bc0ec96c0a1ad9ecb152e79739b",
+      "size_bytes": 20358,
       "required_markers": [
         "product",
         "draw_heading"
