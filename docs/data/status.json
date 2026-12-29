@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-29T22:24:29+09:00",
+  "generated_at_jst": "2026-12-30T05:47:21+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -10,9 +10,9 @@
   "auto_verified_rounds": 0,
   "latest_consistent_draw": null,
   "latest_unverified_draw": {
-    "round": 7145,
-    "draw_date": "2026-12-28",
-    "winning_number": "9874",
+    "round": 7146,
+    "draw_date": "2026-12-29",
+    "winning_number": "8766",
     "status": "publisher_only_not_officially_verified",
     "source": "rakuten_lottery_publication_only"
   },
@@ -21,8 +21,8 @@
   "recent_week": {
     "version": "numbers4-recent-week-v1",
     "days": 7,
-    "start_date": "2026-12-23",
-    "end_date": "2026-12-29",
+    "start_date": "2026-12-24",
+    "end_date": "2026-12-30",
     "issued_forecasts": [],
     "shadow_forecasts": [],
     "research_replay": [
@@ -57,18 +57,6 @@
         "number": "3274",
         "model": "uniform",
         "reference_result": "9807",
-        "straight_match": false,
-        "source_status": "secondary_history_not_officially_verified",
-        "issued_before_draw": false,
-        "actual_purchase": false
-      },
-      {
-        "round": 7142,
-        "draw_date": "2026-12-23",
-        "data_cutoff_round": 7141,
-        "number": "6896",
-        "model": "uniform",
-        "reference_result": "5577",
         "straight_match": false,
         "source_status": "secondary_history_not_officially_verified",
         "issued_before_draw": false,
@@ -11487,7 +11475,7 @@
     "officially_verified": false,
     "prediction_skill_confirmed": false,
     "last_changed_at_jst": "2026-12-29T22:24:29+09:00",
-    "changed_since_previous_snapshot": true
+    "changed_since_previous_snapshot": false
   },
   "online_operations": {
     "version": "numbers4-online-production-monitor-status-v1",
@@ -11496,11 +11484,11 @@
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
     "rule_checked_at_jst": "2026-12-29T22:22:13+09:00",
-    "rule_audit_age_hours": 0.038,
+    "rule_audit_age_hours": 7.419,
     "secondary_feed_status": "appended_secondary_history_not_officially_verified",
     "pending_secondary_round": 7146,
     "secondary_checked_at_jst": "2026-12-29T22:22:11+09:00",
-    "secondary_audit_age_hours": 0.039,
+    "secondary_audit_age_hours": 7.42,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -11516,12 +11504,12 @@
     "version": "numbers4-operational-health-v1",
     "official_ingestion": {
       "state": "access_denied",
-      "latest_observed_round": 7145,
+      "latest_observed_round": 7146,
       "latest_matched_round": null,
-      "checked_at_jst": "2026-12-29T16:34:34+09:00",
-      "age_hours": 5.832,
+      "checked_at_jst": "2026-12-30T05:47:01+09:00",
+      "age_hours": 0.006,
       "bank_rows": 0,
-      "rakuten_rows": 256,
+      "rakuten_rows": 257,
       "matched_rows": 0,
       "denied_publishers": [
         "mizuhobank"
@@ -11551,12 +11539,12 @@
     "actual_purchase": false,
     "promotion_authorized_by_monitor": false,
     "issuance": {
-      "draw_date": "2026-12-29",
+      "draw_date": "2026-12-30",
       "target_round": null,
       "publication_verified": false,
       "actual_purchase": false,
       "preflight": {
-        "window": "closed",
+        "window": "before",
         "required_round": null,
         "previous": "no_target",
         "latest_verified_round": null,
@@ -11833,14 +11821,14 @@
   "historical_accuracy_proof": {
     "status": "historical_exploratory_only",
     "scope": "single_publisher_not_officially_verified",
-    "evaluated_draws": 218,
+    "evaluated_draws": 219,
     "top5_model_hits": 0,
     "top5_reference_hits": 0,
-    "uniform_expected_top5_hit_draws": 0.109,
-    "mean_log_likelihood_edge_vs_uniform": -0.042855328,
+    "uniform_expected_top5_hit_draws": 0.1095,
+    "mean_log_likelihood_edge_vs_uniform": -0.042974677,
     "descriptive_moving_block_bootstrap_95pct": [
-      -0.079677132,
-      -0.007008648
+      -0.081953906,
+      -0.007699448
     ],
     "prediction_skill_confirmed": false
   },
