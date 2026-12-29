@@ -1,19 +1,19 @@
 {
   "version": "numbers4-historical-archive-v1",
   "status": "secondary_public_mirrors_agree_not_officially_verified",
-  "record_count": 7145,
+  "record_count": 7146,
   "first_round": 1,
-  "last_round": 7145,
+  "last_round": 7146,
   "first_draw_date": "1994-10-07",
-  "last_draw_date": "2026-12-28",
-  "latest_number": "9874",
-  "git_blob_sha1": "fdced6c155564575575b69ba425f8d9873633f54",
+  "last_draw_date": "2026-12-29",
+  "latest_number": "8766",
+  "git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
   "officially_verified": false,
   "forecast_grading_authorized": false,
   "source_independence_not_established": true,
   "cross_source_number_mismatches": 0,
   "evidence_scope": "two_public_GitHub_archives_exact_numbers_agree_bank_first_party_not_verified_same_upstream_possible",
-  "imported_as_of_jst_date": "2026-12-29",
+  "imported_as_of_jst_date": "2026-12-30",
   "public_source_revisions": [
     {
       "url": "https://github.com/hazimekom/numbers4-api/blob/ad92a1decad621e1b20db5b1b9cbec000fd2d5fd/data/numbers4_results_v2.csv",
@@ -22,9 +22,9 @@
       "provides": "round_date_result"
     },
     {
-      "url": "https://github.com/kodai721229/kujilab/blob/bdc1def7730c780881705f5ef18c0bd200d9667a/public/data/numbers4.json",
-      "commit_sha": "bdc1def7730c780881705f5ef18c0bd200d9667a",
-      "blob_sha": "86fad002c9a643a2c8061673758c4a20295436ca",
+      "url": "https://github.com/kodai721229/kujilab/blob/8bd92a9dc2b9f5927d1fb2fd9fe0e927582d1556/public/data/numbers4.json",
+      "commit_sha": "8bd92a9dc2b9f5927d1fb2fd9fe0e927582d1556",
+      "blob_sha": "30b751d8dbc4cd5d8e633e47fa4f95b23e700070",
       "provides": "round_result"
     }
   ]

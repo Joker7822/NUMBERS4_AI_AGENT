@@ -1,15 +1,15 @@
 {
   "version": "numbers4-secondary-box-payouts-v1",
   "status": "single_secondary_publisher_not_bank_verified",
-  "git_blob_sha1": "d67305bce9c5fe9a8600b6631e16e2b8003c6c6c",
-  "record_count": 7145,
+  "git_blob_sha1": "007fccf90b3889fb57ded3d946eae4b1eb69f11d",
+  "record_count": 7146,
   "first_round": 1,
-  "last_round": 7145,
+  "last_round": 7146,
   "first_draw_date": "1994-10-07",
-  "last_draw_date": "2026-12-28",
+  "last_draw_date": "2026-12-29",
   "first_number": "1149",
-  "latest_number": "9874",
-  "eligible_box_draws": 7137,
+  "latest_number": "8766",
+  "eligible_box_draws": 7138,
   "ineligible_box_draws": 8,
   "ticket_price_yen": 200,
   "bank_primary_payouts_verified": false,
@@ -21,7 +21,7 @@
     "commit_sha": "ad92a1decad621e1b20db5b1b9cbec000fd2d5fd",
     "blob_sha": "c5ad026c9b019ab46d9b289a1b49a0b257450444"
   },
-  "other_source_number_crosscheck": "https://github.com/kodai721229/kujilab/blob/bdc1def7730c780881705f5ef18c0bd200d9667a/public/data/numbers4.json",
+  "other_source_number_crosscheck": "https://github.com/kodai721229/kujilab/blob/8bd92a9dc2b9f5927d1fb2fd9fe0e927582d1556/public/data/numbers4.json",
   "official_rule_url": "https://www.mizuhobank.co.jp/takarakuji/products/numbers/index.html",
   "interpretation": "Historical secondhand BOX payouts; blank means all four digits same and BOX application ineligible. No purchases."
 }
