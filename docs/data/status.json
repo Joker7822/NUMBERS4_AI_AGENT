@@ -1,6 +1,6 @@
 {
   "version": "numbers4-dashboard-v1",
-  "generated_at_jst": "2026-12-30T21:39:54+09:00",
+  "generated_at_jst": "2026-12-31T05:06:51+09:00",
   "product": "Numbers4",
   "official_auto_fetch_enabled": true,
   "data_scope": "bank_primary_plus_rakuten_publication_only_or_manual_entry",
@@ -21,60 +21,11 @@
   "recent_week": {
     "version": "numbers4-recent-week-v1",
     "days": 7,
-    "start_date": "2026-12-24",
-    "end_date": "2026-12-30",
+    "start_date": "2026-12-25",
+    "end_date": "2026-12-31",
     "issued_forecasts": [],
     "shadow_forecasts": [],
-    "research_replay": [
-      {
-        "round": 7146,
-        "draw_date": "2026-12-29",
-        "data_cutoff_round": 7145,
-        "number": "2560",
-        "model": "uniform",
-        "reference_result": "8766",
-        "straight_match": false,
-        "source_status": "secondary_history_not_officially_verified",
-        "issued_before_draw": false,
-        "actual_purchase": false
-      },
-      {
-        "round": 7145,
-        "draw_date": "2026-12-28",
-        "data_cutoff_round": 7144,
-        "number": "4221",
-        "model": "uniform",
-        "reference_result": "9874",
-        "straight_match": false,
-        "source_status": "secondary_history_not_officially_verified",
-        "issued_before_draw": false,
-        "actual_purchase": false
-      },
-      {
-        "round": 7144,
-        "draw_date": "2026-12-25",
-        "data_cutoff_round": 7143,
-        "number": "3191",
-        "model": "uniform",
-        "reference_result": "1510",
-        "straight_match": false,
-        "source_status": "secondary_history_not_officially_verified",
-        "issued_before_draw": false,
-        "actual_purchase": false
-      },
-      {
-        "round": 7143,
-        "draw_date": "2026-12-24",
-        "data_cutoff_round": 7142,
-        "number": "3274",
-        "model": "uniform",
-        "reference_result": "9807",
-        "straight_match": false,
-        "source_status": "secondary_history_not_officially_verified",
-        "issued_before_draw": false,
-        "actual_purchase": false
-      }
-    ],
+    "research_replay": [],
     "officially_graded_issued": 0,
     "officially_matched_shadow": 0,
     "research_reference_matches": 0
@@ -89,30 +40,30 @@
   },
   "historical_archive": {
     "status": "secondary_public_mirrors_agree_not_officially_verified",
-    "record_count": 7146,
+    "record_count": 7147,
     "first_round": 1,
     "first_draw_date": "1994-10-07",
-    "last_round": 7146,
-    "last_draw_date": "2026-12-29",
-    "latest_number": "8766",
+    "last_round": 7147,
+    "last_draw_date": "2026-12-30",
+    "latest_number": "0983",
     "officially_verified": false,
     "forecast_grading_authorized": false,
     "source_independence_not_established": true,
-    "git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f"
+    "git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65"
   },
   "online_prequential_replay": {
     "status": "historical_walk_forward_reconstruction_only",
-    "evaluated_draws": 7145,
+    "evaluated_draws": 7146,
     "first_evaluated_round": 2,
-    "last_evaluated_round": 7146,
+    "last_evaluated_round": 7147,
     "tickets_per_draw": 1,
     "selected_straight_hits": 1,
     "uniform_reference_straight_hits": 1,
-    "uniform_theoretical_expected_hits": 0.7145,
-    "selected_mean_log_score_edge_vs_uniform": -1.5185e-05,
-    "selected_mean_brier_improvement_vs_uniform": 3.249e-09,
+    "uniform_theoretical_expected_hits": 0.7146,
+    "selected_mean_log_score_edge_vs_uniform": -1.5183e-05,
+    "selected_mean_brier_improvement_vs_uniform": 3.248e-09,
     "research_model_selection_rounds": {
-      "uniform": 7104,
+      "uniform": 7105,
       "positional_250_alpha5": 1,
       "positional_1000_alpha20": 40
     },
@@ -120,7 +71,7 @@
       "scope": "descriptive_historical_reconstruction_not_preregistered",
       "null_hypothesis": "independent_uniform_10000_possible_outcomes",
       "single_straight_prob_per_draw": 0.0001,
-      "selected_hit_tail_probability_given_uniform_null": 0.510580717,
+      "selected_hit_tail_probability_given_uniform_null": 0.510629659,
       "nonuniform_model_selected_rounds": 41,
       "selected_only_hits_vs_uniform_reference": 0,
       "uniform_reference_only_hits_vs_selected": 0,
@@ -128,18 +79,18 @@
       "interpretation": "A chance benchmark for historical hits, not evidence of forecast skill."
     },
     "next_research_candidate": {
-      "target_round": 7147,
-      "data_cutoff_round": 7146,
+      "target_round": 7148,
+      "data_cutoff_round": 7147,
       "model": "uniform",
       "numbers": [
-        "5223"
+        "2418"
       ],
       "draw_date": null,
       "status": "research_only_not_issued_not_purchased",
       "accuracy_claim": false
     },
-    "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
-    "generated_at_jst": "2026-12-30T21:39:50+09:00",
+    "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65",
+    "generated_at_jst": "2026-12-31T05:06:50+09:00",
     "prediction_skill_confirmed": false,
     "officially_verified": false,
     "forecast_grading_authorized": false,
@@ -150,17 +101,17 @@
       "ticket_type": "straight",
       "tickets_per_draw": 1,
       "ticket_unit_cost_yen": 200,
-      "evaluated_rounds": 7145,
+      "evaluated_rounds": 7146,
       "first_evaluated_round": 2,
-      "last_evaluated_round": 7146,
+      "last_evaluated_round": 7147,
       "historical_winning_draws": 1,
-      "simulated_ticket_cost_yen": 1429000,
+      "simulated_ticket_cost_yen": 1429200,
       "simulated_payout_yen": 1365900,
-      "simulated_net_yen": -63100,
-      "simulated_roi_percent": -4.4157,
+      "simulated_net_yen": -63300,
+      "simulated_roi_percent": -4.4291,
       "baseline_winning_draws": 1,
       "baseline_simulated_payout_yen": 1365900,
-      "baseline_simulated_net_yen": -63100,
+      "baseline_simulated_net_yen": -63300,
       "winning_rounds": [
         {
           "round": 82,
@@ -174,7 +125,7 @@
           "status": "retrospective_simulated_hit_not_actual_purchase"
         }
       ],
-      "payout_git_blob_sha1": "9f32d41814a338a1a6dc440540cf8bddf8b93cba",
+      "payout_git_blob_sha1": "d1cd3c1b51e3f051725624620549f7e53d519133",
       "payout_source_status": "single_secondary_publisher_not_bank_verified",
       "bank_primary_payouts_verified": false,
       "actual_purchase_records_present": false,
@@ -190,23 +141,23 @@
       "ticket_type": "box",
       "requested_tickets_per_round": 1,
       "ticket_unit_cost_yen": 200,
-      "evaluated_rounds": 7145,
+      "evaluated_rounds": 7146,
       "first_evaluated_round": 2,
-      "last_evaluated_round": 7146,
-      "simulated_purchased_tickets": 7135,
+      "last_evaluated_round": 7147,
+      "simulated_purchased_tickets": 7136,
       "excluded_ineligible_tickets": 10,
       "historical_winning_draws": 14,
       "historical_winning_tickets": 14,
-      "simulated_ticket_cost_yen": 1427000,
+      "simulated_ticket_cost_yen": 1427200,
       "simulated_payout_yen": 945100,
-      "simulated_net_yen": -481900,
-      "simulated_roi_percent": -33.7701,
-      "baseline_purchased_tickets": 7135,
+      "simulated_net_yen": -482100,
+      "simulated_roi_percent": -33.7794,
+      "baseline_purchased_tickets": 7136,
       "baseline_excluded_ineligible_tickets": 10,
       "baseline_winning_tickets": 15,
-      "baseline_ticket_cost_yen": 1427000,
+      "baseline_ticket_cost_yen": 1427200,
       "baseline_simulated_payout_yen": 1023700,
-      "baseline_simulated_net_yen": -403300,
+      "baseline_simulated_net_yen": -403500,
       "winning_rounds": [
         {
           "round": 82,
@@ -433,7 +384,7 @@
           "status": "retrospective_simulated_box_win_not_actual_purchase"
         }
       ],
-      "payout_git_blob_sha1": "007fccf90b3889fb57ded3d946eae4b1eb69f11d",
+      "payout_git_blob_sha1": "3a46039c44b1e66df7cca3c7c4b384b4e44871ee",
       "payout_source_status": "single_secondary_publisher_not_bank_verified",
       "bank_primary_payouts_verified": false,
       "actual_purchase_records_present": false,
@@ -447,9 +398,9 @@
   },
   "box_strategy": {
     "scope": "secondary_history_research_only",
-    "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
-    "last_round": 7146,
-    "last_draw_date": "2026-12-29",
+    "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65",
+    "last_round": 7147,
+    "last_draw_date": "2026-12-30",
     "excluded_rounds": 10,
     "officially_verified": false,
     "prediction_skill_confirmed": false,
@@ -457,87 +408,87 @@
     "actual_purchase": false,
     "purchase_decision": "SKIP",
     "version": "numbers4-distinct-box-v1",
-    "payout_git_blob_sha1": "007fccf90b3889fb57ded3d946eae4b1eb69f11d",
+    "payout_git_blob_sha1": "3a46039c44b1e66df7cca3c7c4b384b4e44871ee",
     "all": {
-      "tickets": 7135,
-      "cost_yen": 1427000,
+      "tickets": 7136,
+      "cost_yen": 1427200,
       "legacy": {
-        "covered_orders": 124954,
-        "expected_hits": 12.4954,
-        "mean_theoretical_hit_rate": 0.001751282410651717,
+        "covered_orders": 124966,
+        "expected_hits": 12.4966,
+        "mean_theoretical_hit_rate": 0.0017512051569506725,
         "hits": 14,
-        "hit_rate": 0.001962158374211633,
+        "hit_rate": 0.001961883408071749,
         "payout_yen": 945100,
-        "net_yen": -481900,
-        "recovery_percent": 66.22985283812193
+        "net_yen": -482100,
+        "recovery_percent": 66.22057174887892
       },
       "uniform_distinct": {
-        "covered_orders": 171240,
-        "expected_hits": 17.124,
+        "covered_orders": 171264,
+        "expected_hits": 17.1264,
         "mean_theoretical_hit_rate": 0.0024,
         "hits": 20,
-        "hit_rate": 0.002803083391730904,
+        "hit_rate": 0.002802690582959641,
         "payout_yen": 758200,
-        "net_yen": -668800,
-        "recovery_percent": 53.13244569025929
+        "net_yen": -669000,
+        "recovery_percent": 53.125
       },
       "positional_distinct": {
-        "covered_orders": 171240,
-        "expected_hits": 17.124,
+        "covered_orders": 171264,
+        "expected_hits": 17.1264,
         "mean_theoretical_hit_rate": 0.0024,
         "hits": 21,
-        "hit_rate": 0.002943237561317449,
+        "hit_rate": 0.002942825112107623,
         "payout_yen": 661300,
-        "net_yen": -765700,
-        "recovery_percent": 46.34197617379117
+        "net_yen": -765900,
+        "recovery_percent": 46.33548206278027
       },
-      "distinct_outcomes": 3630,
-      "descriptive_random_tail": 0.21429621855295608
+      "distinct_outcomes": 3631,
+      "descriptive_random_tail": 0.21464221296582564
     },
     "after_5000": {
-      "tickets": 2141,
-      "cost_yen": 428200,
+      "tickets": 2142,
+      "cost_yen": 428400,
       "legacy": {
-        "covered_orders": 37268,
-        "expected_hits": 3.7268,
-        "mean_theoretical_hit_rate": 0.0017406819243344232,
+        "covered_orders": 37280,
+        "expected_hits": 3.728,
+        "mean_theoretical_hit_rate": 0.0017404295051353874,
         "hits": 2,
-        "hit_rate": 0.0009341429238673517,
+        "hit_rate": 0.0009337068160597573,
         "payout_yen": 63600,
-        "net_yen": -364600,
-        "recovery_percent": 14.852872489490892
+        "net_yen": -364800,
+        "recovery_percent": 14.84593837535014
       },
       "uniform_distinct": {
-        "covered_orders": 51384,
-        "expected_hits": 5.1384,
+        "covered_orders": 51408,
+        "expected_hits": 5.1408,
         "mean_theoretical_hit_rate": 0.0024,
         "hits": 6,
-        "hit_rate": 0.0028024287716020553,
+        "hit_rate": 0.0028011204481792717,
         "payout_yen": 192900,
-        "net_yen": -235300,
-        "recovery_percent": 45.04904250350304
+        "net_yen": -235500,
+        "recovery_percent": 45.02801120448179
       },
       "positional_distinct": {
-        "covered_orders": 51384,
-        "expected_hits": 5.1384,
+        "covered_orders": 51408,
+        "expected_hits": 5.1408,
         "mean_theoretical_hit_rate": 0.0024,
         "hits": 6,
-        "hit_rate": 0.0028024287716020553,
+        "hit_rate": 0.0028011204481792717,
         "payout_yen": 192700,
-        "net_yen": -235500,
-        "recovery_percent": 45.00233535730967
+        "net_yen": -235700,
+        "recovery_percent": 44.981325863678805
       },
-      "distinct_outcomes": 1086,
-      "descriptive_random_tail": 0.4141618667546952
+      "distinct_outcomes": 1087,
+      "descriptive_random_tail": 0.4149969412652187
     },
     "next": {
       "version": "numbers4-distinct-box-v1",
-      "target_round": 7147,
+      "target_round": 7148,
       "numbers": [
         "0459"
       ],
       "reference_numbers": [
-        "0583"
+        "2418"
       ],
       "training_rounds": 250,
       "model": "positional_250_alpha5",
@@ -550,9 +501,9 @@
     },
     "set_strategy": {
       "scope": "secondary_history_research_only",
-      "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
-      "last_round": 7146,
-      "last_draw_date": "2026-12-29",
+      "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65",
+      "last_round": 7147,
+      "last_draw_date": "2026-12-30",
       "excluded_rounds": 10,
       "officially_verified": false,
       "prediction_skill_confirmed": false,
@@ -562,12 +513,12 @@
       "version": "numbers4-distinct-set-v1",
       "next": {
         "version": "numbers4-distinct-set-v1",
-        "target_round": 7147,
+        "target_round": 7148,
         "numbers": [
           "9504"
         ],
         "reference_numbers": [
-          "0583"
+          "2418"
         ],
         "training_rounds": 250,
         "model": "positional_250_alpha5",
@@ -581,7 +532,7 @@
         "theoretical_box_only_rate": 0.0023
       },
       "all": {
-        "tickets": 7135,
+        "tickets": 7136,
         "uniform_distinct": {
           "straight_hits": 1,
           "box_only_hits": 19,
@@ -594,7 +545,7 @@
         }
       },
       "after_5000": {
-        "tickets": 2141,
+        "tickets": 2142,
         "uniform_distinct": {
           "straight_hits": 1,
           "box_only_hits": 5,
@@ -612,39 +563,39 @@
   "expanding_straight": {
     "version": "numbers4-expanding-straight-v1",
     "scope": "secondary_history_research_only",
-    "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
-    "last_round": 7146,
+    "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65",
+    "last_round": 7147,
     "split_round": 5000,
     "all": {
-      "evaluated_draws": 7145,
+      "evaluated_draws": 7146,
       "straight_hits": 1,
-      "straight_hit_rate": 0.000139958,
-      "uniform_theoretical_expected_hits": 0.7145,
-      "mean_log_score_edge_vs_uniform": 0.000252235,
-      "mean_brier_improvement_vs_uniform": 4.9522e-08,
+      "straight_hit_rate": 0.000139938,
+      "uniform_theoretical_expected_hits": 0.7146,
+      "mean_log_score_edge_vs_uniform": 0.00025412,
+      "mean_brier_improvement_vs_uniform": 4.9883e-08,
       "selected_only_hits_vs_fixed_uniform_reference": 1,
       "uniform_reference_only_hits_vs_selected": 1,
       "paired_exact_discordance_p_exploratory": 1.0,
-      "uniform_null_hit_tail_p_exploratory": 0.510580717,
+      "uniform_null_hit_tail_p_exploratory": 0.510629659,
       "selected_model_counts": {
-        "positional_expanding_alpha1000": 7145
+        "positional_expanding_alpha1000": 7146
       },
       "performance_advantage_confirmed": false,
       "uniform_reference_hits": 1
     },
     "late": {
-      "evaluated_draws": 2146,
+      "evaluated_draws": 2147,
       "straight_hits": 0,
       "straight_hit_rate": 0.0,
-      "uniform_theoretical_expected_hits": 0.2146,
-      "mean_log_score_edge_vs_uniform": 7.7068e-05,
-      "mean_brier_improvement_vs_uniform": 1.5471e-08,
+      "uniform_theoretical_expected_hits": 0.2147,
+      "mean_log_score_edge_vs_uniform": 8.3422e-05,
+      "mean_brier_improvement_vs_uniform": 1.6688e-08,
       "selected_only_hits_vs_fixed_uniform_reference": 0,
       "uniform_reference_only_hits_vs_selected": 0,
       "paired_exact_discordance_p_exploratory": 1.0,
       "uniform_null_hit_tail_p_exploratory": 1.0,
       "selected_model_counts": {
-        "positional_expanding_alpha1000": 2146
+        "positional_expanding_alpha1000": 2147
       },
       "performance_advantage_confirmed": false,
       "uniform_reference_hits": 0
@@ -654,60 +605,60 @@
       "model": "positional_expanding_alpha1000",
       "alpha": 1000,
       "mode": "straight",
-      "target_round": 7147,
-      "data_cutoff_round": 7146,
-      "training_rounds": 7146,
+      "target_round": 7148,
+      "data_cutoff_round": 7147,
+      "training_rounds": 7147,
       "numbers": [
         "6999"
       ],
       "q": [
         [
-          0.10008165169718884,
-          0.09827364983086434,
-          0.10159804035926746,
-          0.10002332905633968,
-          0.09938178000699871,
-          0.09850694039426106,
-          0.10165636300011664,
-          0.09979003849294296,
-          0.10060655546483145,
-          0.10008165169718884
+          0.10013413425088936,
+          0.09826791858634164,
+          0.10159211523881728,
+          0.10001749577185513,
+          0.09937598413716685,
+          0.0985011955444101,
+          0.1016504344783344,
+          0.09978421881378667,
+          0.1006006881670263,
+          0.10007581501137225
         ],
         [
-          0.09914848944360201,
-          0.10089816866907733,
-          0.0944826781756678,
-          0.10235623469030677,
-          0.09844861775341188,
-          0.10247287997200513,
-          0.09821532719001516,
-          0.10089816866907733,
-          0.10025661961973638,
-          0.1028228158171002
+          0.09914270717909839,
+          0.10089228436461188,
+          0.09447716801772905,
+          0.1023502653525398,
+          0.09844287630489298,
+          0.10246690383157403,
+          0.09820959934682452,
+          0.10089228436461188,
+          0.1002507727299236,
+          0.10287513850819385
         ],
         [
-          0.10328939694389362,
-          0.09926513472530037,
-          0.09664061588708736,
-          0.09897352152105447,
-          0.09990668377464132,
-          0.09949842528869707,
-          0.09798203662661846,
-          0.09984836113379214,
-          0.10060655546483145,
-          0.10398926863408375
+          0.10328337318481368,
+          0.09925934565813262,
+          0.09663497987986237,
+          0.09896774946054704,
+          0.0999008572928209,
+          0.09949262261620108,
+          0.09797632238875605,
+          0.09984253805330379,
+          0.10065900740654342,
+          0.10398320405901908
         ],
         [
-          0.10013997433803802,
-          0.10212294412691007,
-          0.09984836113379214,
-          0.09792371398576928,
-          0.09984836113379214,
-          0.10008165169718884,
-          0.09885687623935611,
-          0.09856526303511023,
-          0.09979003849294296,
-          0.1028228158171002
+          0.10013413425088936,
+          0.10211698839447134,
+          0.09984253805330379,
+          0.09797632238875605,
+          0.09984253805330379,
+          0.10007581501137225,
+          0.09885111098151281,
+          0.09855951478392722,
+          0.09978421881378667,
+          0.10281681926867674
         ]
       ],
       "actual_purchase": false,
@@ -759,15 +710,15 @@
     "protocol_sha256": "5481530203341df7cf7739d672da888389db4a583cf4a5b7a78974beb05ad747",
     "scope": "secondary_replay_only_not_issued",
     "first_evaluated_date": "1994-10-14",
-    "last_draw_date": "2026-12-29",
-    "last_round": 7146,
+    "last_draw_date": "2026-12-30",
+    "last_round": 7147,
     "split_round": 5000,
     "tickets_per_model": 1,
     "all": {
       "first_round": 2,
-      "last_round": 7146,
-      "evaluated_draws": 7145,
-      "uniform_expected_hits": 0.7145,
+      "last_round": 7147,
+      "evaluated_draws": 7146,
+      "uniform_expected_hits": 0.7146,
       "models": {
         "uniform": {
           "straight_hits": 1,
@@ -776,48 +727,48 @@
         },
         "expanding": {
           "straight_hits": 1,
-          "mean_log_edge": 0.000252234978,
-          "mean_brier_edge": 4.9522432e-08,
-          "hit_tail_exploratory": 0.5105807169659253,
+          "mean_log_edge": 0.000254119505,
+          "mean_brier_edge": 4.9883354e-08,
+          "hit_tail_exploratory": 0.5106296588986384,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "adjacent": {
           "straight_hits": 0,
-          "mean_log_edge": 0.000581735376,
-          "mean_brier_edge": 9.3055539e-08,
+          "mean_log_edge": 0.000598064107,
+          "mean_brier_edge": 9.636795e-08,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "gap": {
           "straight_hits": 0,
-          "mean_log_edge": -0.001522134796,
-          "mean_brier_edge": -3.09048716e-07,
+          "mean_log_edge": -0.001521132375,
+          "mean_brier_edge": -3.0889518e-07,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "lag": {
           "straight_hits": 0,
-          "mean_log_edge": -2.489867e-06,
-          "mean_brier_edge": -3.98224e-10,
+          "mean_log_edge": -3.270175e-06,
+          "mean_brier_edge": -5.55488e-10,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "adaptive": {
           "straight_hits": 1,
-          "mean_log_edge": 0.000873844285,
-          "mean_brier_edge": 1.72699531e-07,
-          "hit_tail_exploratory": 0.5105807169659253,
+          "mean_log_edge": 0.000878196104,
+          "mean_brier_edge": 1.73571613e-07,
+          "hit_tail_exploratory": 0.5106296588986384,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "guarded": {
           "straight_hits": 1,
-          "mean_log_edge": -1.5408398e-05,
-          "mean_brier_edge": -3.560568e-09,
-          "hit_tail_exploratory": 0.5105807169659253,
+          "mean_log_edge": -1.5406242e-05,
+          "mean_brier_edge": -3.560069e-09,
+          "hit_tail_exploratory": 0.5106296588986384,
           "bonferroni_hit_tail_exploratory": 1.0
         }
       },
-      "guarded_uniform_only_draws": 3133,
+      "guarded_uniform_only_draws": 3134,
       "demotions": {
         "expanding": 88,
         "adjacent": 135,
@@ -907,9 +858,9 @@
     },
     "late": {
       "first_round": 5001,
-      "last_round": 7146,
-      "evaluated_draws": 2146,
-      "uniform_expected_hits": 0.2146,
+      "last_round": 7147,
+      "evaluated_draws": 2147,
+      "uniform_expected_hits": 0.2147,
       "models": {
         "uniform": {
           "straight_hits": 0,
@@ -918,48 +869,48 @@
         },
         "expanding": {
           "straight_hits": 0,
-          "mean_log_edge": 7.7067804e-05,
-          "mean_brier_edge": 1.5470923e-08,
+          "mean_log_edge": 8.3421785e-05,
+          "mean_brier_edge": 1.6688062e-08,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "adjacent": {
           "straight_hits": 0,
-          "mean_log_edge": -0.002057381469,
-          "mean_brier_edge": -4.20192882e-07,
+          "mean_log_edge": -0.002001804281,
+          "mean_brier_edge": -4.08928917e-07,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "gap": {
           "straight_hits": 0,
-          "mean_log_edge": -0.000416255949,
-          "mean_brier_edge": -7.8889787e-08,
+          "mean_log_edge": -0.000413434605,
+          "mean_brier_edge": -7.8485963e-08,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "lag": {
           "straight_hits": 0,
-          "mean_log_edge": 0.00024883569,
-          "mean_brier_edge": 5.0074739e-08,
+          "mean_log_edge": 0.00024612148,
+          "mean_brier_edge": 4.9527796e-08,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "adaptive": {
           "straight_hits": 1,
-          "mean_log_edge": 0.000799455597,
-          "mean_brier_edge": 1.60927702e-07,
-          "hit_tail_exploratory": 0.19314453689737499,
+          "mean_log_edge": 0.00081397469,
+          "mean_brier_edge": 1.63835794e-07,
+          "hit_tail_exploratory": 0.1932252224439148,
           "bonferroni_hit_tail_exploratory": 1.0
         },
         "guarded": {
           "straight_hits": 0,
-          "mean_log_edge": -4.094649e-06,
-          "mean_brier_edge": 3.25844e-10,
+          "mean_log_edge": -4.092742e-06,
+          "mean_brier_edge": 3.25693e-10,
           "hit_tail_exploratory": 1.0,
           "bonferroni_hit_tail_exploratory": 1.0
         }
       },
-      "guarded_uniform_only_draws": 1024,
+      "guarded_uniform_only_draws": 1025,
       "demotions": {
         "expanding": 16,
         "adjacent": 36,
@@ -979,26 +930,26 @@
     "next": {
       "version": "numbers4-adaptive-straight-v1",
       "protocol_sha256": "5481530203341df7cf7739d672da888389db4a583cf4a5b7a78974beb05ad747",
-      "target_round": 7147,
-      "data_cutoff_round": 7146,
-      "training_rounds": 7146,
-      "distribution_sha256": "d87e25536db64109791a4861b04dd4dc0a1ebee8875a4b07cd9180ed24e3eb6b",
+      "target_round": 7148,
+      "data_cutoff_round": 7147,
+      "training_rounds": 7147,
+      "distribution_sha256": "12dd24d187ea687dfc2a14aa957aa0df60b5375831ddea2ca6cfbbf1466c01cd",
       "numbers": {
-        "uniform": "5223",
+        "uniform": "2418",
         "expanding": "6999",
         "adjacent": "3709",
-        "gap": "8066",
-        "lag": "8896",
-        "adaptive": "8599",
-        "guarded": "5223"
+        "gap": "0083",
+        "lag": "0747",
+        "adaptive": "0599",
+        "guarded": "2418"
       },
       "weights": {
         "adaptive": {
-          "uniform": 0.15936755671,
-          "expanding": 0.279189009762,
-          "adjacent": 0.223614417379,
-          "gap": 0.169577755302,
-          "lag": 0.168251260847
+          "uniform": 0.157359775526,
+          "expanding": 0.275400783649,
+          "adjacent": 0.240372557787,
+          "gap": 0.16197265817,
+          "lag": 0.164894224867
         },
         "guarded": {
           "uniform": 1.0,
@@ -1054,7 +1005,7 @@
     "stability": {
       "block_size": 500,
       "full_blocks": 14,
-      "remaining_draws": 145,
+      "remaining_draws": 146,
       "both_scores_positive": {
         "expanding": 7,
         "adjacent": 7,
@@ -1198,7 +1149,7 @@
     "production_promotion_authorized": false,
     "actual_purchase": false,
     "purchase_decision": "SKIP",
-    "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f"
+    "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65"
   },
   "straight_ranks": {
     "version": "numbers4-straight-rank-v1",
@@ -1237,10 +1188,10 @@
     "prediction_skill_confirmed": false,
     "actual_purchase": false,
     "tickets_per_model": 1,
-    "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
-    "last_draw_date": "2026-12-29",
+    "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65",
+    "last_draw_date": "2026-12-30",
     "scope": "secondary_replay_only_not_issued",
-    "last_round": 7146,
+    "last_round": 7147,
     "independent_holdout": false,
     "officially_verified": false,
     "uniform_expected_rank": 5000.5,
@@ -1262,13 +1213,13 @@
       }
     ],
     "all": {
-      "evaluated_draws": 7145,
+      "evaluated_draws": 7146,
       "first_round": 2,
-      "last_round": 7146,
+      "last_round": 7147,
       "choices": {
         "uniform": 1105,
         "expanding": 735,
-        "adjacent": 2007,
+        "adjacent": 2008,
         "gap": 865,
         "lag": 772,
         "adaptive": 1075,
@@ -1285,7 +1236,7 @@
       },
       "models": {
         "uniform": {
-          "mean_rank": 5015.802519,
+          "mean_rank": 5015.854464,
           "hits": {
             "1": 1,
             "5": 2,
@@ -1295,7 +1246,7 @@
           }
         },
         "expanding": {
-          "mean_rank": 4945.189643,
+          "mean_rank": 4944.988525,
           "hits": {
             "1": 1,
             "5": 4,
@@ -1312,7 +1263,7 @@
           }
         },
         "adjacent": {
-          "mean_rank": 4851.356333,
+          "mean_rank": 4850.851945,
           "hits": {
             "1": 0,
             "5": 4,
@@ -1329,7 +1280,7 @@
           }
         },
         "gap": {
-          "mean_rank": 4969.16585,
+          "mean_rank": 4969.075987,
           "hits": {
             "1": 0,
             "5": 2,
@@ -1346,7 +1297,7 @@
           }
         },
         "lag": {
-          "mean_rank": 4979.154094,
+          "mean_rank": 4979.399104,
           "hits": {
             "1": 0,
             "5": 5,
@@ -1363,7 +1314,7 @@
           }
         },
         "adaptive": {
-          "mean_rank": 4867.430651,
+          "mean_rank": 4866.946823,
           "hits": {
             "1": 1,
             "5": 5,
@@ -1380,7 +1331,7 @@
           }
         },
         "guarded": {
-          "mean_rank": 4973.880196,
+          "mean_rank": 4973.938007,
           "hits": {
             "1": 1,
             "5": 6,
@@ -1397,7 +1348,7 @@
           }
         },
         "selector": {
-          "mean_rank": 4968.959692,
+          "mean_rank": 4968.438847,
           "hits": {
             "1": 2,
             "5": 5,
@@ -1570,13 +1521,13 @@
       }
     },
     "late": {
-      "evaluated_draws": 2146,
+      "evaluated_draws": 2147,
       "first_round": 5001,
-      "last_round": 7146,
+      "last_round": 7147,
       "choices": {
         "uniform": 455,
         "expanding": 202,
-        "adjacent": 424,
+        "adjacent": 425,
         "gap": 315,
         "lag": 430,
         "adaptive": 304,
@@ -1593,7 +1544,7 @@
       },
       "models": {
         "uniform": {
-          "mean_rank": 5098.405871,
+          "mean_rank": 5098.540289,
           "hits": {
             "1": 0,
             "5": 1,
@@ -1603,7 +1554,7 @@
           }
         },
         "expanding": {
-          "mean_rank": 4953.584809,
+          "mean_rank": 4952.911504,
           "hits": {
             "1": 0,
             "5": 2,
@@ -1620,7 +1571,7 @@
           }
         },
         "adjacent": {
-          "mean_rank": 4923.678472,
+          "mean_rank": 4921.965999,
           "hits": {
             "1": 0,
             "5": 3,
@@ -1637,7 +1588,7 @@
           }
         },
         "gap": {
-          "mean_rank": 4946.419851,
+          "mean_rank": 4946.131346,
           "hits": {
             "1": 0,
             "5": 1,
@@ -1654,7 +1605,7 @@
           }
         },
         "lag": {
-          "mean_rank": 4932.694781,
+          "mean_rank": 4933.531905,
           "hits": {
             "1": 0,
             "5": 4,
@@ -1665,13 +1616,13 @@
           "bonferroni_p": {
             "1": 1.0,
             "5": 1.0,
-            "10": 0.6858309171558069,
+            "10": 0.6874933407973514,
             "50": 1.0,
             "100": 1.0
           }
         },
         "adaptive": {
-          "mean_rank": 4891.05918,
+          "mean_rank": 4889.43782,
           "hits": {
             "1": 1,
             "5": 4,
@@ -1688,7 +1639,7 @@
           }
         },
         "guarded": {
-          "mean_rank": 5016.241379,
+          "mean_rank": 5016.414066,
           "hits": {
             "1": 0,
             "5": 5,
@@ -1698,14 +1649,14 @@
           },
           "bonferroni_p": {
             "1": 1.0,
-            "5": 0.5137095150217542,
-            "10": 0.6858309171558069,
+            "5": 0.5147000876756668,
+            "10": 0.6874933407973514,
             "50": 1.0,
             "100": 1.0
           }
         },
         "selector": {
-          "mean_rank": 4934.127679,
+          "mean_rank": 4932.41034,
           "hits": {
             "1": 0,
             "5": 3,
@@ -1716,7 +1667,7 @@
           "bonferroni_p": {
             "1": 1.0,
             "5": 1.0,
-            "10": 0.6858309171558069,
+            "10": 0.6874933407973514,
             "50": 1.0,
             "100": 1.0
           }
@@ -3195,13 +3146,13 @@
         }
       },
       {
-        "evaluated_draws": 145,
+        "evaluated_draws": 146,
         "first_round": 7002,
-        "last_round": 7146,
+        "last_round": 7147,
         "choices": {
           "uniform": 2,
           "expanding": 47,
-          "adjacent": 68,
+          "adjacent": 69,
           "gap": 0,
           "lag": 0,
           "adaptive": 28,
@@ -3218,7 +3169,7 @@
         },
         "models": {
           "uniform": {
-            "mean_rank": 4946.958621,
+            "mean_rank": 4949.972603,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3228,7 +3179,7 @@
             }
           },
           "expanding": {
-            "mean_rank": 4461.958621,
+            "mean_rank": 4455.424658,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3238,7 +3189,7 @@
             }
           },
           "adjacent": {
-            "mean_rank": 4730.855172,
+            "mean_rank": 4706.993151,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3248,7 +3199,7 @@
             }
           },
           "gap": {
-            "mean_rank": 5051.531034,
+            "mean_rank": 5046.568493,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3258,7 +3209,7 @@
             }
           },
           "lag": {
-            "mean_rank": 4802.344828,
+            "mean_rank": 4815.547945,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3268,7 +3219,7 @@
             }
           },
           "adaptive": {
-            "mean_rank": 4788.303448,
+            "mean_rank": 4765.164384,
             "hits": {
               "1": 0,
               "5": 1,
@@ -3278,7 +3229,7 @@
             }
           },
           "guarded": {
-            "mean_rank": 4729.917241,
+            "mean_rank": 4734.417808,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3288,7 +3239,7 @@
             }
           },
           "selector": {
-            "mean_rank": 4413.827586,
+            "mean_rank": 4392.136986,
             "hits": {
               "1": 0,
               "5": 0,
@@ -3307,8 +3258,8 @@
       "prediction_skill_confirmed": false,
       "actual_purchase": false,
       "tickets_per_model": 1,
-      "target_round": 7147,
-      "data_cutoff_round": 7146,
+      "target_round": 7148,
+      "data_cutoff_round": 7147,
       "selected_model": "adjacent",
       "number": "3709",
       "reason": "two_windows",
@@ -3318,23 +3269,23 @@
       ],
       "recent_then_older_rank_sums": [
         {
-          "expanding": 1152035,
-          "adjacent": 1203218,
-          "gap": 1227378,
-          "lag": 1234441,
-          "adaptive": 1192935,
-          "guarded": 1240607
+          "expanding": 1152249,
+          "adjacent": 1197701,
+          "gap": 1230699,
+          "lag": 1239528,
+          "adaptive": 1191962,
+          "guarded": 1243499
         },
         {
-          "expanding": 1251007,
-          "adjacent": 1243076,
-          "gap": 1275128,
-          "lag": 1271184,
-          "adaptive": 1262282,
-          "guarded": 1295457
+          "expanding": 1252449,
+          "adjacent": 1249675,
+          "gap": 1268967,
+          "lag": 1264729,
+          "adaptive": 1264070,
+          "guarded": 1293808
         }
       ],
-      "adaptive_record_sha256": "dd8f9cc7dbee62502e0d2f016514b07cc42d549aa88097283cab66d1026768b8",
+      "adaptive_record_sha256": "871aab8a0515d7053de288568c2d7de224570ae2be5c0a75259cc71d0d79d40a",
       "top_choice": {
         "protocol_sha256": "448759009f06fe01eefbacb6aca25079bcff540074234bf8b4dd7ca40b782c2c",
         "production_promotion_authorized": false,
@@ -3396,13 +3347,13 @@
       "periods": {
         "all": {
           "first_round": 2,
-          "last_round": 7146,
+          "last_round": 7147,
           "first_date": "1994-10-14",
-          "last_date": "2026-12-29",
-          "evaluated_draws": 7145,
+          "last_date": "2026-12-30",
+          "evaluated_draws": 7146,
           "models": {
             "uniform": {
-              "mean_rank": 5015.802519,
+              "mean_rank": 5015.854464,
               "hits": {
                 "1": 1,
                 "5": 2,
@@ -3411,15 +3362,15 @@
                 "100": 85
               },
               "hit_percent": {
-                "1": 0.0139958,
-                "5": 0.0279916,
-                "10": 0.09797061,
-                "50": 0.53184045,
-                "100": 1.18964311
+                "1": 0.01399384,
+                "5": 0.02798769,
+                "10": 0.0979569,
+                "50": 0.53176602,
+                "100": 1.18947663
               }
             },
             "expanding": {
-              "mean_rank": 4945.189643,
+              "mean_rank": 4944.988525,
               "hits": {
                 "1": 1,
                 "5": 4,
@@ -3428,11 +3379,11 @@
                 "100": 90
               },
               "hit_percent": {
-                "1": 0.0139958,
-                "5": 0.05598321,
-                "10": 0.12596221,
-                "50": 0.65780266,
-                "100": 1.25962211
+                "1": 0.01399384,
+                "5": 0.05597537,
+                "10": 0.12594458,
+                "50": 0.65771061,
+                "100": 1.25944584
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3443,7 +3394,7 @@
               }
             },
             "adjacent": {
-              "mean_rank": 4851.356333,
+              "mean_rank": 4850.851945,
               "hits": {
                 "1": 0,
                 "5": 4,
@@ -3453,10 +3404,10 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.05598321,
-                "10": 0.08397481,
-                "50": 0.47585724,
-                "100": 0.99370189
+                "5": 0.05597537,
+                "10": 0.08396306,
+                "50": 0.47579065,
+                "100": 0.99356283
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3467,7 +3418,7 @@
               }
             },
             "gap": {
-              "mean_rank": 4969.16585,
+              "mean_rank": 4969.075987,
               "hits": {
                 "1": 0,
                 "5": 2,
@@ -3477,10 +3428,10 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.0279916,
-                "10": 0.08397481,
-                "50": 0.50384885,
-                "100": 1.0776767
+                "5": 0.02798769,
+                "10": 0.08396306,
+                "50": 0.50377834,
+                "100": 1.07752589
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3491,7 +3442,7 @@
               }
             },
             "lag": {
-              "mean_rank": 4979.154094,
+              "mean_rank": 4979.399104,
               "hits": {
                 "1": 0,
                 "5": 5,
@@ -3501,10 +3452,10 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.06997901,
-                "10": 0.13995801,
-                "50": 0.54583625,
-                "100": 0.99370189
+                "5": 0.06996921,
+                "10": 0.13993843,
+                "50": 0.54575987,
+                "100": 0.99356283
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3515,7 +3466,7 @@
               }
             },
             "adaptive": {
-              "mean_rank": 4867.430651,
+              "mean_rank": 4866.946823,
               "hits": {
                 "1": 1,
                 "5": 5,
@@ -3524,11 +3475,11 @@
                 "100": 78
               },
               "hit_percent": {
-                "1": 0.0139958,
-                "5": 0.06997901,
-                "10": 0.13995801,
-                "50": 0.55983205,
-                "100": 1.0916725
+                "1": 0.01399384,
+                "5": 0.06996921,
+                "10": 0.13993843,
+                "50": 0.55975371,
+                "100": 1.09151973
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3539,7 +3490,7 @@
               }
             },
             "guarded": {
-              "mean_rank": 4973.880196,
+              "mean_rank": 4973.938007,
               "hits": {
                 "1": 1,
                 "5": 6,
@@ -3548,11 +3499,11 @@
                 "100": 78
               },
               "hit_percent": {
-                "1": 0.0139958,
-                "5": 0.08397481,
-                "10": 0.13995801,
-                "50": 0.48985304,
-                "100": 1.0916725
+                "1": 0.01399384,
+                "5": 0.08396306,
+                "10": 0.13993843,
+                "50": 0.48978449,
+                "100": 1.09151973
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3563,7 +3514,7 @@
               }
             },
             "selector": {
-              "mean_rank": 4968.959692,
+              "mean_rank": 4968.438847,
               "hits": {
                 "1": 2,
                 "5": 5,
@@ -3572,11 +3523,11 @@
                 "100": 75
               },
               "hit_percent": {
-                "1": 0.0279916,
-                "5": 0.06997901,
-                "10": 0.15395381,
-                "50": 0.57382785,
-                "100": 1.04968509
+                "1": 0.02798769,
+                "5": 0.06996921,
+                "10": 0.15393227,
+                "50": 0.57374755,
+                "100": 1.0495382
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3587,7 +3538,7 @@
               }
             },
             "challenger": {
-              "mean_rank": 4979.63373,
+              "mean_rank": 4979.111391,
               "hits": {
                 "1": 2,
                 "5": 4,
@@ -3596,11 +3547,11 @@
                 "100": 73
               },
               "hit_percent": {
-                "1": 0.0279916,
-                "5": 0.05598321,
-                "10": 0.15395381,
-                "50": 0.54583625,
-                "100": 1.02169349
+                "1": 0.02798769,
+                "5": 0.05597537,
+                "10": 0.15393227,
+                "50": 0.54575987,
+                "100": 1.02155052
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3864,13 +3815,13 @@
         },
         "late": {
           "first_round": 5001,
-          "last_round": 7146,
+          "last_round": 7147,
           "first_date": "2018-09-05",
-          "last_date": "2026-12-29",
-          "evaluated_draws": 2146,
+          "last_date": "2026-12-30",
+          "evaluated_draws": 2147,
           "models": {
             "uniform": {
-              "mean_rank": 5098.405871,
+              "mean_rank": 5098.540289,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -3880,14 +3831,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.04659832,
-                "10": 0.18639329,
-                "50": 0.46598322,
-                "100": 1.02516309
+                "5": 0.04657662,
+                "10": 0.18630647,
+                "50": 0.46576619,
+                "100": 1.02468561
               }
             },
             "expanding": {
-              "mean_rank": 4953.584809,
+              "mean_rank": 4952.911504,
               "hits": {
                 "1": 0,
                 "5": 2,
@@ -3897,10 +3848,10 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.09319664,
-                "10": 0.23299161,
-                "50": 0.79217148,
-                "100": 1.39794967
+                "5": 0.09315324,
+                "10": 0.23288309,
+                "50": 0.79180252,
+                "100": 1.39729856
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3911,7 +3862,7 @@
               }
             },
             "adjacent": {
-              "mean_rank": 4923.678472,
+              "mean_rank": 4921.965999,
               "hits": {
                 "1": 0,
                 "5": 3,
@@ -3921,10 +3872,10 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.13979497,
-                "10": 0.13979497,
-                "50": 0.74557316,
-                "100": 1.02516309
+                "5": 0.13972986,
+                "10": 0.13972986,
+                "50": 0.7452259,
+                "100": 1.02468561
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3935,7 +3886,7 @@
               }
             },
             "gap": {
-              "mean_rank": 4946.419851,
+              "mean_rank": 4946.131346,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -3945,10 +3896,10 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.04659832,
-                "10": 0.18639329,
-                "50": 0.51258155,
-                "100": 1.30475303
+                "5": 0.04657662,
+                "10": 0.18630647,
+                "50": 0.5123428,
+                "100": 1.30414532
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -3959,7 +3910,7 @@
               }
             },
             "lag": {
-              "mean_rank": 4932.694781,
+              "mean_rank": 4933.531905,
               "hits": {
                 "1": 0,
                 "5": 4,
@@ -3969,21 +3920,21 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.18639329,
-                "10": 0.32618826,
-                "50": 0.69897484,
-                "100": 1.30475303
+                "5": 0.18630647,
+                "10": 0.32603633,
+                "50": 0.69864928,
+                "100": 1.30414532
               },
               "bonferroni_p": {
                 "1": 1.0,
                 "5": 1.0,
-                "10": 0.7838067624637793,
+                "10": 0.785706675196973,
                 "50": 1.0,
                 "100": 1.0
               }
             },
             "adaptive": {
-              "mean_rank": 4891.05918,
+              "mean_rank": 4889.43782,
               "hits": {
                 "1": 1,
                 "5": 4,
@@ -3992,11 +3943,11 @@
                 "100": 24
               },
               "hit_percent": {
-                "1": 0.04659832,
-                "5": 0.18639329,
-                "10": 0.27958993,
-                "50": 0.60577819,
-                "100": 1.11835974
+                "1": 0.04657662,
+                "5": 0.18630647,
+                "10": 0.27945971,
+                "50": 0.60549604,
+                "100": 1.11783884
               },
               "bonferroni_p": {
                 "1": 1.0,
@@ -4007,7 +3958,7 @@
               }
             },
             "guarded": {
-              "mean_rank": 5016.241379,
+              "mean_rank": 5016.414066,
               "hits": {
                 "1": 0,
                 "5": 5,
@@ -4017,21 +3968,21 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.23299161,
-                "10": 0.32618826,
-                "50": 0.55917987,
-                "100": 1.02516309
+                "5": 0.23288309,
+                "10": 0.32603633,
+                "50": 0.55891942,
+                "100": 1.02468561
               },
               "bonferroni_p": {
                 "1": 1.0,
-                "5": 0.5870965885962905,
-                "10": 0.7838067624637793,
+                "5": 0.5882286716293335,
+                "10": 0.785706675196973,
                 "50": 1.0,
                 "100": 1.0
               }
             },
             "selector": {
-              "mean_rank": 4934.127679,
+              "mean_rank": 4932.41034,
               "hits": {
                 "1": 0,
                 "5": 3,
@@ -4041,21 +3992,21 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.13979497,
-                "10": 0.32618826,
-                "50": 0.79217148,
-                "100": 1.25815471
+                "5": 0.13972986,
+                "10": 0.32603633,
+                "50": 0.79180252,
+                "100": 1.2575687
               },
               "bonferroni_p": {
                 "1": 1.0,
                 "5": 1.0,
-                "10": 0.7838067624637793,
+                "10": 0.785706675196973,
                 "50": 1.0,
                 "100": 1.0
               }
             },
             "challenger": {
-              "mean_rank": 4940.262815,
+              "mean_rank": 4938.542618,
               "hits": {
                 "1": 0,
                 "5": 2,
@@ -4065,15 +4016,15 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.09319664,
-                "10": 0.32618826,
-                "50": 0.79217148,
-                "100": 1.25815471
+                "5": 0.09315324,
+                "10": 0.32603633,
+                "50": 0.79180252,
+                "100": 1.2575687
               },
               "bonferroni_p": {
                 "1": 1.0,
                 "5": 1.0,
-                "10": 0.7838067624637793,
+                "10": 0.785706675196973,
                 "50": 1.0,
                 "100": 1.0
               }
@@ -4098,13 +4049,13 @@
         },
         "trained": {
           "first_round": 502,
-          "last_round": 7146,
+          "last_round": 7147,
           "first_date": "1999-02-01",
-          "last_date": "2026-12-29",
-          "evaluated_draws": 6645,
+          "last_date": "2026-12-30",
+          "evaluated_draws": 6646,
           "models": {
             "uniform": {
-              "mean_rank": 5003.42167,
+              "mean_rank": 5003.479386,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -4114,14 +4065,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.01504891,
-                "10": 0.09029345,
-                "50": 0.55680963,
-                "100": 1.21896163
+                "5": 0.01504664,
+                "10": 0.09027987,
+                "50": 0.55672585,
+                "100": 1.21877821
               }
             },
             "expanding": {
-              "mean_rank": 4944.810534,
+              "mean_rank": 4944.594342,
               "hits": {
                 "1": 1,
                 "5": 4,
@@ -4130,15 +4081,15 @@
                 "100": 83
               },
               "hit_percent": {
-                "1": 0.01504891,
-                "5": 0.06019564,
-                "10": 0.13544018,
-                "50": 0.66215199,
-                "100": 1.24905944
+                "1": 0.01504664,
+                "5": 0.06018658,
+                "10": 0.1354198,
+                "50": 0.66205236,
+                "100": 1.2488715
               }
             },
             "adjacent": {
-              "mean_rank": 4861.899323,
+              "mean_rank": 4861.355402,
               "hits": {
                 "1": 0,
                 "5": 4,
@@ -4148,14 +4099,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.06019564,
-                "10": 0.07524454,
-                "50": 0.45146727,
-                "100": 0.97817908
+                "5": 0.06018658,
+                "10": 0.07523322,
+                "50": 0.45139934,
+                "100": 0.9780319
               }
             },
             "gap": {
-              "mean_rank": 4949.011136,
+              "mean_rank": 4948.917544,
               "hits": {
                 "1": 0,
                 "5": 2,
@@ -4165,14 +4116,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.03009782,
-                "10": 0.09029345,
-                "50": 0.52671181,
-                "100": 1.08352144
+                "5": 0.03009329,
+                "10": 0.09027987,
+                "50": 0.52663256,
+                "100": 1.08335841
               }
             },
             "lag": {
-              "mean_rank": 4981.568548,
+              "mean_rank": 4981.831628,
               "hits": {
                 "1": 0,
                 "5": 5,
@@ -4182,14 +4133,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.07524454,
-                "10": 0.13544018,
-                "50": 0.52671181,
-                "100": 0.99322799
+                "5": 0.07523322,
+                "10": 0.1354198,
+                "50": 0.52663256,
+                "100": 0.99307854
               }
             },
             "adaptive": {
-              "mean_rank": 4866.982844,
+              "mean_rank": 4866.462684,
               "hits": {
                 "1": 1,
                 "5": 5,
@@ -4198,15 +4149,15 @@
                 "100": 72
               },
               "hit_percent": {
-                "1": 0.01504891,
-                "5": 0.07524454,
-                "10": 0.15048909,
-                "50": 0.58690745,
-                "100": 1.08352144
+                "1": 0.01504664,
+                "5": 0.07523322,
+                "10": 0.15046645,
+                "50": 0.58681914,
+                "100": 1.08335841
               }
             },
             "guarded": {
-              "mean_rank": 4958.344921,
+              "mean_rank": 4958.409419,
               "hits": {
                 "1": 0,
                 "5": 5,
@@ -4216,14 +4167,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.07524454,
-                "10": 0.13544018,
-                "50": 0.5116629,
-                "100": 1.11361926
+                "5": 0.07523322,
+                "10": 0.1354198,
+                "50": 0.51158592,
+                "100": 1.1134517
               }
             },
             "selector": {
-              "mean_rank": 4953.054176,
+              "mean_rank": 4952.496539,
               "hits": {
                 "1": 1,
                 "5": 4,
@@ -4232,15 +4183,15 @@
                 "100": 71
               },
               "hit_percent": {
-                "1": 0.01504891,
-                "5": 0.06019564,
-                "10": 0.15048909,
-                "50": 0.60195636,
-                "100": 1.06847254
+                "1": 0.01504664,
+                "5": 0.06018658,
+                "10": 0.15046645,
+                "50": 0.60186578,
+                "100": 1.06831177
               }
             },
             "challenger": {
-              "mean_rank": 4964.531377,
+              "mean_rank": 4963.972013,
               "hits": {
                 "1": 1,
                 "5": 3,
@@ -4249,11 +4200,11 @@
                 "100": 69
               },
               "hit_percent": {
-                "1": 0.01504891,
-                "5": 0.04514673,
-                "10": 0.15048909,
-                "50": 0.57185854,
-                "100": 1.03837472
+                "1": 0.01504664,
+                "5": 0.04513993,
+                "10": 0.15046645,
+                "50": 0.57177249,
+                "100": 1.03821848
               }
             }
           },
@@ -4275,14 +4226,14 @@
           }
         },
         "last100": {
-          "first_round": 7047,
-          "last_round": 7146,
-          "first_date": "2026-08-12",
-          "last_date": "2026-12-29",
+          "first_round": 7048,
+          "last_round": 7147,
+          "first_date": "2026-08-13",
+          "last_date": "2026-12-30",
           "evaluated_draws": 100,
           "models": {
             "uniform": {
-              "mean_rank": 5133.38,
+              "mean_rank": 5097.13,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4299,7 +4250,7 @@
               }
             },
             "expanding": {
-              "mean_rank": 4455.85,
+              "mean_rank": 4412.48,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4316,7 +4267,7 @@
               }
             },
             "adjacent": {
-              "mean_rank": 5006.91,
+              "mean_rank": 4966.34,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4333,7 +4284,7 @@
               }
             },
             "gap": {
-              "mean_rank": 4855.9,
+              "mean_rank": 4830.42,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4350,7 +4301,7 @@
               }
             },
             "lag": {
-              "mean_rank": 4616.19,
+              "mean_rank": 4592.22,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4367,7 +4318,7 @@
               }
             },
             "adaptive": {
-              "mean_rank": 4802.29,
+              "mean_rank": 4749.16,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -4384,7 +4335,7 @@
               }
             },
             "guarded": {
-              "mean_rank": 4818.67,
+              "mean_rank": 4782.42,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4401,7 +4352,7 @@
               }
             },
             "selector": {
-              "mean_rank": 4495.07,
+              "mean_rank": 4440.31,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4418,7 +4369,7 @@
               }
             },
             "challenger": {
-              "mean_rank": 4473.01,
+              "mean_rank": 4418.25,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4453,14 +4404,14 @@
           }
         },
         "last250": {
-          "first_round": 6897,
-          "last_round": 7146,
-          "first_date": "2026-01-14",
-          "last_date": "2026-12-29",
+          "first_round": 6898,
+          "last_round": 7147,
+          "first_date": "2026-01-15",
+          "last_date": "2026-12-30",
           "evaluated_draws": 250,
           "models": {
             "uniform": {
-              "mean_rank": 5055.376,
+              "mean_rank": 5066.944,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4477,7 +4428,7 @@
               }
             },
             "expanding": {
-              "mean_rank": 4608.14,
+              "mean_rank": 4608.996,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4494,7 +4445,7 @@
               }
             },
             "adjacent": {
-              "mean_rank": 4812.872,
+              "mean_rank": 4790.804,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4511,7 +4462,7 @@
               }
             },
             "gap": {
-              "mean_rank": 4909.512,
+              "mean_rank": 4922.796,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4528,7 +4479,7 @@
               }
             },
             "lag": {
-              "mean_rank": 4937.764,
+              "mean_rank": 4958.112,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4545,7 +4496,7 @@
               }
             },
             "adaptive": {
-              "mean_rank": 4771.74,
+              "mean_rank": 4767.848,
               "hits": {
                 "1": 0,
                 "5": 2,
@@ -4562,7 +4513,7 @@
               }
             },
             "guarded": {
-              "mean_rank": 4962.428,
+              "mean_rank": 4973.996,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4579,7 +4530,7 @@
               }
             },
             "selector": {
-              "mean_rank": 4666.424,
+              "mean_rank": 4644.356,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4596,7 +4547,7 @@
               }
             },
             "challenger": {
-              "mean_rank": 4609.744,
+              "mean_rank": 4587.676,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4631,14 +4582,14 @@
           }
         },
         "last500": {
-          "first_round": 6647,
-          "last_round": 7146,
-          "first_date": "2025-01-24",
-          "last_date": "2026-12-29",
+          "first_round": 6648,
+          "last_round": 7147,
+          "first_date": "2025-01-27",
+          "last_date": "2026-12-30",
           "evaluated_draws": 500,
           "models": {
             "uniform": {
-              "mean_rank": 5097.332,
+              "mean_rank": 5099.818,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -4655,7 +4606,7 @@
               }
             },
             "expanding": {
-              "mean_rank": 4806.084,
+              "mean_rank": 4809.396,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4672,7 +4623,7 @@
               }
             },
             "adjacent": {
-              "mean_rank": 4892.588,
+              "mean_rank": 4894.752,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4689,7 +4640,7 @@
               }
             },
             "gap": {
-              "mean_rank": 5005.012,
+              "mean_rank": 4999.332,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -4706,7 +4657,7 @@
               }
             },
             "lag": {
-              "mean_rank": 5011.25,
+              "mean_rank": 5008.514,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4723,7 +4674,7 @@
               }
             },
             "adaptive": {
-              "mean_rank": 4910.434,
+              "mean_rank": 4912.064,
               "hits": {
                 "1": 0,
                 "5": 2,
@@ -4740,7 +4691,7 @@
               }
             },
             "guarded": {
-              "mean_rank": 5072.128,
+              "mean_rank": 5074.614,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -4757,7 +4708,7 @@
               }
             },
             "selector": {
-              "mean_rank": 4843.358,
+              "mean_rank": 4837.564,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -4774,7 +4725,7 @@
               }
             },
             "challenger": {
-              "mean_rank": 4842.908,
+              "mean_rank": 4837.114,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7302,13 +7253,13 @@
         },
         "b7002": {
           "first_round": 7002,
-          "last_round": 7146,
+          "last_round": 7147,
           "first_date": "2026-06-10",
-          "last_date": "2026-12-29",
-          "evaluated_draws": 145,
+          "last_date": "2026-12-30",
+          "evaluated_draws": 146,
           "models": {
             "uniform": {
-              "mean_rank": 4946.958621,
+              "mean_rank": 4949.972603,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7321,11 +7272,11 @@
                 "5": 0.0,
                 "10": 0.0,
                 "50": 0.0,
-                "100": 0.68965517
+                "100": 0.68493151
               }
             },
             "expanding": {
-              "mean_rank": 4461.958621,
+              "mean_rank": 4455.424658,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7336,13 +7287,13 @@
               "hit_percent": {
                 "1": 0.0,
                 "5": 0.0,
-                "10": 0.68965517,
-                "50": 0.68965517,
-                "100": 1.37931034
+                "10": 0.68493151,
+                "50": 0.68493151,
+                "100": 1.36986301
               }
             },
             "adjacent": {
-              "mean_rank": 4730.855172,
+              "mean_rank": 4706.993151,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7354,12 +7305,12 @@
                 "1": 0.0,
                 "5": 0.0,
                 "10": 0.0,
-                "50": 3.44827586,
-                "100": 4.13793103
+                "50": 3.42465753,
+                "100": 4.10958904
               }
             },
             "gap": {
-              "mean_rank": 5051.531034,
+              "mean_rank": 5046.568493,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7376,7 +7327,7 @@
               }
             },
             "lag": {
-              "mean_rank": 4802.344828,
+              "mean_rank": 4815.547945,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7388,12 +7339,12 @@
                 "1": 0.0,
                 "5": 0.0,
                 "10": 0.0,
-                "50": 0.68965517,
-                "100": 1.37931034
+                "50": 0.68493151,
+                "100": 1.36986301
               }
             },
             "adaptive": {
-              "mean_rank": 4788.303448,
+              "mean_rank": 4765.164384,
               "hits": {
                 "1": 0,
                 "5": 1,
@@ -7403,14 +7354,14 @@
               },
               "hit_percent": {
                 "1": 0.0,
-                "5": 0.68965517,
-                "10": 0.68965517,
-                "50": 1.37931034,
-                "100": 1.37931034
+                "5": 0.68493151,
+                "10": 0.68493151,
+                "50": 1.36986301,
+                "100": 1.36986301
               }
             },
             "guarded": {
-              "mean_rank": 4729.917241,
+              "mean_rank": 4734.417808,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7423,11 +7374,11 @@
                 "5": 0.0,
                 "10": 0.0,
                 "50": 0.0,
-                "100": 0.68965517
+                "100": 0.68493151
               }
             },
             "selector": {
-              "mean_rank": 4413.827586,
+              "mean_rank": 4392.136986,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7439,12 +7390,12 @@
                 "1": 0.0,
                 "5": 0.0,
                 "10": 0.0,
-                "50": 2.06896552,
-                "100": 2.06896552
+                "50": 2.05479452,
+                "100": 2.05479452
               }
             },
             "challenger": {
-              "mean_rank": 4398.613793,
+              "mean_rank": 4377.027397,
               "hits": {
                 "1": 0,
                 "5": 0,
@@ -7456,8 +7407,8 @@
                 "1": 0.0,
                 "5": 0.0,
                 "10": 0.0,
-                "50": 2.06896552,
-                "100": 2.06896552
+                "50": 2.05479452,
+                "100": 2.05479452
               }
             }
           },
@@ -7537,24 +7488,6 @@
         }
       },
       "recent_rows": [
-        {
-          "round": 7018,
-          "draw_date": "2026-07-02",
-          "actual": "7201",
-          "baseline": "adjacent",
-          "challenger": "adjacent",
-          "positions": {
-            "uniform": 1108,
-            "expanding": 5888,
-            "adjacent": 5329,
-            "gap": 2100,
-            "lag": 333,
-            "adaptive": 2550,
-            "guarded": 1108,
-            "selector": 5329,
-            "challenger": 5329
-          }
-        },
         {
           "round": 7019,
           "draw_date": "2026-07-03",
@@ -9858,6 +9791,24 @@
             "selector": 9566,
             "challenger": 9566
           }
+        },
+        {
+          "round": 7147,
+          "draw_date": "2026-12-30",
+          "actual": "0983",
+          "baseline": "adjacent",
+          "challenger": "adjacent",
+          "positions": {
+            "uniform": 5387,
+            "expanding": 3508,
+            "adjacent": 1247,
+            "gap": 4327,
+            "lag": 6730,
+            "adaptive": 1410,
+            "guarded": 5387,
+            "selector": 1247,
+            "challenger": 1247
+          }
         }
       ]
     },
@@ -9880,7 +9831,6 @@
         "primary_endpoint": "straight_top_1"
       },
       "recent_ranks": [
-        2550,
         5774,
         4323,
         2938,
@@ -10008,7 +9958,8 @@
         644,
         6524,
         3342,
-        9259
+        9259,
+        1410
       ],
       "protocol_sha256": "cb8a577953878105708592522c368d37e515bdbfe5f700c22c688a9e8253589a",
       "next": {
@@ -10018,110 +9969,110 @@
         "production_promotion_authorized": false,
         "version": "numbers4-straight-consensus-v1",
         "protocol_sha256": "cb8a577953878105708592522c368d37e515bdbfe5f700c22c688a9e8253589a",
-        "target_round": 7147,
-        "data_cutoff_round": 7146,
+        "target_round": 7148,
+        "data_cutoff_round": 7147,
         "number": "8599",
         "adaptive": [
+          "0599",
           "8599",
+          "0941",
+          "0999",
+          "0591",
+          "0598",
           "8591",
           "8598",
-          "8596",
-          "8592",
-          "8597",
-          "9599",
-          "8595",
-          "1599",
-          "8593",
-          "0599",
-          "5599",
-          "8594",
-          "8699",
-          "9999",
-          "6599",
-          "2999",
-          "6999",
-          "9591",
-          "9598",
-          "1591",
-          "1598",
-          "0591",
-          "9941",
-          "0598",
-          "5591",
-          "9596",
-          "2941",
-          "5598",
-          "8691",
-          "9991",
-          "8590",
-          "8698",
-          "8559",
-          "9998",
-          "1596",
-          "6591",
-          "2991",
-          "6598",
-          "2998",
-          "0596",
-          "2399",
-          "6941",
-          "8541",
-          "5596",
-          "0999",
+          "6709",
+          "0909",
           "8409",
-          "8696",
-          "9996",
-          "6991",
-          "8399",
-          "6596",
-          "6998",
-          "2996",
-          "9899",
-          "2699",
-          "9909",
-          "8569",
-          "9059",
-          "6996",
-          "2909",
-          "8999",
-          "9809",
-          "4599",
-          "8609",
-          "9592",
-          "0941",
-          "2599",
-          "6909",
-          "2391",
-          "1592",
-          "8899",
-          "6899",
-          "2398",
+          "3709",
           "0991",
-          "0592",
-          "8556",
           "0998",
-          "8391",
-          "7599",
-          "9597",
-          "5592",
-          "2899",
-          "8571",
-          "8809",
-          "2359",
-          "8398",
-          "8692",
-          "6809",
-          "9992",
-          "1597",
-          "2396",
-          "9595",
-          "2309",
-          "6592",
+          "2941",
+          "5599",
+          "2999",
+          "8699",
+          "9941",
+          "9599",
+          "6941",
+          "0592",
+          "8592",
+          "9999",
+          "0940",
+          "6599",
+          "0948",
+          "6999",
+          "0593",
+          "6741",
+          "2399",
+          "8593",
+          "0597",
+          "8597",
+          "9059",
           "2385",
+          "0709",
+          "0594",
+          "8594",
+          "0595",
+          "3741",
+          "8595",
+          "6785",
+          "0059",
+          "9409",
+          "2359",
+          "1599",
+          "0590",
+          "2699",
+          "0985",
+          "6799",
+          "2382",
+          "8590",
+          "2909",
+          "3785",
+          "5591",
+          "5598",
+          "2309",
+          "6782",
+          "2991",
+          "8691",
+          "9809",
+          "2998",
+          "8698",
+          "9591",
+          "0992",
+          "9598",
+          "3799",
+          "9909",
+          "0559",
+          "8609",
+          "8559",
+          "0942",
+          "6909",
+          "0982",
+          "2381",
+          "0541",
+          "9991",
+          "0596",
+          "6809",
+          "9998",
+          "3782",
+          "8541",
+          "6591",
+          "8596",
+          "0993",
+          "6598",
+          "6991",
+          "0997",
+          "6998",
           "9009",
-          "9891",
-          "2992",
-          "2691"
+          "2391",
+          "6781",
+          "2398",
+          "3059",
+          "2389",
+          "8399",
+          "2809",
+          "0741",
+          "7709"
         ],
         "adjacent": [
           "3709",
@@ -10132,19 +10083,19 @@
           "0599",
           "3059",
           "0941",
-          "6941",
           "8409",
+          "6941",
           "2359",
           "2385",
           "2909",
           "9059",
           "2999",
-          "3785",
-          "5409",
           "0909",
+          "0999",
+          "5409",
+          "3785",
           "6909",
           "2318",
-          "0999",
           "6999",
           "9941",
           "1599",
@@ -10158,8 +10109,8 @@
           "3741",
           "9909",
           "9999",
-          "2382",
           "7709",
+          "2382",
           "4109",
           "2109",
           "3705",
@@ -10178,15 +10129,17 @@
           "2940",
           "2809",
           "9599",
-          "3782",
           "3009",
+          "3782",
           "8699",
           "8559",
+          "2985",
           "2609",
           "3109",
+          "0940",
           "8595",
-          "0059",
           "4059",
+          "0059",
           "5594",
           "0594",
           "6741",
@@ -10194,45 +10147,43 @@
           "8592",
           "2311",
           "2948",
-          "2985",
+          "0985",
           "3056",
           "8609",
           "2998",
-          "0940",
           "6940",
           "6705",
           "5596",
           "0596",
           "9009",
           "4599",
+          "0948",
+          "6985",
           "2991",
           "2356",
+          "0998",
           "3799",
           "7109",
           "6782",
-          "0948",
           "6948",
-          "0985",
-          "6985",
           "2942",
           "5559",
           "0559",
+          "0991",
           "9056",
           "8597",
-          "0998",
           "6998",
           "2994",
-          "4709",
-          "5595"
+          "4709"
         ],
-        "overlap": 48
+        "overlap": 68
       },
       "periods": {
         "all": {
           "first_round": 2,
-          "last_round": 7146,
-          "evaluated_draws": 7145,
-          "mean_rank": 4867.475297,
+          "last_round": 7147,
+          "evaluated_draws": 7146,
+          "mean_rank": 4866.991464,
           "hits": {
             "1": 0,
             "5": 5,
@@ -10243,13 +10194,13 @@
           "no_overlap": 36,
           "paired": {
             "uniform": {
-              "changed": 7144,
+              "changed": 7145,
               "baseline_hits": 1,
               "gained": 0,
               "lost": 1
             },
             "adjacent": {
-              "changed": 5154,
+              "changed": 5155,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -10261,13 +10212,13 @@
               "lost": 1
             },
             "selector": {
-              "changed": 6145,
+              "changed": 6146,
               "baseline_hits": 2,
               "gained": 0,
               "lost": 2
             },
             "challenger": {
-              "changed": 6147,
+              "changed": 6148,
               "baseline_hits": 2,
               "gained": 0,
               "lost": 2
@@ -10322,9 +10273,9 @@
         },
         "late": {
           "first_round": 5001,
-          "last_round": 7146,
-          "evaluated_draws": 2146,
-          "mean_rank": 4891.091333,
+          "last_round": 7147,
+          "evaluated_draws": 2147,
+          "mean_rank": 4889.469958,
           "hits": {
             "1": 0,
             "5": 4,
@@ -10335,13 +10286,13 @@
           "no_overlap": 30,
           "paired": {
             "uniform": {
-              "changed": 2145,
+              "changed": 2146,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "adjacent": {
-              "changed": 1484,
+              "changed": 1485,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -10353,13 +10304,13 @@
               "lost": 1
             },
             "selector": {
-              "changed": 1837,
+              "changed": 1838,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "challenger": {
-              "changed": 1822,
+              "changed": 1823,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -10368,9 +10319,9 @@
         },
         "trained": {
           "first_round": 502,
-          "last_round": 7146,
-          "evaluated_draws": 6645,
-          "mean_rank": 4867.033559,
+          "last_round": 7147,
+          "evaluated_draws": 6646,
+          "mean_rank": 4866.513392,
           "hits": {
             "1": 0,
             "5": 5,
@@ -10381,13 +10332,13 @@
           "no_overlap": 31,
           "paired": {
             "uniform": {
-              "changed": 6644,
+              "changed": 6645,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "adjacent": {
-              "changed": 4857,
+              "changed": 4858,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -10399,13 +10350,13 @@
               "lost": 1
             },
             "selector": {
-              "changed": 5645,
+              "changed": 5646,
               "baseline_hits": 1,
               "gained": 0,
               "lost": 1
             },
             "challenger": {
-              "changed": 5647,
+              "changed": 5648,
               "baseline_hits": 1,
               "gained": 0,
               "lost": 1
@@ -10413,10 +10364,10 @@
           }
         },
         "last100": {
-          "first_round": 7047,
-          "last_round": 7146,
+          "first_round": 7048,
+          "last_round": 7147,
           "evaluated_draws": 100,
-          "mean_rank": 4802.32,
+          "mean_rank": 4749.19,
           "hits": {
             "1": 0,
             "5": 0,
@@ -10439,7 +10390,7 @@
               "lost": 0
             },
             "adaptive": {
-              "changed": 70,
+              "changed": 69,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -10459,10 +10410,10 @@
           }
         },
         "last250": {
-          "first_round": 6897,
-          "last_round": 7146,
+          "first_round": 6898,
+          "last_round": 7147,
           "evaluated_draws": 250,
-          "mean_rank": 4772.004,
+          "mean_rank": 4768.112,
           "hits": {
             "1": 0,
             "5": 0,
@@ -10479,25 +10430,25 @@
               "lost": 0
             },
             "adjacent": {
-              "changed": 183,
+              "changed": 184,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "adaptive": {
-              "changed": 188,
+              "changed": 187,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "selector": {
-              "changed": 208,
+              "changed": 209,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "challenger": {
-              "changed": 210,
+              "changed": 211,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -10505,10 +10456,10 @@
           }
         },
         "last500": {
-          "first_round": 6647,
-          "last_round": 7146,
+          "first_round": 6648,
+          "last_round": 7147,
           "evaluated_draws": 500,
-          "mean_rank": 4910.596,
+          "mean_rank": 4912.226,
           "hits": {
             "1": 0,
             "5": 0,
@@ -10531,7 +10482,7 @@
               "lost": 0
             },
             "adaptive": {
-              "changed": 339,
+              "changed": 338,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -11196,9 +11147,9 @@
         },
         "b7002": {
           "first_round": 7002,
-          "last_round": 7146,
-          "evaluated_draws": 145,
-          "mean_rank": 4788.544828,
+          "last_round": 7147,
+          "evaluated_draws": 146,
+          "mean_rank": 4765.40411,
           "hits": {
             "1": 0,
             "5": 0,
@@ -11209,13 +11160,13 @@
           "no_overlap": 0,
           "paired": {
             "uniform": {
-              "changed": 145,
+              "changed": 146,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "adjacent": {
-              "changed": 91,
+              "changed": 92,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -11227,13 +11178,13 @@
               "lost": 0
             },
             "selector": {
-              "changed": 114,
+              "changed": 115,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
             },
             "challenger": {
-              "changed": 114,
+              "changed": 115,
               "baseline_hits": 0,
               "gained": 0,
               "lost": 0
@@ -11245,9 +11196,9 @@
   },
   "research_evolution": {
     "version": "numbers4-recursive-research-evolution-v1",
-    "status": "recursive_research_exploration_not_prospective_evidence",
+    "status": "stale_history_reanalysis",
     "generation": 158,
-    "evaluated_draws": 7145,
+    "evaluated_draws": 0,
     "candidate_models": 6,
     "research_sources_found": 26,
     "lifetime_unique_sources": 3516,
@@ -11257,256 +11208,45 @@
     "research_search_errors": 0,
     "new_draws_since_previous_generation": 0,
     "metadata_based_method_leads": 4,
-    "next_model": "uniform",
-    "next_number": "5223",
+    "next_model": null,
+    "next_number": null,
     "generated_at_jst": "2026-12-30T21:38:58+09:00",
     "performance_advantage_confirmed": false,
     "model_auto_promotion_authorized": false,
     "actual_purchase": false,
     "repeated_historical_cohorts_not_independent": true,
-    "latest_verification": {
-      "scope": "secondary_history_exploratory_reconstruction_only",
-      "generation": 158,
-      "generated_at_jst": "2026-12-30T21:38:58+09:00",
-      "source_status": "secondary_public_mirrors_agree_not_officially_verified",
-      "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
-      "round_predictions_sha256": "1d93b442abefbd035915d17d111f8fee8f66021197d5faaa208bd57f483f86bd",
-      "tickets_per_draw": 1,
-      "first_round": 2,
-      "last_round": 7146,
-      "evaluated_draws": 7145,
-      "selected_straight_hits": 1,
-      "uniform_reference_straight_hits": 1,
-      "selected_mean_log_score_edge_vs_uniform": 0.0,
-      "full_expected_uniform_hits": 0.7145,
-      "late_cohort": {
-        "first_round": 5001,
-        "last_round": 7146,
-        "evaluated_draws": 2146,
-        "model_metrics": [
-          {
-            "model": "uniform",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": 0.0,
-            "mean_brier_edge_vs_uniform": 0.0
-          },
-          {
-            "model": "adaptive",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": 0.0,
-            "mean_brier_edge_vs_uniform": 0.0
-          },
-          {
-            "model": "rolling_60_alpha10",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": -0.033371959,
-            "mean_brier_edge_vs_uniform": -6.980015e-06
-          },
-          {
-            "model": "rolling_250_alpha5",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": -0.053046107,
-            "mean_brier_edge_vs_uniform": -1.0648348e-05
-          },
-          {
-            "model": "ema_0p99_alpha10",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": -0.019261928,
-            "mean_brier_edge_vs_uniform": -3.891261e-06
-          },
-          {
-            "model": "markov_250_alpha20",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": -0.011052817,
-            "mean_brier_edge_vs_uniform": -2.268197e-06
-          },
-          {
-            "model": "rolling_120_alpha10",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": -0.042397628,
-            "mean_brier_edge_vs_uniform": -8.743142e-06
-          },
-          {
-            "model": "rolling_60_alpha20",
-            "straight_hits": 0,
-            "mean_log_score_edge_vs_uniform": -0.01009799,
-            "mean_brier_edge_vs_uniform": -2.07822e-06
-          }
-        ],
-        "repeatedly_inspected_not_independent_holdout": true
-      },
-      "recent_rounds": [
-        {
-          "round": 7146,
-          "draw_date": "2026-12-29",
-          "data_cutoff_round": 7145,
-          "actual": "8766",
-          "selected_number": "2560",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "2560",
-          "uniform_hit": false
-        },
-        {
-          "round": 7145,
-          "draw_date": "2026-12-28",
-          "data_cutoff_round": 7144,
-          "actual": "9874",
-          "selected_number": "4221",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "4221",
-          "uniform_hit": false
-        },
-        {
-          "round": 7144,
-          "draw_date": "2026-12-25",
-          "data_cutoff_round": 7143,
-          "actual": "1510",
-          "selected_number": "3191",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "3191",
-          "uniform_hit": false
-        },
-        {
-          "round": 7143,
-          "draw_date": "2026-12-24",
-          "data_cutoff_round": 7142,
-          "actual": "9807",
-          "selected_number": "3274",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "3274",
-          "uniform_hit": false
-        },
-        {
-          "round": 7142,
-          "draw_date": "2026-12-23",
-          "data_cutoff_round": 7141,
-          "actual": "5577",
-          "selected_number": "6896",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "6896",
-          "uniform_hit": false
-        },
-        {
-          "round": 7141,
-          "draw_date": "2026-12-22",
-          "data_cutoff_round": 7140,
-          "actual": "5570",
-          "selected_number": "2456",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "2456",
-          "uniform_hit": false
-        },
-        {
-          "round": 7140,
-          "draw_date": "2026-12-21",
-          "data_cutoff_round": 7139,
-          "actual": "0985",
-          "selected_number": "4404",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "4404",
-          "uniform_hit": false
-        },
-        {
-          "round": 7139,
-          "draw_date": "2026-12-18",
-          "data_cutoff_round": 7138,
-          "actual": "3339",
-          "selected_number": "2262",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "2262",
-          "uniform_hit": false
-        },
-        {
-          "round": 7138,
-          "draw_date": "2026-12-17",
-          "data_cutoff_round": 7137,
-          "actual": "7147",
-          "selected_number": "4621",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "4621",
-          "uniform_hit": false
-        },
-        {
-          "round": 7137,
-          "draw_date": "2026-12-16",
-          "data_cutoff_round": 7136,
-          "actual": "4490",
-          "selected_number": "4925",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "4925",
-          "uniform_hit": false
-        },
-        {
-          "round": 7136,
-          "draw_date": "2026-12-15",
-          "data_cutoff_round": 7135,
-          "actual": "6102",
-          "selected_number": "7185",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "7185",
-          "uniform_hit": false
-        },
-        {
-          "round": 7135,
-          "draw_date": "2026-12-14",
-          "data_cutoff_round": 7134,
-          "actual": "3706",
-          "selected_number": "5018",
-          "selected_model": "uniform",
-          "selected_hit": false,
-          "uniform_number": "5018",
-          "uniform_hit": false
-        }
-      ],
-      "all_rounds_checked_against_archive": true,
-      "independently_verified_prepublished_forecasts": false,
-      "bank_primary_all_rounds_verified": false,
-      "prediction_skill_confirmed": false,
-      "automatic_model_promotion_authorized": false,
-      "actual_purchase": false
-    },
+    "latest_verification": null,
     "description": "All draws from round 2 are retrospectively reconstructed each generation; no actual pre-issued prediction or independent confirmation."
   },
   "latest_research_forecast": {
     "version": "numbers4-latest-research-forecast-v1",
-    "source": "validated_research_evolution",
-    "target_round": 7147,
-    "data_cutoff_round": 7146,
-    "number": "5223",
+    "source": "validated_single_ticket_replay",
+    "target_round": 7148,
+    "data_cutoff_round": 7147,
+    "number": "2418",
     "model": "uniform",
-    "research_generation": 158,
-    "computed_at_jst": "2026-12-30T21:38:58+09:00",
-    "archive_git_blob_sha1": "d4c5e4390d5ab86f6bc154c1cece8d2f5198706f",
+    "research_generation": null,
+    "computed_at_jst": "2026-12-31T05:06:50+09:00",
+    "archive_git_blob_sha1": "322c3f5fe6a39c456519d0ab7c9cf05f96042b65",
     "status": "research_only_not_issued_not_purchased",
     "actual_purchase": false,
     "officially_verified": false,
     "prediction_skill_confirmed": false,
-    "last_changed_at_jst": "2026-12-30T06:48:12+09:00",
-    "changed_since_previous_snapshot": false
+    "last_changed_at_jst": "2026-12-31T05:06:51+09:00",
+    "changed_since_previous_snapshot": true
   },
   "online_operations": {
     "version": "numbers4-online-production-monitor-status-v1",
-    "state": "secondary_publication_lag",
+    "state": "online_monitoring_active_secondary_research_only",
     "official_rule_status": "official_rule_anchors_consistent",
     "rule_sources_consistent": 3,
     "rule_sources_required": 3,
-    "rule_checked_at_jst": "2026-12-30T21:37:23+09:00",
-    "rule_audit_age_hours": 0.042,
-    "secondary_feed_status": "secondary_mirror_lag_old_archive_preserved",
-    "pending_secondary_round": 7147,
-    "secondary_checked_at_jst": "2026-12-30T21:37:21+09:00",
-    "secondary_audit_age_hours": 0.043,
+    "rule_checked_at_jst": "2026-12-31T05:06:46+09:00",
+    "rule_audit_age_hours": 0.001,
+    "secondary_feed_status": "appended_secondary_history_not_officially_verified",
+    "pending_secondary_round": null,
+    "secondary_checked_at_jst": "2026-12-31T05:06:44+09:00",
+    "secondary_audit_age_hours": 0.002,
     "max_freshness_hours": 96,
     "rule_auto_adoption": false,
     "bank_first_party_draws_verified_by_this_monitor": false,
@@ -11514,9 +11254,7 @@
     "predictive_skill_confirmed": false,
     "model_auto_promotion": false,
     "real_purchases_enabled": false,
-    "warnings": [
-      "二次公開元の最新回に1回分の反映差があり、未照合の回は研究学習から除外しています。照合済み履歴のみ保持・使用します。"
-    ]
+    "warnings": []
   },
   "operational_health": {
     "version": "numbers4-operational-health-v1",
@@ -11525,7 +11263,7 @@
       "latest_observed_round": 7146,
       "latest_matched_round": null,
       "checked_at_jst": "2026-12-30T16:00:23+09:00",
-      "age_hours": 5.659,
+      "age_hours": 13.108,
       "bank_rows": 0,
       "rakuten_rows": 257,
       "matched_rows": 0,
@@ -11557,12 +11295,12 @@
     "actual_purchase": false,
     "promotion_authorized_by_monitor": false,
     "issuance": {
-      "draw_date": "2026-12-30",
+      "draw_date": "2026-12-31",
       "target_round": null,
       "publication_verified": false,
       "actual_purchase": false,
       "preflight": {
-        "window": "closed",
+        "window": "before",
         "required_round": null,
         "previous": "no_target",
         "latest_verified_round": null,
@@ -11853,11 +11591,11 @@
   "source_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "issuance_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "warnings": [
+    "研究自己進化の第2回からの再解析が現在の二次履歴より古いため、最新の評価値を保留しています。",
     "予測AI自動学習に使える銀行照合済み当せん結果は現在0件です。",
     "Numbers4の2公開元照合済み結果が未登録です。公式銀行の取得に失敗した場合は採点しません。",
     "楽天宝くじの結果は参考情報です。銀行未照合のため、事前発行予測の正式採点には使いません。",
     "全回の過去履歴は二次公開リポジトリの一致記録です。銀行公式未照合のため、発行済み予測の正式採点には使いません。",
-    "二次公開元の最新回に1回分の反映差があり、未照合の回は研究学習から除外しています。照合済み履歴のみ保持・使用します。",
     "正式発行を確認できた予測はありません。公開確認待ちの番号や研究候補は含みません。"
   ],
   "prediction_skill_confirmed": false,
