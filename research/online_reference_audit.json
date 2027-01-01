@@ -1,10 +1,10 @@
 {
   "version": "numbers4-operational-official-rule-monitor-v2",
-  "checked_at_jst": "2027-01-01T09:05:58+09:00",
-  "status": "degraded_official_rules_unverified",
+  "checked_at_jst": "2027-01-01T16:57:00+09:00",
+  "status": "official_rule_anchors_consistent",
   "required_rule_sources": 3,
-  "rule_sources_consistent": 1,
-  "rule_sources_unavailable": 2,
+  "rule_sources_consistent": 3,
+  "rule_sources_unavailable": 0,
   "rule_sources_changed": 0,
   "result_page_status": "result_page_reachable_draws_not_verified",
   "topics": [
@@ -12,15 +12,34 @@
       "topic": "official_purchase_rules",
       "url": "https://www.takarakuji-official.jp/kuji/numbers/numbers4/howto.html",
       "category": "rule",
-      "status": "unavailable_or_unverified",
-      "reason": "ValueError"
+      "status": "rule_anchors_consistent",
+      "response_sha256": "cc0eca767ca2362dd78a14f675dc750cab0ed2223f37a8347aa5725bff29daeb",
+      "size_bytes": 58159,
+      "required_markers": [
+        "product",
+        "ticket_200",
+        "straight",
+        "box",
+        "box_order"
+      ],
+      "missing_markers": []
     },
     {
       "topic": "official_game_rules",
       "url": "https://www.takarakuji-official.jp/brand/suji/lineup-numbers4/",
       "category": "rule",
-      "status": "unavailable_or_unverified",
-      "reason": "ValueError"
+      "status": "rule_anchors_consistent",
+      "response_sha256": "d95bff853aded794ea87e250054d36f69d8c519587506f38190d3e05ca9c77ae",
+      "size_bytes": 40397,
+      "required_markers": [
+        "product",
+        "straight",
+        "box",
+        "box_order",
+        "all_same_box_invalid",
+        "straight_probability"
+      ],
+      "missing_markers": []
     },
     {
       "topic": "mizuho_rules",
